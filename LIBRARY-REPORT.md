@@ -1,10 +1,10 @@
 # Library run report
 
-Updated 2026-12-22T18:13:29.601Z. Written by `npm run library`.
+Updated 2026-12-22T18:17:07.204Z. Written by `npm run library`.
 
-The library holds **58 guides**: 5 hand-seeded, 53 written by the agent and saved after passing the claim check. The target is 100.
+The library holds **67 guides**: 5 hand-seeded, 62 written by the agent and saved after passing the claim check. The target is 100.
 
-## Left out: 33
+## Left out: 25
 
 ### The site refuses automated reading (3)
 
@@ -20,28 +20,21 @@ Look first at: the resolver.
 
 - **SharePoint**: https://sharepoint.com redirected more than 4 times; https://sharepoint.io fetch failed: fetch failed: ENOTFOUND; https://sharepoint.app fetch failed: fetch failed: ENOTFOUND; https://sharepoint.dev fetch failed: fetch failed: ENOTFOUND; https://sharepoint.ai fetch failed: fetch failed: ENOTFOUND
 
-### Site read, but no page about OAuth or registering an app was found (10)
+### Site read, but no page about OAuth or registering an app was found (6)
 
 Look first at: the resolver, or the app has no OAuth.
 
 - **Salesforce**: Reached https://help.salesforce.com/s/?language=en_US but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 - **HubSpot**: Reached https://developers.hubspot.com but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
-- **OneDrive**: Reached https://onedrive.io but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
-- **Canva**: Reached https://www.canva.dev/docs/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
-- **Zoom**: Reached https://www.zoom.com/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
-- **Dialpad**: Reached https://www.dialpad.com/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 - **Instagram**: Reached https://developers.facebook.com/documentation/instagram-platform but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 - **Vimeo**: Reached https://developer.vimeo.com but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 - **MongoDB**: Reached https://www.mongodb.com/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 - **Ramp**: Reached https://docs.ramp.com but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 
-### Written, but too little of it is backed, or no setup page was found (13)
+### Written, but too little of it is backed, or no setup page was found (10)
 
 Look first at: the resolver, or thin docs.
 
-- **Airtable**: no page explaining how to create an app among: https://airtable.com/developers/agents
-- **Jira**: no page explaining how to create an app among: https://developer.atlassian.com/platform/marketplace/rest/v2/, https://developer.atlassian.com/developer-guide/auth/, https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/, https://developer.atlassian.com/platform/marketplace/creating-a-server-app-package/
-- **Confluence**: no page explaining how to create an app among: https://developer.atlassian.com/platform/marketplace/rest/v2/, https://developer.atlassian.com/developer-guide/auth/, https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/, https://developer.atlassian.com/platform/marketplace/creating-a-server-app-package/
 - **Paypal**: no page explaining how to create an app among: https://developer.paypal.com/platforms/get-started, https://developer.paypal.com, https://www.paypal.com/us/brc/article/how-to-sell-on-facebook-marketplace, https://www.paypal.com/us/brc/case-study/southwest-airlines-used-hyperwallet-to-compensate-customers
 - **Twilio**: no page explaining how to create an app among: https://www.twilio.com/en-us/user-authentication-identity, https://www.twilio.com/en-us/use-cases/user-verification-identity, https://www.twilio.com/en-us/use-cases/fraud-prevention, https://www.twilio.com/docs
 - **Twitter**: no page explaining how to create an app among: https://docs.x.com/overview, https://docs.x.com/fundamentals/authentication/overview, https://docs.x.com/fundamentals/authentication/oauth-2-0/overview, https://docs.x.com/developer-guidelines
@@ -52,12 +45,6 @@ Look first at: the resolver, or thin docs.
 - **Bitbucket**: no page explaining how to create an app among: https://developer.atlassian.com/cloud/bitbucket/rest/intro/, https://developer.atlassian.com/platform/marketplace/rest/v2/, https://developer.atlassian.com/developer-guide/auth/, https://developer.atlassian.com/cloud/bitbucket/
 - **Xero**: no page explaining how to create an app among: https://developer.xero.com, https://developer.xero.com/
 - **Brex**: no page explaining how to create an app among: https://developer.brex.com, https://www.brex.com/product-announcements/new-transactions-api-capabilities, https://www.brex.com/product-announcements/identity-security-improvements-to-card-applications, https://www.brex.com/journal/vendor-verification-and-payment-controls-for-fast-moving-companies
-
-### Written, but the claim check did not run on every claim (1)
-
-Look first at: the AI services.
-
-- **Stripe**: not done: took too long
 
 ### The claim check found too much that the pages do not back (3)
 

@@ -12576,6 +12576,2063 @@
         ],
         "addedAt": "2026-12-22T18:13:29.543Z"
       }
+    },
+    {
+      "name": "Jira",
+      "category": "Project & Issue Tracking",
+      "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "tagline": "Register an OAuth 2.0 (3LO) app to access Atlassian product APIs on a user's behalf.",
+      "summary": "Atlassian provides OAuth 2.0 three-legged OAuth (3LO) to allow external applications and services to access product APIs on a user's behalf. Developers create and manage these integrations in the developer console, configure callbacks and scopes, and exchange authorization codes for access tokens.",
+      "difficulty": {
+        "score": 2,
+        "label": "Medium",
+        "why": "Requires navigating the developer console, configuring grant types and callback URLs, and handling token exchange flows.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "note": "Steps outline creation and configuration in the developer console. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Setting up the app in the developer console, configuring callback URLs, adding scopes, and implementing the authorization code flow.",
+        "approvalWait": "not published",
+        "approvalWaitWhy": "Review and approval processes are mentioned for marketplace listings, but no explicit review duration is stated.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "note": "The documentation mentions submitting for review via marketplace guidelines but provides no timelines."
+        },
+        "otherCompanies": {
+          "text": "Yes. When you create an OAuth 2.0 (3LO) app, it is private by default, but you can enable sharing via a toggle switch in the Distribution section to distribute your app to other users.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “When you create an OAuth 2.0 (3LO) app, it&#x27;s private by default. This means that only you can install and use it. If you want to distribute your app to other users, you must…”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Set the audience parameter to `api.atlassian.com` in the authorize request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “audience : ( required ) Set this to api.atlassian.com .”"
+          }
+        },
+        {
+          "text": "Set response_type to `code` in the authorize request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “response_type : ( required ) Set to code as you are requesting an authorization code (not a token).”"
+          }
+        },
+        {
+          "text": "Set prompt to `consent` in the authorize request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “prompt : ( required ) Set to consent so that the screen prompting the user to grant access will display.”"
+          }
+        },
+        {
+          "text": "Set grant_type to `authorization_code` when exchanging the authorization code for tokens.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “{ \"grant_type\": \"authorization_code\",\"client_id\": \"YOUR_CLIENT_ID\",\"client_secret\": \"YOUR_CLIENT_SECRET\",\"code\": \"YOUR_AUTHORIZATION_CODE\",\"redirect_uri\": \"https://YOUR_APP_CALLBA…”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Apps that collect API tokens or instruct customers to create individual 3LO apps don't comply with security requirements and acceptable use policy.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Apps that collect API tokens or instruct customers to create individual 3LO apps don&#x27;t comply with our Security requirements for cloud apps and Acceptable use policy .”"
+          }
+        },
+        {
+          "text": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.”"
+          }
+        },
+        {
+          "text": "OAuth 2.0 (3LO) is currently not available for Jira Software.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/developer-guide/auth/",
+            "note": "The page says: “Jira Software Cloud security overview : Note, OAuth 2.0 (3LO) is currently not available for Jira Software.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create an OAuth 2.0 app",
+          "detail": "From any page on developer.atlassian.com, select your profile icon in the top-right corner, and from the dropdown, select Developer console. In the Developer console, select the Create dropdown and choose OAuth 2.0 integration. Enter an app name and choose the OAuth 2.0 (3LO) grant type.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “From any page on developer.atlassian.com , select your profile icon in the top-right corner, and from the dropdown, select Developer console .”"
+          }
+        },
+        {
+          "title": "Configure Authorization and Callback URL",
+          "detail": "Select your app from the list in the Developer console, select Authorization in the left menu, and next to OAuth 2.0 (3LO), select Configure. Enter the Callback URL and click Save changes.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Select your app from the list (or create one if you don&#x27;t already have one).”"
+          }
+        },
+        {
+          "title": "Enable Sharing for Distribution",
+          "detail": "Select your app from the list in the Developer console, select Distribution in the left menu, and enable sharing using the toggle switch in the Enable sharing section.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Enable sharing using the toggle switch in the Enable sharing section.”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+              "at": "2026-12-22T18:14:47.730Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.atlassian.com/authorize; token_endpoint=https://auth.atlassian.com/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+                "at": "2026-12-22T18:14:47.730Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.atlassian.com/authorize; token_endpoint=https://auth.atlassian.com/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Create an OAuth 2.0 app",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "note": "The page says: “From any page on developer.atlassian.com , select your profile icon in the top-right corner, and from the dropdown, select Developer console .”"
+            }
+          },
+          {
+            "text": "Configure Authorization and Callback URL",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "note": "The page says: “Select your app from the list (or create one if you don&#x27;t already have one).”"
+            }
+          },
+          {
+            "text": "Enable Sharing for Distribution",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "note": "The page says: “Enable sharing using the toggle switch in the Enable sharing section.”"
+            }
+          }
+        ]
+      },
+      "notes": "Atlassian distinguishes between account-level grants and resource-level grants, allowing developers to choose how consent is scoped to specific sites.",
+      "sources": [
+        {
+          "title": "OAuth 2.0 (3LO) apps",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+        },
+        {
+          "title": "Authentication and authorization for developers",
+          "url": "https://developer.atlassian.com/developer-guide/auth/"
+        },
+        {
+          "title": "Cloud development options",
+          "url": "https://developer.atlassian.com/developer-guide/cloud-development-options/"
+        },
+        {
+          "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
+        }
+      ],
+      "slug": "jira",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 11,
+          "kept": 11,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "quote": "How do I configure the refresh token behavior?"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:14:57.358Z"
+      },
+      "checks": [
+        {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:14:47.730Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.atlassian.com/authorize; token_endpoint=https://auth.atlassian.com/oauth/token"
+        },
+        {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:14:47.730Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:14:47.730Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://auth.atlassian.com/oidc/register"
+        }
+      ]
+    },
+    {
+      "name": "Confluence",
+      "category": "Productivity & Collaboration",
+      "docsUrl": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "tagline": "Connect external applications and services to Atlassian product APIs using OAuth 2.0 (3LO).",
+      "summary": "Register an OAuth 2.0 three-legged auth app in the Atlassian developer console, configure your callback URL and scopes, and exchange authorization codes for access and refresh tokens. Newly created apps are private by default and require enabling sharing for distribution.",
+      "difficulty": {
+        "score": 2,
+        "label": "Medium",
+        "why": "Requires configuring endpoints, scopes, and exchanging authorization codes via API requests.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "note": "Steps outline configuration in the developer console and API exchanges. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Setting up developer console entry, enabling authorization, configuring redirect URIs, and implementing token exchange loops.",
+        "approvalWait": "not published",
+        "approvalWaitWhy": "The pages describe submitting an integration for review and approval but state no timeline.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+          "note": "Review and approval process is mentioned for public distribution, but specific review wait times are omitted."
+        },
+        "otherCompanies": {
+          "text": "Yes. When you create an OAuth 2.0 (3LO) app, it is private by default, but you can enable sharing via the toggle switch in the Distribution section to distribute your app to other users.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “When you create an OAuth 2.0 (3LO) app, it's private by default. This means that only you can install and use it. If you want to distribute your app to other users, you must enabl…”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Set the audience parameter to api.atlassian.com in the authorize request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “audience : ( required ) Set this to api.atlassian.com .”"
+          }
+        },
+        {
+          "text": "Set response_type to code in the authorize request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “response_type : ( required ) Set to code as you are requesting an authorization code (not a token).”"
+          }
+        },
+        {
+          "text": "Set prompt to consent in the authorize request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “prompt : ( required ) Set to consent so that the screen prompting the user to grant access will display.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Apps that collect API tokens or instruct customers to create individual 3LO apps don't comply with security requirements.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Apps that collect API tokens or instruct customers to create individual 3LO apps don't comply with our Security requirements for cloud apps and Acceptable use policy .”"
+          }
+        },
+        {
+          "text": "Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Users trying to install an unapproved OAuth 2.0 integration are warned that the app has not yet been reviewed by Atlassian.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create an OAuth 2.0 app",
+          "detail": "From any page on developer.atlassian.com, select your profile icon in the top-right corner, and from the dropdown, select Developer console. In the Developer console, select the Create dropdown and choose OAuth 2.0 integration to create an OAuth 2.0 (3LO) app. Enter an app name and choose the OAuth 2.0 (3LO) grant type.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “From any page on developer.atlassian.com , select your profile icon in the top-right corner, and from the dropdown, select Developer console .”"
+          }
+        },
+        {
+          "title": "Configure Callback URL",
+          "detail": "Select your app from the list in the Developer console. Select Authorization in the left menu. Next to OAuth 2.0 (3LO), select Configure. Enter the Callback URL. Click Save changes.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Select your app from the list (or create one if you don't already have one).”"
+          }
+        },
+        {
+          "title": "Enable Sharing for Distribution",
+          "detail": "Select Distribution in the left menu of your app in the developer console. Enable sharing using the toggle switch in the Enable sharing section.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+            "note": "The page says: “Enable sharing using the toggle switch in the Enable sharing section.”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+              "at": "2026-12-22T18:14:58.593Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.atlassian.com/authorize; token_endpoint=https://auth.atlassian.com/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+                "at": "2026-12-22T18:14:58.593Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.atlassian.com/authorize; token_endpoint=https://auth.atlassian.com/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Create an OAuth 2.0 app",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "note": "The page says: “From any page on developer.atlassian.com , select your profile icon in the top-right corner, and from the dropdown, select Developer console .”"
+            }
+          },
+          {
+            "text": "Configure Callback URL",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "note": "The page says: “Select your app from the list (or create one if you don't already have one).”"
+            }
+          },
+          {
+            "text": "Enable Sharing for Distribution",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+              "note": "The page says: “Enable sharing using the toggle switch in the Enable sharing section.”"
+            }
+          }
+        ]
+      },
+      "notes": "Atlassian OAuth 2.0 (3LO) apps start as private integrations. Developers must explicitly turn on sharing via the distribution settings and configure correct authorization scopes matching the target product APIs.",
+      "sources": [
+        {
+          "title": "OAuth 2.0 (3LO) apps",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/"
+        },
+        {
+          "title": "Authentication and authorization for developers",
+          "url": "https://developer.atlassian.com/developer-guide/auth/"
+        },
+        {
+          "title": "Cloud development options",
+          "url": "https://developer.atlassian.com/developer-guide/cloud-development-options/"
+        },
+        {
+          "title": "Jira scopes for OAuth 2.0 (3LO) and Forge apps",
+          "url": "https://developer.atlassian.com/cloud/jira/platform/scopes-for-oauth-2-3LO-and-forge-apps/"
+        }
+      ],
+      "slug": "confluence",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 9,
+          "kept": 9,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:15:08.899Z"
+      },
+      "checks": [
+        {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:14:58.593Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.atlassian.com/authorize; token_endpoint=https://auth.atlassian.com/oauth/token"
+        },
+        {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:14:58.593Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://auth.atlassian.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:14:58.593Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://auth.atlassian.com/oidc/register"
+        }
+      ]
+    },
+    {
+      "name": "Stripe",
+      "category": "Payment Processing",
+      "docsUrl": "https://docs.stripe.com/connect/oauth-reference",
+      "tagline": "Stripe Connect OAuth enables platforms to connect and manage third-party merchant accounts.",
+      "summary": "Stripe Connect allows platforms to build integrations where third-party users authorize access to their Stripe accounts. Developers use authorization codes to exchange for access tokens via Stripe's API. The integration requires handling redirects and secure API key management.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires backend implementation for token exchange and redirect URI management.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.stripe.com/connect/oauth-reference",
+          "note": "Documentation provides necessary code snippets and parameters but does not explicitly rate difficulty."
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Setup involves configuring dashboard settings and implementing both the authorization redirect and the backend token exchange endpoint.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation does not mention a review process for OAuth application registration.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.stripe.com/connect/oauth-reference",
+          "note": "Review process details are not present in the pages read."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation does not clarify if external companies can use the integration before or after any approval process.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Provide a redirect_uri that matches one of your configured redirect URIs in application settings.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The page says: “If provided, this must exactly match one of the comma-separated”"
+          }
+        },
+        {
+          "text": "The authorization request must include the response_type parameter set to 'code'.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The second model called this supported, but the words it quoted are not on the pages read."
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "If no redirect_uri is specified in the authorization URL, Stripe uses the first URI configured in your application settings.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The page says: “If no redirect _ uri is specified in the URL, then Stripe uses the first URI configured in your platform settings.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Configure Application Settings",
+          "detail": "Navigate to your application settings to find your client_id and configure your allowed redirect URIs.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The page says: “The unique identifier provided to your application, found in your”"
+          }
+        },
+        {
+          "title": "Authorize the Account",
+          "detail": "Redirect the user to the Stripe authorization URL with your client_id, response_type=code, and redirect_uri parameters.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The page says: “Add a redirect _ uri parameter to your authorization request and set the value to one of your redirect URIs.”"
+          }
+        },
+        {
+          "title": "Exchange Authorization Code",
+          "detail": "Make a POST request to https://connect.stripe.com/oauth/token with grant_type=authorization_code, the provided code, and your secret API key.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The page says: “POST https://connect . stripe . com/oauth/token”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "invalid_request error",
+          "action": "Ensure the response_type parameter is provided in the authorization request.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The second model called this supported, but the words it quoted are not on the pages read."
+          }
+        },
+        {
+          "problem": "unsupported_grant_type error",
+          "action": "Ensure the grant_type parameter is set to either authorization_code or refresh_token.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "note": "The page says: “unsupported _ grant _ type Unsupported grant _ type parameter specified. The only currently supported types are authorization_code and refresh_token .”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Authorize the Account",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.stripe.com/connect/oauth-reference",
+              "note": "The page says: “Add a redirect _ uri parameter to your authorization request and set the value to one of your redirect URIs.”"
+            }
+          },
+          {
+            "text": "Exchange Authorization Code",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.stripe.com/connect/oauth-reference",
+              "note": "The page says: “POST https://connect . stripe . com/oauth/token”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Configure Application Settings",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.stripe.com/connect/oauth-reference",
+              "note": "The page says: “The unique identifier provided to your application, found in your”"
+            }
+          }
+        ]
+      },
+      "notes": "The OAuth implementation uses access tokens for API requests and refresh tokens for rotating access tokens. Always use secret API keys securely on the server-side, never in client-side code.",
+      "sources": [
+        {
+          "title": "Connect OAuth reference | Stripe Documentation",
+          "url": "https://docs.stripe.com/connect/oauth-reference"
+        },
+        {
+          "title": "Introduction to SaaS platforms and marketplaces with Connect",
+          "url": "https://docs.stripe.com/connect/saas-platforms-and-marketplaces"
+        },
+        {
+          "title": "Marketplace quickstart",
+          "url": "https://docs.stripe.com/connect/marketplace/quickstart"
+        }
+      ],
+      "slug": "stripe",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 8,
+          "kept": 6,
+          "lowered": 2,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://docs.stripe.com/connect/oauth-reference",
+            "quote": "Starting in June 2021, Platforms using OAuth with read _ write scope won’t be able to connect to accounts that are controlled by another platform"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:15:21.053Z"
+      }
+    },
+    {
+      "name": "Zoom",
+      "category": "Video Conferencing",
+      "docsUrl": "https://developers.zoom.us/docs/integrations/oauth/",
+      "tagline": "Register an OAuth app to securely access Zoom APIs and integrate with meetings, chat, and user data.",
+      "summary": "Zoom supports standard OAuth 2.0 flows to request, refresh, and revoke tokens for your apps. Developers can build server-to-server apps, general user apps, or share beta apps via an authorization URL after security review.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires submitting security documentation and technical design details if sharing beta apps outside your account.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+          "note": "Security documentation requirements apply for Authorization URL approval. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Setting up credentials, configuring endpoints, and handling the OAuth token exchange requires basic server implementation.",
+        "approvalWait": "3-4 business days for authorization URL requests",
+        "approvalWaitWhy": "A member of the Zoom app review team responds to your request no longer than 3-4 business days.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+          "note": "The page says: “A member of the Zoom app review team responds to your request no longer than 3-4 business days.”"
+        },
+        "otherCompanies": {
+          "text": "Up to a limit. You can share beta apps with a limited number of users outside your Zoom account after getting approval from Zoom to share the authorization URL.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “Because _beta apps_ are intended for testing, we allow you to share beta apps to a limited number of users outside your Zoom account. You must get approval from Zoom to share the…”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Provide Secure Software Development Lifecycle (SSDLC) documentation, Static Application Security Testing (SAST) scan results, Dynamic Application Security Testing (DAST) scan results, and your application's Privacy Policy.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “You must provide: - Secure Software Development Lifecycle (SSDLC) documentation. - Static Application Security Testing (SAST) scan results. - Dynamic Application Security Testing…”"
+          }
+        },
+        {
+          "text": "Submit any three of five additional artifacts: executive summary of a penetration test, security policy, incident management and response policy, vulnerability management procedures, or infrastructure/dependency management policy.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “You must also submit **any three** of the following five artifacts: - Executive summary of a penetration test. - Security policy. - Incident management and response policy. - Vuln…”"
+          }
+        },
+        {
+          "text": "Support TLS 1.2 or higher.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “Your application must support TLS 1.2 or higher.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Access tokens expire after one hour.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/integrations/oauth/",
+            "note": "The page says: “Access tokens expire after one hour.”"
+          }
+        },
+        {
+          "text": "Refresh tokens expire after 90 days.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/integrations/oauth/",
+            "note": "The page says: “Refresh tokens expire after 90 days.”"
+          }
+        },
+        {
+          "text": "Private apps can only be shared with members within your Zoom account.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “You can only share _private apps_ with members within your Zoom account.”"
+          }
+        },
+        {
+          "text": "Once published, beta app authorization URLs become invalid.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “After you publish your beta app, the authorization URLs become invalid.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Log into the Zoom Marketplace",
+          "detail": "Log into the Zoom App Marketplace and navigate to Manage, then select your app to open its build flow screen.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “Log into the Zoom Marketplace > **Manage**, and select your app to open its build flow screen.”"
+          }
+        },
+        {
+          "title": "Navigate to Beta Test",
+          "detail": "Select the Production tab, and select Beta Test in the lefthand navigation.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “Select the **Production** tab, and select **Beta Test** in the lefthand navigation.”"
+          }
+        },
+        {
+          "title": "Request to Share Outside Your Account",
+          "detail": "To share the authorization URL with users outside of your developer account, select Request to Share.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "The page says: “To share the authorization URL with users outside of your developer account, select **Request to Share**.”"
+          }
+        },
+        {
+          "title": "Request an Access Token",
+          "detail": "Send a POST request to `https://zoom.us/oauth/token` with a basic authorization header and required parameters using `x-www-form-urlencoded` format.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/integrations/oauth/",
+            "note": "The page says: “To request an access token, send a POST request to `https://zoom.us/oauth/token` with a basic authorization header. Include the following required parameters either as query param…”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://zoom.us/.well-known/openid-configuration",
+            "check": {
+              "url": "https://zoom.us/.well-known/openid-configuration",
+              "at": "2026-12-22T18:15:49.449Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://zoom.us/oauth/authorize; token_endpoint=https://zoom.us/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "This app has reached the maximum number of test installs.",
+          "action": "Send a request to Zoom to increase the limit by contacting marketplace.security@zoom.us and providing a reason for requesting an increase.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq",
+            "note": "The page says: “The app developer can send a request to Zoom to increase the limit by contacting marketplace.security@zoom.us and providing a reason for requesting an increase.”"
+          }
+        },
+        {
+          "problem": "Unable to install this app without the developer's account (expired authorization URL).",
+          "action": "Renew the Authorization URL in the app build flow under the Share App section.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+            "note": "Not backed by the pages read: The documentation for renewing the URL indicates to do so in the 'Share App' section, but the claim incorrectly suggests it is simply an action in the 'build flow' without specifying the required section."
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Navigate to Beta Test",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+              "note": "The page says: “Select the **Production** tab, and select **Beta Test** in the lefthand navigation.”"
+            }
+          },
+          {
+            "text": "Request an Access Token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.zoom.us/docs/integrations/oauth/",
+              "note": "The page says: “To request an access token, send a POST request to `https://zoom.us/oauth/token` with a basic authorization header. Include the following required parameters either as query param…”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://zoom.us/.well-known/openid-configuration",
+              "check": {
+                "url": "https://zoom.us/.well-known/openid-configuration",
+                "at": "2026-12-22T18:15:49.449Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://zoom.us/oauth/authorize; token_endpoint=https://zoom.us/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Log into the Zoom Marketplace",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+              "note": "The page says: “Log into the Zoom Marketplace > **Manage**, and select your app to open its build flow screen.”"
+            }
+          },
+          {
+            "text": "Request to Share Outside Your Account",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps",
+              "note": "The page says: “To share the authorization URL with users outside of your developer account, select **Request to Share**.”"
+            }
+          }
+        ]
+      },
+      "notes": "Zoom enforces strict security documentation requirements before allowing beta apps to be shared externally via authorization URLs, and tokens have strict expiration limits.",
+      "sources": [
+        {
+          "title": "OAuth 2.0",
+          "url": "https://developers.zoom.us/docs/integrations/oauth/"
+        },
+        {
+          "title": "Updating an App",
+          "url": "https://developers.zoom.us/docs/distribute/published-apps/updating"
+        },
+        {
+          "title": "Sharing Private and Beta Apps",
+          "url": "https://developers.zoom.us/docs/distribute/sharing-private-and-beta-apps"
+        },
+        {
+          "title": "Authorization URL FAQ",
+          "url": "https://developers.zoom.us/docs/distribute/app-submission/authorization-url-faq"
+        }
+      ],
+      "slug": "zoom",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 15,
+          "kept": 14,
+          "lowered": 1,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://developers.zoom.us/docs/integrations/oauth/",
+            "quote": "\"expires_in\": 3600,: \"scope\": \"user:read:user:admin\","
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://developers.zoom.us/docs/integrations/oauth/",
+            "quote": "\"scope\": \"user:read:user:admin\","
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret",
+            "url": "https://developers.zoom.us/docs/integrations/oauth/",
+            "quote": "If your app has no backend server, use [PKCE with a public client ID](/docs/integrations/PKCE/) instead"
+          }
+        ],
+        "addedAt": "2026-12-22T18:15:56.667Z"
+      },
+      "checks": [
+        {
+          "url": "https://zoom.us/.well-known/openid-configuration",
+          "at": "2026-12-22T18:15:49.449Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://zoom.us/oauth/authorize; token_endpoint=https://zoom.us/oauth/token"
+        },
+        {
+          "url": "https://zoom.us/.well-known/openid-configuration",
+          "at": "2026-12-22T18:15:49.449Z",
+          "result": "The public metadata lists PKCE: plain, S256. Saw: code_challenge_methods_supported=[plain,S256]"
+        },
+        {
+          "url": "https://zoom.us/.well-known/openid-configuration",
+          "at": "2026-12-22T18:15:49.449Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:jwt-bearer. Saw: grant_types_supported=[authorization_code,refresh_token,urn:ietf:params:oauth:grant-type:device_code,urn:ietf:params:oauth:grant-type:jwt-bearer]"
+        }
+      ]
+    },
+    {
+      "name": "Canva",
+      "category": "Creative/Design Platform",
+      "docsUrl": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+      "tagline": "A platform for developers to build apps that authenticate via OAuth 2.0 to act on behalf of Canva users or on behalf of the app itself.",
+      "summary": "Canva supports two primary app types: public or private apps that act on behalf of a user via the OAuth 2.0 authorization code flow with PKCE, and service apps that act on behalf of the app itself using the client credentials flow. Both flows require backend-to-backend communication to handle client secrets securely.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires implementing PKCE for user-facing apps and managing backend-to-backend authentication with client secrets.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+          "note": "estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Includes developer portal configuration, implementing the PKCE flow with code challenge generation, and backend token exchange handling.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation does not outline a review process for OAuth apps.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+          "note": "The documentation does not mention a review or marketplace approval timeline."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation describes public or private apps acting on behalf of a Canva user, but does not specify if or when other companies can authorize an app.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Apps must define an app name, a client secret, and configured scopes in the Developer Portal.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Before authenticating to the REST APIs, you must first create and configure your app in the Developer Portal, including: Setting an app name Generating and saving a client secret…”"
+          }
+        },
+        {
+          "text": "Public or private apps must set at least one redirect URL in the Developer Portal.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “For public or private apps, setting at least one authentication redirect URL”"
+          }
+        },
+        {
+          "text": "Service apps must purchase credits from their team's API credit pool before making requests.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Requests from a service app use credits from your team&#x27;s API credit pool, so your team must buy credits before the app can make requests.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Client secrets and requests involving them must never be sent from a web-browser client to avoid CORS blocking; they must be managed from the backend.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Requests that require authenticating with your client ID and client secret can&#x27;t be made from a web-browser client. They must come from your backend, otherwise they&#x27;ll b…”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Configure App Credentials",
+          "detail": "Open your app in the Developer Portal, generate a client secret, and define the required OAuth scopes and redirect URLs.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Before authenticating to the REST APIs, you must first create and configure your app in the Developer Portal, including: Setting an app name Generating and saving a client secret…”"
+          }
+        },
+        {
+          "title": "Generate PKCE challenge",
+          "detail": "Create a high-entropy cryptographically random string (code_verifier) and generate a SHA-256 base64-encoded string (code_challenge) to use in the authorization URL.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Create the code_verifier string. It must be a high-entropy cryptographically random string that is between 43 and 128 characters long. Only ASCII letters, numbers, and - , . , _ ,…”"
+          }
+        },
+        {
+          "title": "Direct user to authorization URL",
+          "detail": "Redirect users to https://www.canva.com/api/oauth/authorize with the client_id, scope, response_type=code, code_challenge, and code_challenge_method=s256 parameters.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “https://www.canva.com/api/oauth/authorize?code_challenge=<code challenge string>&code_challenge_method=s256&scope=<list of scopes>&response_type=code&client_id=<client ID>&state=<…”"
+          }
+        },
+        {
+          "title": "Exchange code for token",
+          "detail": "Submit a POST request to https://api.canva.com/rest/v1/oauth/token with the authorization code, the original code_verifier, and client credentials via Basic Auth.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Requests to the endpoint must be authenticated, and we recommend using the basic access authentication ⁠ (opens in a new tab or window) method.”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://www.canva.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://www.canva.com/.well-known/openid-configuration",
+              "at": "2026-12-22T18:15:57.312Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://www.canva.com/api/oauth/authorize; token_endpoint=https://api.canva.com/auth/v1/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "App cannot make requests because credits are exhausted.",
+          "action": "Purchase credits for the team's API credit pool.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+            "note": "The page says: “Requests from a service app use credits from your team&#x27;s API credit pool, so your team must buy credits before the app can make requests.”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Generate PKCE challenge",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+              "note": "The page says: “Create the code_verifier string. It must be a high-entropy cryptographically random string that is between 43 and 128 characters long. Only ASCII letters, numbers, and - , . , _ ,…”"
+            }
+          },
+          {
+            "text": "Direct user to authorization URL",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+              "note": "The page says: “https://www.canva.com/api/oauth/authorize?code_challenge=<code challenge string>&code_challenge_method=s256&scope=<list of scopes>&response_type=code&client_id=<client ID>&state=<…”"
+            }
+          },
+          {
+            "text": "Exchange code for token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+              "note": "The page says: “Requests to the endpoint must be authenticated, and we recommend using the basic access authentication ⁠ (opens in a new tab or window) method.”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://www.canva.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://www.canva.com/.well-known/openid-configuration",
+                "at": "2026-12-22T18:15:57.312Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://www.canva.com/api/oauth/authorize; token_endpoint=https://api.canva.com/auth/v1/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Configure App Credentials",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/",
+              "note": "The page says: “Before authenticating to the REST APIs, you must first create and configure your app in the Developer Portal, including: Setting an app name Generating and saving a client secret…”"
+            }
+          }
+        ]
+      },
+      "notes": "Access tokens are short-lived. Developers should implement the refresh token flow to maintain access without forcing users to re-authorize the application. Refresh tokens can only be used once.",
+      "sources": [
+        {
+          "title": "Authentication - Canva for your platform - Canva Developers SDK Documentation",
+          "url": "https://www.canva.dev/docs/apps/rest-apis/authentication/"
+        },
+        {
+          "title": "Generate an access token - Canva REST API reference - Canva Developers SDK Documentation",
+          "url": "https://www.canva.dev/docs/apps/rest-apis/reference/authentication/generate-access-token/"
+        },
+        {
+          "title": "Revoke a token - Canva REST API reference - Canva Developers SDK Documentation",
+          "url": "https://www.canva.dev/docs/apps/rest-apis/reference/authentication/revoke-token/"
+        },
+        {
+          "title": "Introspect an access token - Canva REST API reference - Canva Developers SDK Documentation",
+          "url": "https://www.canva.dev/docs/apps/rest-apis/reference/authentication/introspect-access-token/"
+        }
+      ],
+      "slug": "canva",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 9,
+          "kept": 9,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://www.canva.dev/docs/apps/rest-apis/reference/authentication/generate-access-token/",
+            "quote": "\"expires_in\" : 14400 ,: \"scope\" : \"asset:read design:meta:read design:permission:read folder:read\""
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ],
+        "addedAt": "2026-12-22T18:16:04.701Z"
+      },
+      "checks": [
+        {
+          "url": "https://www.canva.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:15:57.312Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://www.canva.com/api/oauth/authorize; token_endpoint=https://api.canva.com/auth/v1/oauth/token"
+        },
+        {
+          "url": "https://www.canva.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:15:57.312Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token. Saw: grant_types_supported=[authorization_code,refresh_token]"
+        }
+      ]
+    },
+    {
+      "name": "Dialpad",
+      "category": "Communications",
+      "docsUrl": "https://developers.dialpad.com/docs/oauth",
+      "tagline": "Register an OAuth app to build integrations used across multiple Dialpad companies.",
+      "summary": "Dialpad uses a three-legged OAuth authorization code flow to let third-party developers obtain access tokens on behalf of users. Developers must submit an OAuth application request form to register their app and receive a client ID and client secret. Once registered, applications redirect users to Dialpad's authorize endpoint, handle the returned authorization code, and exchange it for an access token via a POST request.",
+      "difficulty": {
+        "score": 2,
+        "label": "Medium",
+        "why": "Requires submitting an application form for credentials and implementing a three-legged OAuth flow with redirect URIs.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.dialpad.com/docs/oauth",
+          "note": "The documentation details the three-legged OAuth flow and application request form. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Involves setting up redirect endpoints, implementing authorization and token exchange requests, and registering the app.",
+        "approvalWait": "2–3 business days",
+        "approvalWaitWhy": "OAuth application requests are typically processed within 2–3 business days by the Developer Relations team.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.dialpad.com/docs/contact-us?request=oauth-create",
+          "note": "The pages read do not state this time."
+        },
+        "otherCompanies": {
+          "text": "Yes. OAuth should be used by application developers who wish to build an integration to be used across multiple companies in Dialpad.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "note": "Not backed by the pages read: The document states OAuth is for building integrations for multiple companies, but it does not state that these integrations can be used by other companies before the application registration and approval process is completed."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Redirect URIs must not have a fragment identifier (# symbol in the URI).",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "note": "The page says: “must not have a fragment identifier ( # symbol in the URI).”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "If you are an admin using the API for your own company only, you generally do not need to use OAuth and may create an API key instead.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "note": "The page says: “If you are an admin who is using the API for your own company only, you generally do not need to use OAuth, and may create an API key instead.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Submit OAuth application request form",
+          "detail": "Submit the OAuth application request form including application details and redirect URI(s) to register your application.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "note": "The page says: “register your application with Dialpad by submitting the OAuth application request form . Include your application details and redirect URI(s).”"
+          }
+        },
+        {
+          "title": "Redirect user to authorization endpoint",
+          "detail": "Redirect the user to `https://dialpad.com/oauth2/authorize` (or `https://sandbox.dialpad.com/oauth2/authorize` for sandbox) with required parameters `response_type` (literal string `code`), `client_id`, and `redirect_uri`.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "note": "The page says: “Sandbox : https://sandbox.dialpad.com/oauth2/authorize Production : https://dialpad.com/oauth2/authorize with query parameters: (required) response_type : The literal string code…”"
+          }
+        },
+        {
+          "title": "Exchange authorization code for an access token",
+          "detail": "Perform a POST request to `https://dialpad.com/oauth2/token` (or `https://sandbox.dialpad.com/oauth2/token`) with x-www-form-urlencoded body containing `grant_type` (`authorization_code`), `code`, `client_id`, and `client_secret`.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "note": "The page says: “Sandbox : POST to https://sandbox.dialpad.com/oauth2/token Production : POST to https://dialpad.com/oauth2/token POST body (x-www-form-urlencoded): (required) grant_type : The lit…”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://dialpad.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://dialpad.com/.well-known/openid-configuration",
+              "at": "2026-12-22T18:16:10.764Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://dialpad.com/oauth2/authorize; token_endpoint=https://dialpad.com/oauth2/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Redirect user to authorization endpoint",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.dialpad.com/docs/oauth",
+              "note": "The page says: “Sandbox : https://sandbox.dialpad.com/oauth2/authorize Production : https://dialpad.com/oauth2/authorize with query parameters: (required) response_type : The literal string code…”"
+            }
+          },
+          {
+            "text": "Exchange authorization code for an access token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.dialpad.com/docs/oauth",
+              "note": "The page says: “Sandbox : POST to https://sandbox.dialpad.com/oauth2/token Production : POST to https://dialpad.com/oauth2/token POST body (x-www-form-urlencoded): (required) grant_type : The lit…”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://dialpad.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://dialpad.com/.well-known/openid-configuration",
+                "at": "2026-12-22T18:16:10.764Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://dialpad.com/oauth2/authorize; token_endpoint=https://dialpad.com/oauth2/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Submit OAuth application request form",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.dialpad.com/docs/oauth",
+              "note": "The page says: “register your application with Dialpad by submitting the OAuth application request form . Include your application details and redirect URI(s).”"
+            }
+          }
+        ]
+      },
+      "notes": "Dialpad requires manual application registration via a request form to obtain client credentials before beginning the standard three-legged OAuth authorization code flow.",
+      "sources": [
+        {
+          "title": "Token Generation via OAuth",
+          "url": "https://developers.dialpad.com/docs/oauth"
+        },
+        {
+          "title": "Contact Us",
+          "url": "https://developers.dialpad.com/docs/contact-us?request=oauth-create"
+        },
+        {
+          "title": "Contact Us",
+          "url": "https://developers.dialpad.com/docs/contact-us?request=oauth-modify"
+        },
+        {
+          "title": "Dialpad Partner Marketplace",
+          "url": "https://developers.dialpad.com/docs/publish-your-app"
+        }
+      ],
+      "slug": "dialpad",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 6,
+          "kept": 5,
+          "lowered": 1,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "quote": "\"expires_in\": 3600,: \"token_type\": \"bearer\""
+          },
+          {
+            "fact": "How to refresh a token",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "quote": "offline_access : Allows access to a refresh token that can be used to extend the duration of an OAuth access token"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "quote": "Supported scopes: By default, applications have a basic level of access to the user&#x27;s Dialpad account. If additional access is required, the application can request specific scopes:"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret",
+            "url": "https://developers.dialpad.com/docs/oauth",
+            "quote": "(recommended) code_challenge and code_challenge_method : A PKCE challenge (see RFC 7636 )"
+          }
+        ],
+        "addedAt": "2026-12-22T18:16:15.638Z"
+      },
+      "checks": [
+        {
+          "url": "https://dialpad.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:16:10.764Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://dialpad.com/oauth2/authorize; token_endpoint=https://dialpad.com/oauth2/token"
+        },
+        {
+          "url": "https://dialpad.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:16:10.764Z",
+          "result": "The public metadata lists PKCE: S256, plain. Saw: code_challenge_methods_supported=[S256,plain]"
+        },
+        {
+          "url": "https://dialpad.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:16:10.764Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token, client_credentials. Saw: grant_types_supported=[authorization_code,refresh_token,client_credentials]"
+        },
+        {
+          "url": "https://dialpad.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:16:10.764Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://dialpad.com/oauth2/register"
+        }
+      ]
+    },
+    {
+      "name": "OneDrive",
+      "category": "Identity Platform",
+      "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+      "tagline": "Register apps to use Microsoft identity platform for OAuth 2.0 authorization code flows.",
+      "summary": "Microsoft Entra ID provides an authorization code flow for applications to obtain tokens and access Microsoft APIs. Developers must register applications and handle tokens using specific endpoints and PKCE security practices.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires understanding of PKCE, specific endpoint parameters, and token lifecycle management for different application types.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "note": "Documentation provides technical implementation details but does not explicitly rate the difficulty of the registration process."
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Implementation involves setting up redirect URIs, configuring CORS, and writing logic for the multi-step authorization and token redemption flows.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided text does not mention an app review or marketplace approval process.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "note": "No review process is documented in the provided pages."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation describes the flow for users but does not mention specific settings for multi-tenant or third-party availability.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Registration in the Microsoft Entra admin center.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “visit your app registration and update the redirect URI for your app to use the spa type.”"
+          }
+        },
+        {
+          "text": "For single-page apps using authorization code flow, PKCE is required.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “This parameter is now recommended for all application types, both public and confidential clients, and required by the Microsoft identity platform for single page apps using the a…”"
+          }
+        },
+        {
+          "text": "Redirect URIs must match the registered value exactly.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “It must exactly match one of the redirect URIs you registered in the Microsoft Entra admin center, except it must be URL-encoded.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Native apps and single-page apps must not use client_secrets or certificates.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “Public clients, which include native applications and single page apps, must not use secrets or certificates when redeeming an authorization code.”"
+          }
+        },
+        {
+          "text": "Some scopes are admin-restricted; if a user requests them without admin authorization, they will see an error.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “Some permissions are admin-restricted, for example, writing data to an organization's directory by using Directory.ReadWrite.All . If your application requests access to one of th…”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register App",
+          "detail": "Use the Microsoft Entra admin center – App registrations experience to register your app and obtain an Application (client) ID.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “The Application (client) ID that the Microsoft Entra admin center – App registrations experience assigned to your app.”"
+          }
+        },
+        {
+          "title": "Configure Redirect URIs",
+          "detail": "Register your redirect URI in the app registration portal. For single-page apps, ensure the type is set to 'spa'.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “If so, visit your app registration and update the redirect URI for your app to use the spa type.”"
+          }
+        },
+        {
+          "title": "Request Authorization Code",
+          "detail": "Direct the user to the /authorize endpoint with client_id, response_type=code, scope, and redirect_uri parameters.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “The authorization code flow begins with the client directing the user to the /authorize endpoint.”"
+          }
+        },
+        {
+          "title": "Redeem Code for Token",
+          "detail": "Submit a POST request to the /token endpoint with grant_type=authorization_code, code, and redirect_uri.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “Redeem the code by sending a POST request to the /token endpoint:”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "CORS policy error when using authorization code flow.",
+          "action": "Visit your app registration and update the redirect URI to use the 'spa' type.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see this error in the console: [...]”"
+          }
+        },
+        {
+          "problem": "Error when requesting admin-restricted scopes.",
+          "action": "Request access directly from a Global Administrator.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “To request access to admin-restricted scopes, you should request them directly from a Global Administrator.”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Request Authorization Code",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “The authorization code flow begins with the client directing the user to the /authorize endpoint.”"
+            }
+          },
+          {
+            "text": "Redeem Code for Token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “Redeem the code by sending a POST request to the /token endpoint:”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Register App",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “The Application (client) ID that the Microsoft Entra admin center – App registrations experience assigned to your app.”"
+            }
+          },
+          {
+            "text": "Configure Redirect URIs",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “If so, visit your app registration and update the redirect URI for your app to use the spa type.”"
+            }
+          }
+        ]
+      },
+      "notes": "Access tokens are short-lived. Refresh tokens are long-lived and required for extended access; they should be refreshed after an access token expires. Single-page apps receive tokens with a 24-hour lifetime, requiring daily re-authentication.",
+      "sources": [
+        {
+          "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow"
+        },
+        {
+          "title": "Microsoft identity platform token exchange scenario with SAML and OIDC/OAuth in Microsoft Entra ID - Microsoft identity platform | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scenario-token-exchange-saml-oauth"
+        }
+      ],
+      "slug": "onedrive",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 11,
+          "kept": 11,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "quote": "is to either sign in the sole current user, show the account picker if there are multiple users, or show the login page if there are no users signed in"
+          },
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "quote": "\"expires_in\": 3599,: \"scope\": \"https%3A%2F%2Fgraph.microsoft.com%2Fmail.read\","
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ],
+        "addedAt": "2026-12-22T18:16:28.673Z"
+      }
+    },
+    {
+      "name": "Airtable",
+      "category": "Database",
+      "docsUrl": "https://airtable.com/developers/web/guides/oauth-integrations",
+      "tagline": "Register an OAuth app with Airtable to access web APIs and integrations.",
+      "summary": "The provided pages do not explain how to create such an app from scratch, mentioning only backend operations such as createOauthIntegration, updateOauthIntegration, enableOauthIntegration, disableOauthIntegration, and deleteOauthIntegration. There is no information regarding the specific UI flow for registering apps for other companies.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "The documentation mentions OAuth integration management operations but does not provide a complete step-by-step developer registration walkthrough.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+          "note": "Only internal operations are listed in the fetched text. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "Not stated in the pages read",
+        "handsOnWhy": "The pages do not provide timing estimates for hands-on setup.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "No review or approval process is documented in the fetched pages.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+          "note": "Review timeline is not published in the fetched documentation."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Creator level permissions are required in order to register a webhook.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "note": "The page says: “**Creator level permissions are required in order to register a webhook.**”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Each webhook created with OAuth will expire and be disabled after 7 days.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "note": "The page says: “Each webhook created with OAuth or personal access token will expire and be disabled after 7 days.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Define OAuth integration",
+          "detail": "Use the createOauthIntegration endpoint to initialize the integration record.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "note": "The page says: “createOauthIntegration”"
+          }
+        },
+        {
+          "title": "Generate client secret",
+          "detail": "Use the generateOauthIntegrationClientSecret operation to prepare for secure authentication.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "note": "The page says: “generateOauthIntegrationClientSecret”"
+          }
+        },
+        {
+          "title": "Enable the integration",
+          "detail": "Perform an enableOauthIntegration call to activate the configured integration.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+            "note": "The page says: “enableOauthIntegration”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://airtable.com/.well-known/oauth-authorization-server",
+            "check": {
+              "url": "https://airtable.com/.well-known/oauth-authorization-server",
+              "at": "2026-12-22T18:16:39.402Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://airtable.com/oauth2/v1/authorize; token_endpoint=https://airtable.com/oauth2/v1/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Define OAuth integration",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "note": "The page says: “createOauthIntegration”"
+            }
+          },
+          {
+            "text": "Generate client secret",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "note": "The page says: “generateOauthIntegrationClientSecret”"
+            }
+          },
+          {
+            "text": "Enable the integration",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://airtable.com/developers/web/guides/oauth-integrations",
+              "note": "The page says: “enableOauthIntegration”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://airtable.com/.well-known/oauth-authorization-server",
+              "check": {
+                "url": "https://airtable.com/.well-known/oauth-authorization-server",
+                "at": "2026-12-22T18:16:39.402Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://airtable.com/oauth2/v1/authorize; token_endpoint=https://airtable.com/oauth2/v1/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "None of the steps is marked as needing a person."
+          }
+        ]
+      },
+      "notes": "The documentation provided is minimal and lacks explicit instructions or UI paths for registering an OAuth app for third-party use. Developers must rely on the listed API operations to manage integrations.",
+      "sources": [
+        {
+          "title": "Airtable Web API",
+          "url": "https://airtable.com/developers/web/guides/oauth-integrations"
+        }
+      ],
+      "slug": "airtable",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 5,
+          "kept": 5,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:16:57.278Z"
+      },
+      "checks": [
+        {
+          "url": "https://airtable.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:16:39.402Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://airtable.com/oauth2/v1/authorize; token_endpoint=https://airtable.com/oauth2/v1/token"
+        },
+        {
+          "url": "https://airtable.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:16:39.402Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://airtable.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:16:39.402Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://airtable.com/oauth2/v1/register"
+        }
+      ]
+    },
+    {
+      "name": "PayPal",
+      "category": "Payments",
+      "docsUrl": "https://developer.paypal.com/api/rest/authentication/",
+      "tagline": "PayPal offers OAuth 2.0 REST API authentication to integrate payment and platform solutions.",
+      "summary": "PayPal uses OAuth 2.0 to authenticate REST API requests via access tokens generated from client credentials. Developers must register a REST app in their sandbox and live accounts to receive credentials, with specific partner platforms requiring additional approval.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires navigating developer portal account setups and potential approval processes for platform-specific APIs.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.paypal.com/platforms/get-started",
+          "note": "Requires sandbox configuration, partner approval, and live account setup. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Includes creating developer accounts, sandbox testing, and coordinating live access with PayPal representatives.",
+        "approvalWait": "not published",
+        "approvalWaitWhy": "The documentation mentions that platform integration requires approval by a PayPal representative, but provides no specific timeline.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.paypal.com/platforms/get-started",
+          "note": "Approval is required but no specific timeframe is stated."
+        },
+        "otherCompanies": {
+          "text": "Yes. Once an application is approved and authorized, the REST API infrastructure supports multi-tenant and partner-based payment flows.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://developer.paypal.com/platforms/get-started",
+            "note": "Not backed by the pages read: The pages do not state that the REST API infrastructure supports multi-tenant and partner-based payment flows once an application is authorized, nor that companies can use the app before any review."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "A developer account and a registered REST API app to obtain a Client ID and Client Secret.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.paypal.com/api/rest/authentication/",
+            "note": "The page says: “To call a REST API in your integration, you'll need to exchange your client ID and client secret for an access token. You can find your client ID and client secret by following th…”"
+          }
+        },
+        {
+          "text": "For platform and marketplace solutions, you must complete a platform information form and receive approval from a PayPal representative.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.paypal.com/platforms/get-started",
+            "note": "The page says: “Complete the platform information form to tell PayPal about your platform and business, including the services and products your platform provides.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The PayPal Complete Payments platform is restricted to approved partners; calls to these specific APIs without approval return a 401 Unauthorized status.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.paypal.com/platforms/get-started",
+            "note": "The page says: “The PayPal Complete Payments platform is available only to approved partners. Calls to the PayPal Complete Payments platform APIs without approval return a 401 Unauthorized HTTP s…”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Configure sandbox and live accounts",
+          "detail": "Log into your developer account to create a REST app and obtain your client ID and secret.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.paypal.com/platforms/get-started",
+            "note": "The page says: “Log into your sandbox API caller account to create a Platform REST app and get your API credentials. Then, set up your live account.”"
+          }
+        },
+        {
+          "title": "Request access token",
+          "detail": "Send a POST request to https://api-m.sandbox.paypal.com/v1/oauth2/token with grant_type=client_credentials and your base64-encoded client credentials in the Authorization header.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.paypal.com/api/rest/authentication/",
+            "note": "The page says: “curl -v -X POST \"https://api-m.sandbox.paypal.com/v1/oauth2/token\" \\ -u \"CLIENT_ID:CLIENT_SECRET\" \\ -H \"Content-Type: application/x-www-form-urlencoded\" \\ -d \"grant_type=client_cr…”"
+          }
+        },
+        {
+          "title": "Contact representative for live access",
+          "detail": "After testing in sandbox and completing the integration checklist, contact your PayPal representative to finalize live configuration.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.paypal.com/platforms/get-started",
+            "note": "The page says: “After you test your integration, contact your PayPal representative to go live. Share the email addresses and client IDs for your sandbox and live accounts with your PayPal repres…”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "401 Unauthorized status on API calls",
+          "action": "Ensure your account is an approved partner for the specific API products you are attempting to access.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://developer.paypal.com/platforms/get-started",
+            "note": "Not backed by the pages read: The pages do not mention troubleshooting steps or instructions to ensure your account is an approved partner when encountering a 401 Unauthorized status."
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Request access token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.paypal.com/api/rest/authentication/",
+              "note": "The page says: “curl -v -X POST \"https://api-m.sandbox.paypal.com/v1/oauth2/token\" \\ -u \"CLIENT_ID:CLIENT_SECRET\" \\ -H \"Content-Type: application/x-www-form-urlencoded\" \\ -d \"grant_type=client_cr…”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Configure sandbox and live accounts",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.paypal.com/platforms/get-started",
+              "note": "The page says: “Log into your sandbox API caller account to create a Platform REST app and get your API credentials. Then, set up your live account.”"
+            }
+          },
+          {
+            "text": "Contact representative for live access",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.paypal.com/platforms/get-started",
+              "note": "The page says: “After you test your integration, contact your PayPal representative to go live. Share the email addresses and client IDs for your sandbox and live accounts with your PayPal repres…”"
+            }
+          }
+        ]
+      },
+      "notes": "Token lifetime is returned in the response field 'expires_in' (given in seconds); you must proactively request a new token using the same endpoint upon expiration.",
+      "sources": [
+        {
+          "title": "Authentication | PayPal Developer",
+          "url": "https://developer.paypal.com/api/rest/authentication/"
+        },
+        {
+          "title": "Integrate PayPal Complete Payments | PayPal Developer",
+          "url": "https://developer.paypal.com/platforms/get-started"
+        },
+        {
+          "title": "Guide to Selling on Facebook Marketplace | PayPal US",
+          "url": "https://www.paypal.com/us/brc/article/how-to-sell-on-facebook-marketplace"
+        },
+        {
+          "title": "Case Study: Southwest Airlines used PayPal’s Hyperwallet to distribute $250 million to customers | PayPal US",
+          "url": "https://www.paypal.com/us/brc/case-study/southwest-airlines-used-hyperwallet-to-compensate-customers"
+        }
+      ],
+      "slug": "paypal",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 8,
+          "kept": 6,
+          "lowered": 2,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://developer.paypal.com/api/rest/authentication/",
+            "quote": "\"expires_in\" : 31668 ,: \"nonce\" : \"2020-04-03T15:35:36ZaYZlGvEkV4yVSz8g6bAKFoGSEzuy3CQcz3ljhibkOHg\""
+          },
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://developer.paypal.com/api/rest/authentication/",
+            "quote": "\"scope\" : \"https://uri.paypal.com/services/invoicing https://uri.paypal.com/services/disputes/read-buyer https:"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:17:06.984Z"
+      }
     }
   ]
 }
