@@ -10,3 +10,11 @@ test("a shared site does not borrow another provider's guide", () => {
   const g = [{ slug: "google", name: "Google", docsUrl: "https://developers.google.com/x" }, { slug: "microsoft", name: "Microsoft (Entra ID)", docsUrl: "https://learn.microsoft.com/x" }];
   assert.equal(inLibrary(g, "developers.google.com", null)?.slug, "google"); assert.equal(inLibrary(g, "https://developers.google.com/youtube/v3", null), null); assert.equal(inLibrary(g, "https://learn.microsoft.com/en-us/linkedin/shared", null), null); assert.equal(inLibrary(g, "ms teams", lookUp("ms teams"))?.slug, "microsoft"); assert.equal(inLibrary(g, "YouTube", lookUp("YouTube")), null);
 });
+test("a well-known name starts at the page on registering an app", () => {
+  for (const [q, part] of [["HubSpot", "working-with-oauth"], ["Canva", "creating-integrations"], ["Zoom", "integrations/create"], ["Dialpad", "docs/oauth"], ["Jira", "oauth-2-3lo-apps"], ["Confluence", "oauth-2-3lo-apps"], ["Stripe", "api-authentication/oauth"], ["PayPal", "api/rest"], ["Twilio", "org-oauth-apps"], ["Airtable", "oauth-integrations"], ["OneDrive", "auth-register-app-v2"], ["SharePoint", "auth-register-app-v2"], ["Twitter", "developer-apps"]]) assert.ok(lookUp(q, true)?.starts[0].includes(part), `${q}: ${lookUp(q, true)?.starts[0]}`);
+});
+test("a provider whose app-registration page cannot be read starts at its developer site", () => {
+  // developer.salesforce.com answers 403 to a plain fetch, so no deep address there could be trusted.
+  assert.equal(lookUp("Salesforce", true)?.starts[0], "https://developer.salesforce.com");
+});
+test("no provider starts on a host shared by unrelated companies", () => { for (const q of ["Basecamp", "Pipedrive", "Reddit"]) assert.ok(!(lookUp(q, true)?.starts || []).some((u) => /github\.com|readme\.io/.test(u)), q); });

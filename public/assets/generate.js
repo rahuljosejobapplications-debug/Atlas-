@@ -1,4 +1,4 @@
-import { renderGuide, renderNoOauth, fillOwnApp, esc } from "./render.js?v=20261223b";
+import { renderGuide, renderNoOauth, fillOwnApp, esc } from "./render.js?v=20261223d";
 
 const form = document.getElementById("form");
 const query = document.getElementById("query");
@@ -70,7 +70,8 @@ async function readAnswer(res, onEvent) {
 function renderResult(payload) {
   const guide = payload.guide;
   const base = location.pathname.replace(/\/[^/]*$/, "/");
-  const share = `${location.origin}${base}guide#g=${base64url(JSON.stringify(guide))}`;
+  // A library guide has its own address. A generated one is carried inside its link.
+  const share = payload.library && /^[a-z0-9-]+$/.test(guide.slug || "") ? `${location.origin}/guide/${guide.slug}` : `${location.origin}${base}guide#g=${base64url(JSON.stringify(guide))}`;
   out.innerHTML = `
     <div class="tabs" style="margin-top:34px"><button class="tab" aria-selected="true">${payload.library ? "Library guide" : "Generated guide"}</button></div>
     ${payload.corrected ? `<div class="note">Showing <strong>${esc(payload.corrected.to)}</strong>. You typed “${esc(payload.corrected.from)}”. <button class="btn" type="button" id="exact">Search for exactly that</button></div>` : ""}

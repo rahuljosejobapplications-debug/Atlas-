@@ -1,5 +1,5 @@
 // What may join the library, and why the rest may not. No network here, so every rule can be tested.
-import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, readdirSync, unlinkSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, readdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { validateGuide } from "../../functions/lib/schema.js";
 import { claimsOf } from "../../functions/lib/claims.js";
@@ -30,6 +30,8 @@ export const GROUPS = {
 const USED_UP = /free AI allowance is used up|free allowance used up/i;
 const no = (group, reason) => ({ save: false, group, reason: String(reason || "no reason given").replace(/\s+/g, " ").slice(0, 400) });
 
+const NOT_ABOUT_APPS = /\b(?:do(?:es)? not|don't|doesn't)\s+(?:contain|describe|cover|include|explain|provide)\b[^.]{0,60}\b(?:regist|creat|oauth app|app registration)[^.]*/i;
+
 // app: { name, names, known }. payload: what /api/generate answers.
 export function judge(payload, app) {
   const last = (step) => (payload?.trace || []).filter((t) => t.step === step).at(-1)?.detail;
@@ -47,6 +49,9 @@ export function judge(payload, app) {
   if (payload.library || payload.savedAt || isSeed(g)) return no("crash", "the pipeline returned a stored guide, not a new one");
   if (!c || c.pending || c.failed) return no(USED_UP.test(last("compare")) ? "allowance" : "not_checked", last("compare") || "no claim check was recorded");
   if (m.draft) return no("draft", m.noSetupPage ? `no page explaining how to create an app among: ${g.sources.map((s) => s.url).join(", ")}` : "fewer than two claims are backed");
+  // True claims about the wrong thing: every line is backed, and the guide itself says it is not about registering an app.
+  const admits = `${g.summary} ${g.notes || ""}`.match(NOT_ABOUT_APPS);
+  if (admits) return no("draft", `the guide says it does not cover registering an OAuth app: "${admits[0]}"`);
   if (c.unchecked > 0) return no("not_checked", `${c.unchecked} of ${c.total} claims got no answer`);
   // Passing means more than running: at least two claims in three backed by words on the page, and a summary that holds.
   if (!(c.kept >= 2 && c.kept >= 2 * c.lowered)) return no("check_failed", `${c.kept} of ${c.total} claims were backed`);
@@ -77,20 +82,9 @@ const pretty = (o) => `${JSON.stringify(o, null, 2)}\n`;
 export const card = (g) => ({
   slug: g.slug, name: g.name, category: g.category, docsUrl: g.docsUrl, tagline: g.tagline || String(g.summary || "").slice(0, 200),
   difficulty: { score: g.difficulty.score, label: g.difficulty.label }, time: { handsOn: g.time.handsOn, approvalWait: g.time.approvalWait },
-  counts: { requirements: g.requirements.length, gotchas: g.gotchas.length }, ...(!isSeed(g) && { generated: true }),
+  counts: { requirements: g.requirements.length, gotchas: g.gotchas.length }, ...(!isSeed(g) && { generated: true }), ...(g.meta?.reviewed && { reviewed: true }), ...(g.meta?.scope && { scope: true }),
   find: g.gotchas.map((x) => x.text).join(" ").slice(0, 600),
 });
-
-// Every guide gets an address of its own: public/guide/<slug>/index.html, a copy of the one guide page.
-// Pages serves the directory form, so /guide/<slug> redirects once to /guide/<slug>/ and reloads work.
-export function writeGuidePages(root, lib) {
-  const shell = join(root, "public/guide.html");
-  if (!existsSync(shell)) return;
-  const page = readFileSync(shell, "utf8"), base = join(root, "public/guide");
-  mkdirSync(base, { recursive: true });
-  for (const g of lib.guides) { const dir = join(base, g.slug); mkdirSync(dir, { recursive: true }); write(join(dir, "index.html"), page); }
-  for (const f of readdirSync(base)) if (readdirSync(join(base, f)).length && !lib.guides.some((g) => g.slug === f)) rmSync(join(base, f), { recursive: true, force: true });
-}
 
 export const openLibrary = (root) => JSON.parse(readFileSync(join(root, "public/data/guides.json"), "utf8"));
 
@@ -102,19 +96,17 @@ export function writeLibrary(root, lib, { onlyParts = false } = {}) {
   for (const g of lib.guides) write(join(dir, `${g.slug}.json`), JSON.stringify(g));
   for (const f of readdirSync(dir)) if (f.endsWith(".json") && !lib.guides.some((g) => `${g.slug}.json` === f)) unlinkSync(join(dir, f));
   write(join(data, "index.json"), JSON.stringify({ schemaVersion: lib.schemaVersion, generatedAt: lib.generatedAt, guides: lib.guides.map(card) }));
-  writeGuidePages(root, lib);
   const readme = join(root, "README.md");
   if (existsSync(readme)) { const was = readFileSync(readme, "utf8"), now = was.replace(COUNT, (_, a, b) => `${a}${counts(lib)}${b}`); if (now !== was) write(readme, now); }
 }
 const COUNT = /(<!-- library-count -->)[\s\S]*?(<!-- \/library-count -->)/g;
-export const counts = (lib) => { const seeds = lib.guides.filter(isSeed).length, made = lib.guides.length - seeds; return `**${lib.guides.length} guides**: ${seeds} hand-seeded, ${made} written by the agent and saved after passing the claim check`; };
+export const counts = (lib) => { const seeds = lib.guides.filter(isSeed).length, redone = lib.guides.filter((g) => !isSeed(g) && g.meta.reviewed).length, made = lib.guides.length - seeds - redone; return `**${lib.guides.length} guides**: ${seeds} hand-seeded, ${made} written by the agent and saved after passing the claim check${redone ? `, ${redone} rewritten from the provider's docs after the agent's version was found wrong` : ""}`; };
 
 // Problems with the made files, for `npm test`.
 export function partsProblems(root, lib) {
   const out = [], data = join(root, "public/data"), read = (f) => { try { return readFileSync(join(data, f), "utf8"); } catch { return null; } };
   if (read("index.json") !== JSON.stringify({ schemaVersion: lib.schemaVersion, generatedAt: lib.generatedAt, guides: lib.guides.map(card) })) out.push("public/data/index.json does not match guides.json");
   for (const g of lib.guides) if (read(`guide/${g.slug}.json`) !== JSON.stringify(g)) out.push(`public/data/guide/${g.slug}.json does not match guides.json`);
-  if (existsSync(join(root, "public/guide.html"))) for (const g of lib.guides) if (!existsSync(join(root, "public/guide", g.slug, "index.html"))) out.push(`public/guide/${g.slug}/index.html is missing`);
   try { const m = [...readFileSync(join(root, "README.md"), "utf8").matchAll(COUNT)]; if (m.some((x) => !x[0].includes(counts(lib)))) out.push("the guide count in README.md is out of date"); } catch { /* no README */ }
   return out;
 }

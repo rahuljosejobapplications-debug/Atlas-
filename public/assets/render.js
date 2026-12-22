@@ -111,8 +111,12 @@ function claimCheckNote(g) {
   if (!g.meta || g.meta.generatedBy !== "agent") return "";
   const c = g.meta.claimCheck, n = (v) => Number(v) || 0;
   if (c && c.pending) return "";
-  if (!c || c.failed) return '<div class="note warn"><strong>Claims not double-checked.</strong> "Sourced" here means the agent read the linked page. Nothing compared the wording of each claim with it.</div>';
-  return `<div class="note"><strong>Each claim was compared with its page.</strong> A second reading by ${esc(c.model || "a model")} looked for the words behind ${n(c.total)} sourced claims: ${n(c.kept)} backed by a quote that code found on the page, ${n(c.lowered)} marked uncertain${n(c.unchecked) ? `, ${n(c.unchecked)} not answered` : ""}. ${c.notesRemoved ? "The advice paragraph was left out because the pages did not back it. " : ""}A real quote can still be read wrongly, so follow the link before relying on a claim. The hands-on time is an estimate and is not covered.</div>`;
+  // A guide rewritten after the generated one was found wrong. It has had no second-model check, and says so.
+  const r = g.meta.reviewed, fixed = Array.isArray(g.meta.corrections) ? g.meta.corrections : [];
+  if (r) return `<div class="note warn"><strong>Rewritten on ${esc(r.at)}, not run through the claim check.</strong> ${esc(r.note)}</div>`;
+  const later = fixed.length ? `<div class="note"><strong>Corrected after the check.</strong> ${fixed.map((x) => `${esc(x.at)}: ${esc(x.what)}`).join(" ")}</div>` : "";
+  if (!c || c.failed) return '<div class="note warn"><strong>Claims not double-checked.</strong> "Sourced" here means the agent read the linked page. Nothing compared the wording of each claim with it.</div>' + later;
+  return later + `<div class="note"><strong>Each claim was compared with its page.</strong> A second reading by ${esc(c.model || "a model")} looked for the words behind ${n(c.total)} sourced claims: ${n(c.kept)} backed by a quote that code found on the page, ${n(c.lowered)} marked uncertain${n(c.unchecked) ? `, ${n(c.unchecked)} not answered` : ""}. ${c.notesRemoved ? "The advice paragraph was left out because the pages did not back it. " : ""}A real quote can still be read wrongly, so follow the link before relying on a claim. The hands-on time is an estimate and is not covered.</div>`;
 }
 
 // Facts a developer needs that this guide does not give. Found by code, not by a model.
@@ -219,6 +223,8 @@ export function renderGuide(g) {
       ${g.meta && g.meta.claimCheck && g.meta.claimCheck.pending ? `<div class="note warn" role="status"><strong>Not checked yet.</strong> A second model is comparing each claim with its page now. Labels below can still change.</div>` : ""}
       ${draft ? `<div class="note warn"><strong>Draft, not a finished guide.</strong> ${g.meta.noSetupPage ? "The agent found no page explaining how to create an OAuth app here. That does not mean there isn't one. " : ""}${evidenceCounts.sourced >= 2 ? "" : (evidenceCounts.sourced === 1 ? "Only one claim here is" : "No claim here is") + " backed by a page the agent read. "}Check everything against the provider's own docs, or try again with a link to its OAuth page.</div>` : ""}
       <p class="lede" style="margin-top:12px">${esc(g.summary || "")}</p>
+      ${g.meta && g.meta.reviewed ? claimCheckNote(g) : ""}
+      ${g.meta && g.meta.scope ? `<div class="note warn"><strong>Not an OAuth app guide.</strong> ${esc(g.meta.scope)}</div>` : ""}
       ${g.meta && g.meta.claimCheck && g.meta.claimCheck.summaryProblem ? `<div class="note warn"><strong>Part of this summary is uncertain.</strong> ${esc(g.meta.claimCheck.summaryProblem)}</div>` : ""}
       <div class="meta-row">
         <span class="small muted">${esc(g.category || "")}</span>
@@ -322,7 +328,7 @@ export function renderGuide(g) {
     <section class="block">
       <h2>How this guide was checked</h2>
       <p class="block-sub">A claim is only <span class="badge badge-verified">verified</span> when code made the check and saved the url, the result and the time. Nothing a model asserted counts.</p>
-      ${claimCheckNote(g)}
+      ${(g.meta && g.meta.reviewed ? "" : claimCheckNote(g))}
       ${checksBlock(g)}
     </section>
 
@@ -359,7 +365,7 @@ export function guideCard(g) {
       <span>Hands-on (est.) <b>${esc((g.time && g.time.handsOn) || "?")}</b></span>
       <span>Approval <b>${esc((g.time && g.time.approvalWait) || "?")}</b></span>
       <span>${req} req &middot; ${got} gotchas</span>
-      <span>${made ? "agent-written, claims checked" : "hand-seeded"}</span>
+      <span>${g.scope || (g.meta && g.meta.scope) ? "not an OAuth app guide" : g.reviewed || (g.meta && g.meta.reviewed) ? "agent-written, then corrected" : made ? "agent-written, claims checked" : "hand-seeded"}</span>
     </div>
   </a>`;
 }

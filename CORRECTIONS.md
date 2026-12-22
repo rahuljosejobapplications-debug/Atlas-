@@ -28,8 +28,17 @@ These are the ones that matter, because they are the failure the product exists 
 
 **The page budget could starve the model call.** Cloudflare allows 50 subrequests per invocation. The page budget was 34 and the live endpoint checks could add 14 more, with every redirect counted again, so on a provider with a redirect-heavy site the fetch phase used the whole allowance and the model call failed with "Too many subrequests by single Worker invocation" before it could answer. The page budget is now 22 and the live checks 10, which leaves room for the claim check and the write on every path tried.
 
+**QuickBooks and DocuSign: true sentences, wrong guide.** Both passed the claim check, because every sentence was on a page. QuickBooks said Intuit's docs hold no setup steps: those pages need JavaScript, so the reader saw an empty page. DocuSign described signing in to a command-line tool. Both were rewritten from the providers' own pages by an AI reading them in a browser. They carry no claim check and say so at the top. The builder now refuses a guide that says it is not about registering an app.
+
+**Asana, Webflow, Squarespace: the approval line was too generous.** Each said there is no wait to use the app. Webflow's app works only in your own Workspace until it is approved. Squarespace starts apps in Demo Mode and does not say what that allows. Asana's pages disagree with each other: `publish-your-app` says a submission is needed for other organizations, and `share-your-app` says any workspace can authorize the app from a link. The Asana guide now says it is unclear and cites both.
+
+**Dailymotion, MessageBird, Bandwidth, Optimizely, Shopify: accurate, but not about an OAuth app for other companies.** They stay in the library with a notice at the top that says what they do cover.
+
+**A page that answers 200 can still be the wrong page.** The OneDrive app-registration address now shows an article about files in Microsoft Graph. Every address added to `functions/lib/providers.js` on 22 December was opened and read first.
+
 ## What could not be verified
 
+- **Some providers' setup pages cannot be used as a starting address.** Xero, Vimeo, Eventbrite and SurveyMonkey returned no text without JavaScript. Instagram's page returned an error. Reddit's only setup page found is in an archived repository. Basecamp and Pipedrive document it on github.com and readme.io, hosts shared with other companies, so using them would let the reader take another product's pages for theirs.
 - **Nobody has completed a real setup.** No account was registered, no app approved. Every "hands-on time" figure is an estimate and is labelled that way on the page.
 - **Approval turnaround is unpublished for most providers.** Where a provider states a figure it is recorded; where it does not, the guide says so rather than guessing. Spotify publishes no Business review time. Google publishes several, and they differ by scope tier.
 - **The claim check is not deterministic.** The same build, the same input and the same models produced one run that lowered three claims and another that lowered none. A generated guide is checked, not certified.

@@ -7,6 +7,7 @@ import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
 import { onRequestPost, onRequestGet } from "../functions/api/generate.js";
+import { onRequestGet as guidePage } from "../functions/guide/[slug].js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 const port = Number(process.env.PORT || 8788);
@@ -47,6 +48,15 @@ createServer(async (req, res) => {
       res.end(JSON.stringify({ ok: false, code: "crash", message: String(err && err.stack ? err.stack : err) }));
     }
     return;
+  }
+
+  // /guide/<slug>, as functions/guide/[slug].js serves it on Cloudflare.
+  const named = url.pathname.match(/^\/guide\/([^/]+)\/?$/);
+  if (named) {
+    const ASSETS = { fetch: async (u) => { const p = new URL(u).pathname, f = join(root, p === "/guide" ? "guide.html" : p); return readFile(f).then((b) => new Response(b), () => new Response("", { status: 404 })); } };
+    const response = await guidePage({ request: new Request(url), env: { ASSETS }, params: { slug: decodeURIComponent(named[1]) } });
+    res.writeHead(response.status, Object.fromEntries(response.headers));
+    return res.end(await response.text());
   }
 
   const path = normalize(url.pathname === "/" ? "/index.html" : url.pathname).replace(/^(\.\.[/\\])+/, "");

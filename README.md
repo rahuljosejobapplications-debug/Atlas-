@@ -12,7 +12,7 @@ An **OAuth app** is registered once with a provider. A **connection** is one use
 
 ## Scope
 
-A library plus a generator. The library holds <!-- library-count -->**58 guides**: 5 hand-seeded, 53 written by the agent and saved after passing the claim check<!-- /library-count -->. The generator writes a guide in the same shape for any app that is not on the shelf.
+A library plus a generator. The library holds <!-- library-count -->**67 guides**: 5 hand-seeded, 62 written by the agent and saved after passing the claim check<!-- /library-count -->. The generator writes a guide in the same shape for any app that is not on the shelf.
 
 The count is written by the script that adds guides, and `npm test` fails if it is wrong. The aim is a hundred. If it says fewer, that is how many passed: [LIBRARY-REPORT.md](LIBRARY-REPORT.md), written by the first run, lists every app left out and why.
 
@@ -43,7 +43,7 @@ Every card and guide page says which kind it is. For a decision that costs money
 ## What is here
 
 - **A library** (`/`): five hand-seeded guides, and agent-written ones that passed the claim check.
-- **A page per guide** (`/guide?id=google`): whether you need your own app, difficulty, time and approval wait, requirements, gotchas, steps with who does each, what to do if you get stuck, and every source.
+- **A page per guide** (`/guide/google`; the older `/guide?id=google` still opens): whether you need your own app, difficulty, time and approval wait, requirements, gotchas, steps with who does each, what to do if you get stuck, and every source.
 - **Live generation** (`/generate`): give an app name or website. An agent finds the provider's docs, writes a guide, checks its own claims, and gives you a link to share.
 - **What we checked and got wrong** (`/checks`): the mistakes we found in generated guides and what changed.
 

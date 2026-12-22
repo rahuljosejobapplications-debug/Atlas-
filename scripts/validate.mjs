@@ -43,8 +43,11 @@ for (const guide of library.guides) {
   }
 
   // An agent's guide is in the library only if its claims were compared with the pages, and every one got an answer.
-  const c = guide.meta?.claimCheck;
-  if (!isSeed(guide) && (!c || c.failed || c.pending || c.unchecked || guide.meta.draft || !(c.kept >= 2 && c.kept >= 2 * c.lowered))) fail(guide.slug, "an agent-written guide without a passed claim check");
+  // Two guides were rewritten from the docs after the agent's version was found wrong. They are named here, so the
+  // library builder cannot use this route, and each page says it has had no claim check.
+  const c = guide.meta?.claimCheck, r = guide.meta?.reviewed, rewritten = ["quickbooks", "docusign"].includes(guide.slug) && r?.by && r?.at && r?.note && !c;
+  if (r && !rewritten) fail(guide.slug, "marked as rewritten, but it is not one of the guides listed in validate.mjs");
+  if (!isSeed(guide) && !rewritten && (!c || c.failed || c.pending || c.unchecked || guide.meta.draft || !(c.kept >= 2 && c.kept >= 2 * c.lowered))) fail(guide.slug, "an agent-written guide without a passed claim check");
 
   const semantic = validateGuide(guide, { allowVerified: true });
   for (const e of semantic.errors.slice(0, 8)) fail(guide.slug, e);
