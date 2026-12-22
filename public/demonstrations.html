@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The five demonstrations — Atlas</title>
+<meta name="description" content="The five guides written and checked by hand, one for each kind of OAuth approval gate." />
+<link rel="stylesheet" href="/assets/style.css?v=20261223h" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/></svg>" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>Atlas</a>
+    <nav>
+      <a href="/">Guides</a>
+      <a href="/demonstrations" aria-current="page">Demonstrations</a>
+      <a href="/generate">Generate</a>
+      <a href="/checks">Checks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block">
+    <h1>The five, written and checked by hand</h1>
+    <p class="lede">These five were researched and written by a person against each provider's own documentation, one for each kind of approval gate. They are the demonstration of the format. Everything in <a href="/">the library</a> was written by the agent and kept only after a second model compared each claim with the page it came from; where that comparison did not happen, the guide says so on its own page.</p>
+  </section>
+
+  <section class="block">
+    <div class="grid" style="grid-template-columns:1fr">
+    <article class="card" style="display:block">
+      <h3 style="margin:0 0 6px"><a href="/guide/github">GitHub</a></h3>
+      <p style="margin:0 0 10px">No review of any kind: registering an app is a form and a callback URL, and the only gate is an organisation's own access restriction.</p>
+      <p class="small muted" style="margin:0">Approval wait as recorded: None &middot; difficulty Easy &middot; <a href="/guide/github">open the guide</a></p>
+    </article>
+    <article class="card" style="display:block">
+      <h3 style="margin:0 0 6px"><a href="/guide/microsoft">Microsoft (Entra ID)</a></h3>
+      <p style="margin:0 0 10px">The gate is the tenant. An administrator has to consent, so the work is as much persuading an IT department as it is reading documentation.</p>
+      <p class="small muted" style="margin:0">Approval wait as recorded: Minutes, once the prerequisites exist &middot; difficulty Heavy &middot; <a href="/guide/microsoft">open the guide</a></p>
+    </article>
+    <article class="card" style="display:block">
+      <h3 style="margin:0 0 6px"><a href="/guide/slack">Slack</a></h3>
+      <p style="margin:0 0 10px">Two gates in sequence: the app works unlisted at once, but distribution means a review that the provider measures in weeks, not days.</p>
+      <p class="small muted" style="margin:0">Approval wait as recorded: None unlisted; up to 10 business days then up to 10 weeks for a Marketplace listing &middot; difficulty Medium &middot; <a href="/guide/slack">open the guide</a></p>
+    </article>
+    <article class="card" style="display:block">
+      <h3 style="margin:0 0 6px"><a href="/guide/google">Google</a></h3>
+      <p style="margin:0 0 10px">Scopes decide the gate. A brand review is days, sensitive scopes are ten business days, and restricted scopes mean a security assessment.</p>
+      <p class="small muted" style="margin:0">Approval wait as recorded: 2-3 business days brand, 10 business days sensitive scopes, 6 weeks restricted scopes &middot; difficulty Heavy &middot; <a href="/guide/google">open the guide</a></p>
+    </article>
+    <article class="card" style="display:block">
+      <h3 style="margin:0 0 6px"><a href="/guide/spotify">Spotify</a></h3>
+      <p style="margin:0 0 10px">Quota decides the gate: a personal app is immediate, but reaching other people's accounts means a Business approval with no published time.</p>
+      <p class="small muted" style="margin:0">Approval wait as recorded: None on the Personal tier; no published time for Business approval &middot; difficulty Medium &middot; <a href="/guide/spotify">open the guide</a></p>
+    </article>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="small muted">The other guides are generated. <a href="/">Browse the library</a> or <a href="/generate">generate one for any provider</a>.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Atlas</span>
+    <span>&middot;</span>
+    <span>Each guide carries the date it was researched</span>
+    <span>&middot;</span>
+    <a href="/generate">Generate a guide</a>
+  </div>
+</footer>
+</body>
+</html>

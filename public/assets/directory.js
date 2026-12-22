@@ -3,7 +3,6 @@ import { guideCard } from "./render.js?v=20261223d";
 let guides = [];
 
 const grid = document.getElementById("grid");
-const demoGrid = document.getElementById("demo-grid");
 const filter = document.getElementById("filter");
 const sort = document.getElementById("sort");
 const count = document.getElementById("count");
@@ -34,13 +33,10 @@ function apply() {
   if (s === "wait") list.sort((a, b) => waitWeight(b) - waitWeight(a));
   if (s === "name") list.sort((a, b) => a.name.localeCompare(b.name));
 
-  // The five written and checked by hand sit in their own band above the library.
-  const hand = list.filter((g) => !g.generated), made = list.filter((g) => g.generated);
-  if (demoGrid) demoGrid.innerHTML = hand.length ? hand.map(guideCard).join("") : `<p class="muted">No hand-written guide matches that filter.</p>`;
-  grid.innerHTML = made.length
-    ? made.map(guideCard).join("")
+  grid.innerHTML = list.length
+    ? list.map(guideCard).join("")
     : `<p class="muted">No guide matches that filter.</p>`;
-  count.textContent = `${made.length} of ${guides.length - hand.length} written by the agent, plus ${hand.length} hand-written above`;
+  count.textContent = `${list.length} of ${guides.length} guides`;
 }
 
 async function load() {
