@@ -1,12 +1,66 @@
 # Library run report
 
-Updated 2026-12-22T18:01:31.084Z. Written by `npm run library`.
+Updated 2026-12-22T18:10:09.339Z. Written by `npm run library`.
 
-The library holds **49 guides**: 5 hand-seeded, 44 written by the agent and saved after passing the claim check. The target is 100.
+The library holds **53 guides**: 5 hand-seeded, 48 written by the agent and saved after passing the claim check. The target is 100.
 
-## Left out: 0
+## Left out: 24
 
-## Not tried yet: 92
+### No readable page at the address (1)
 
-Atlassian, Trello, Zoom, Salesforce, HubSpot, Stripe, Shopify, PayPal, Xero, Airtable, Monday.com, ClickUp, Todoist, Evernote, Bitbucket, Heroku, Cloudflare, Twilio, SendGrid, Mailgun, Postmark, Telegram, X, Facebook, Instagram, LinkedIn, Reddit, TikTok, YouTube, Vimeo, Apple, Amazon, eBay, Etsy, WooCommerce, BigCommerce, Wix, Contentful, Sanity, Storyblok, Algolia, Elastic, Datadog, New Relic, Sentry, PagerDuty, Opsgenie, Splunk, Grafana, LaunchDarkly, Segment, Amplitude, Mixpanel, Heap, Braze, Iterable, Klaviyo, Freshdesk, ServiceNow, Workday, BambooHR, Deel, Greenhouse, Lever, Ashby, Workable, Cal.com, Typeform, SurveyMonkey, Qualtrics, Lucid, Canva, Adobe, Dropbox Sign, Expensify, Brex, Ramp, Coinbase, Binance, Kraken, Fitbit, Strava, Philips Hue, Nest, SmartThings, IFTTT, Zapier, Make, n8n, Retool, Supabase, Firebase
+Look first at: the resolver.
+
+- **SharePoint**: https://sharepoint.com redirected more than 4 times; https://sharepoint.io fetch failed: fetch failed: ENOTFOUND; https://sharepoint.app fetch failed: fetch failed: ENOTFOUND; https://sharepoint.dev fetch failed: fetch failed: ENOTFOUND; https://sharepoint.ai fetch failed: fetch failed: ENOTFOUND
+
+### Site read, but no page about OAuth or registering an app was found (8)
+
+Look first at: the resolver, or the app has no OAuth.
+
+- **Salesforce**: Reached https://help.salesforce.com/s/?language=en_US but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **HubSpot**: Reached https://developers.hubspot.com but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **OneDrive**: Reached https://onedrive.io but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **Canva**: Reached https://www.canva.dev/docs/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **Zoom**: Reached https://www.zoom.com/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **Dialpad**: Reached https://www.dialpad.com/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **Instagram**: Reached https://developers.facebook.com/documentation/instagram-platform but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+- **Vimeo**: Reached https://developer.vimeo.com but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
+
+### Written, but too little of it is backed, or no setup page was found (11)
+
+Look first at: the resolver, or thin docs.
+
+- **Airtable**: no page explaining how to create an app among: https://airtable.com/developers/agents
+- **Jira**: no page explaining how to create an app among: https://developer.atlassian.com/platform/marketplace/rest/v2/, https://developer.atlassian.com/developer-guide/auth/, https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/, https://developer.atlassian.com/platform/marketplace/creating-a-server-app-package/
+- **Confluence**: no page explaining how to create an app among: https://developer.atlassian.com/platform/marketplace/rest/v2/, https://developer.atlassian.com/developer-guide/auth/, https://developer.atlassian.com/platform/marketplace/atlassian-developer-terms/, https://developer.atlassian.com/platform/marketplace/creating-a-server-app-package/
+- **Paypal**: no page explaining how to create an app among: https://developer.paypal.com/platforms/get-started, https://developer.paypal.com, https://www.paypal.com/us/brc/article/how-to-sell-on-facebook-marketplace, https://www.paypal.com/us/brc/case-study/southwest-airlines-used-hyperwallet-to-compensate-customers
+- **Twilio**: no page explaining how to create an app among: https://www.twilio.com/en-us/user-authentication-identity, https://www.twilio.com/en-us/use-cases/user-verification-identity, https://www.twilio.com/en-us/use-cases/fraud-prevention, https://www.twilio.com/docs
+- **Twitter**: no page explaining how to create an app among: https://docs.x.com/overview, https://docs.x.com/fundamentals/authentication/overview, https://docs.x.com/fundamentals/authentication/oauth-2-0/overview, https://docs.x.com/developer-guidelines
+- **LinkedIn**: no page explaining how to create an app among: https://learn.microsoft.com/en-us/linkedin/shared/authentication/authentication, https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access, https://learn.microsoft.com/en-us/linkedin/
+- **Facebook**: no page explaining how to create an app among: https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review/submission-guide, https://developers.facebook.com/documentation/facebook-login, https://developers.facebook.com/documentation/resp-plat-initiatives/individual-processes/app-review, https://developers.facebook.com/documentation/resp-plat-initiatives/indi
+- **YouTube**: no page explaining how to create an app among: https://developers.google.com/youtube?hl=pt-br
+- **Reddit**: no page explaining how to create an app among: https://www.reddit.com/dev/api
+- **Bitbucket**: no page explaining how to create an app among: https://developer.atlassian.com/cloud/bitbucket/rest/intro/, https://developer.atlassian.com/platform/marketplace/rest/v2/, https://developer.atlassian.com/developer-guide/auth/, https://developer.atlassian.com/cloud/bitbucket/
+
+### Written, but the claim check did not run on every claim (1)
+
+Look first at: the AI services.
+
+- **Stripe**: not done: took too long
+
+### The claim check found too much that the pages do not back (2)
+
+Look first at: the writing model.
+
+- **Trello**: the summary is not backed: Not backed by the pages read: The pages describe a legacy Trello Auth route and basic OAuth 1.0, as well as an OAuth 2.0 flow for confidential/public clients, but never state that Trello supports a 'modern OAuth 2.0 flow' alongside a 'legacy token flow' in these exact combined terms, nor…
+- **BigCommerce**: the summary is not backed: Not backed by the pages read: The claim stating that specific setup steps for OAuth app registration are not fully detailed is contradicted by the documentation which covers creating apps, generating credentials, and configuring scopes.
+
+### No model returned a guide that fits the schema (1)
+
+Look first at: the writing model.
+
+- **Tiktok**: The model's output did not pass the guide schema twice, so it was not shown. Errors: split.agent[0].text: missing; split.human[0].text: missing
+
+## Not tried yet: 130
+
+Datadog, Sentry, Snowflake, Databricks, MongoDB, Supabase, Railway, Auth0, Xero, FreshBooks, Netsuite, Ramp, Brex, Workday, BambooHR, Deel, Greenhouse, Lever, Personio, ClickUp, Basecamp, Todoist, Mural, Typeform, SurveyMonkey, Eventbrite, Ticketmaster, Wix, Contentful, Storyblok, LaunchDarkly, Mollie, Razorpay, Front, Gorgias, ServiceNow, Bitwarden, Pipedrive, Gong, Zoominfo, Pinecone, eBay, Monday, Threads, Workable, Recruitee, Canvas, Blackboard, Egnyte, Omnisend, Buffer, CrowdStrike Falcon, Microsoft 365, Webex Calling, Infisical, Genesys Cloud, Microsoft Fabric, Azure DevOps, SendPulse, NICE CXone, ServiceTitan, Zoho Projects, ClickFunnels 2.0, Site24x7, Lark, Webex Contact Center, Procore Core, Zoho Inventory, Salesforce Data 360, Jira Service Management, Linode, Zoom Phone, Procore Resource Management, TikTok Ads, Procore Field Operations, Coupa, Amelia, Sophos Central, Roblox, Azure SQL, Zoho Books, Zoom Contact Center, SignNow, Daytona, bexio, Microsoft Dynamics 365 Business Central, Microsoft Power Bi, SAP Ariba, freee, Buddy.Works, Microsoft Intune, PingOne, Deputy, PlanetScale, Zoho SalesIQ, Crowdin, Zoho Billing, OpenText Documentum REST Services, Zoho WorkDrive, Aikido Security, GetResponse, Microsoft Purview, Clover, GoTo Connect, Harvest, Zoho Analytics, SharePoint Graph, Procore Preconstruction, Zoho FSM, Google BigQuery, Cal, Rillet, Lawmatics, 8x8 Contact Center and Work, Dynatrace, Discord Bot, Smokeball, Zelt, Zoho Cliq, Zoho People, Dialogflow CX, Procore Company Admin, Borneo, MailUp, Zoho Expense, Snapchat, Zoho Invoice, Podio, Hugging Face, Polar
 

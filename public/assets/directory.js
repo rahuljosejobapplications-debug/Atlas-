@@ -43,7 +43,7 @@ async function load() {
   try {
     const read = async (file) => { const res = await fetch(file, { cache: "no-cache" }); if (!res.ok) throw new Error(`${file} returned ${res.status}`); return res.json(); };
     // The index holds what the cards need. The whole library is the fallback.
-    const data = await read("./data/index.json").catch(() => read("./data/guides.json"));
+    const data = await read("/data/index.json").catch(() => read("/data/guides.json"));
     guides = data.guides || [];
     apply();
   } catch (err) {

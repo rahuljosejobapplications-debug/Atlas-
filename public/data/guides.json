@@ -10602,6 +10602,903 @@
           }
         ]
       }
+    },
+    {
+      "name": "Outlook",
+      "category": "Identity Platform",
+      "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+      "tagline": "Implement OAuth 2.0 authorization code flows and token management using the Microsoft identity platform.",
+      "summary": "This guide covers registering and implementing OAuth 2.0 authorization code flows and token requests using the Microsoft identity platform. Developers must correctly configure parameters such as redirect URIs, scopes, and PKCE parameters to authenticate users and obtain tokens.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "The documentation details standard OAuth 2.0 flows with clear parameter requirements and error handling guidelines.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "note": "Standard auth code flow implementation details are documented. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Setting up endpoints, parameters, and handling token exchanges requires standard API integration effort.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided pages do not contain marketplace listing review times or app approval processes.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+          "note": "No review times or publishing approval details are mentioned in the provided pages."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The provided text does not mention policies regarding multi-tenant or other company installations.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "For the authorize request, client_id, response_type, redirect_uri, and scope are required parameters.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The second model called this supported, but the words it quoted are not on the pages read."
+          }
+        },
+        {
+          "text": "For the token request using authorization code, client_id, redirect_uri, grant_type, and code_verifier (if PKCE used) are required.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "Not backed by the pages read: The claim states client_id is a required parameter for the token request, but the source lists redirect_uri, grant_type, and code_verifier, and does not label client_id as a required parameter for this specific request."
+          }
+        },
+        {
+          "text": "Confidential web apps require a client_secret or client_assertion_type for the token request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “client_assertion_type required for confidential web apps”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Access tokens are short-lived, while refresh tokens for web apps and native apps don't have specified lifetimes.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “[...] Refresh tokens for web apps and native apps don't have specified lifetimes.”"
+          }
+        },
+        {
+          "text": "Single page apps get a token with a 24-hour lifetime, requiring a new authentication every day.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “Single page apps get a token with a 24-hour lifetime, requiring a new authentication every day.”"
+          }
+        },
+        {
+          "text": "Some permissions are admin-restricted; if requested from an organizational user without consent, a Global Administrator must be approached.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “[...] To request access to admin-restricted scopes, you should request them directly from a Global Administrator.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Send a request to the authorize endpoint",
+          "detail": "Direct the user to the `https://login.microsoftonline.com/{tenant}/oauth2/v2.0/authorize` endpoint with required parameters including client_id, response_type, redirect_uri, and scope.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “The authorization code flow begins with the client directing the user to the /authorize endpoint. [...]”"
+          }
+        },
+        {
+          "title": "Redeem the authorization code for an access token",
+          "detail": "Send a POST request to the `/{tenant}/oauth2/v2.0/token` endpoint with parameters including redirect_uri, grant_type, code_verifier, and client_secret (for confidential web apps).",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “Redeem the code by sending a POST request to the /token endpoint: [...]”"
+          }
+        },
+        {
+          "title": "Refresh the access token",
+          "detail": "Submit a POST request to the `/token` endpoint providing the refresh_token, grant_type=refresh_token, and client_secret (for web apps) when the access token expires.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “You can do so by submitting another POST request to the /token endpoint. Provide the refresh_token instead of the code . [...]”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "CORS policy blocks XMLHttpRequest to the token endpoint from your origin if CORS is not set up for your redirect URI.",
+          "action": "Visit your app registration and update the redirect URI for your app to use the spa type.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “If you attempt to use the authorization code flow without setting up CORS for your redirect URI, you'll see this error in the console: [...]”"
+          }
+        },
+        {
+          "problem": "User receives an error that they're not authorized to consent to admin-restricted permissions.",
+          "action": "Request access to admin-restricted scopes directly from a Global Administrator.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “If your application requests access to one of these permissions from an organizational user, the user receives an error message that says they're not authorized to consent to your…”"
+          }
+        },
+        {
+          "problem": "consent_required error returned when a scope parameter was used on the code redemption flow that the client app doesn't have permission to request.",
+          "action": "Send the user back to the /authorize endpoint with the correct scope to trigger consent.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "note": "The page says: “Returned when a scope parameter was used on the code redemption flow that the client app doesn't have permission to request. The client should send the user back to the /authorize…”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Send a request to the authorize endpoint",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “The authorization code flow begins with the client directing the user to the /authorize endpoint. [...]”"
+            }
+          },
+          {
+            "text": "Redeem the authorization code for an access token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “Redeem the code by sending a POST request to the /token endpoint: [...]”"
+            }
+          },
+          {
+            "text": "Refresh the access token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+              "note": "The page says: “You can do so by submitting another POST request to the /token endpoint. Provide the refresh_token instead of the code . [...]”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "None of the steps is marked as needing a person."
+          }
+        ]
+      },
+      "notes": "Ensure that parameters like client_secret and redirect URIs are properly URL-encoded and that platform-specific constraints (such as spa type for single-page apps or client secret restrictions for public clients) are respected.",
+      "sources": [
+        {
+          "title": "Microsoft identity platform and OAuth 2.0 authorization code flow - Microsoft identity platform | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow"
+        },
+        {
+          "title": "Microsoft identity platform token exchange scenario with SAML and OIDC/OAuth in Microsoft Entra ID - Microsoft identity platform | Microsoft Learn",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/scenario-token-exchange-saml-oauth"
+        }
+      ],
+      "slug": "outlook",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 12,
+          "kept": 10,
+          "lowered": 2,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "quote": "is to either sign in the sole current user, show the account picker if there are multiple users, or show the login page if there are no users signed in"
+          },
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+            "quote": "\"expires_in\": 3599,: \"scope\": \"https%3A%2F%2Fgraph.microsoft.com%2Fmail.read\","
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ],
+        "addedAt": "2026-12-22T18:04:26.201Z"
+      }
+    },
+    {
+      "name": "Shopify",
+      "category": "E-commerce Platform",
+      "docsUrl": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+      "tagline": "Enable secure customer authentication for your storefront using the Customer Account API.",
+      "summary": "To allow customers to sign in to your custom storefront, you register a Customer Account API client. This uses the OAuth 2.0 authorization code flow with PKCE to securely exchange authorization codes for access and refresh tokens.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires manual implementation of OAuth 2.0 with PKCE and database management for security tokens.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/authenticate-customers",
+          "note": "Requires database setup for PKCE verifiers and token storage. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Requires configuring API credentials, implementing OAuth endpoints, and setting up storage for security parameters and tokens.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided pages describe setting up an API client for a custom storefront, which does not require a marketplace review.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+          "note": "The documentation does not mention a review process for this specific API client type."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation covers configuring access for your own storefront/channels.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Enable customer accounts in Shopify admin.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+            "note": "The page says: “Shopify's customer accounts is required to use the Customer Account API.”"
+          }
+        },
+        {
+          "text": "HTTPS is required for all Callback URLs; localhost is not supported.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+            "note": "Not backed by the pages read: The claim says HTTPS, but the page also allows HTTP. The page says: “Shopify doesn't support the use of localhost or any http based URL due to security concerns”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Access tokens have an expiry time; use refresh tokens to obtain new ones.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/authenticate-checkouts",
+            "note": "The page says: “Refresh an expired token by making a POST request to the token endpoint with grant_type set to refresh_token.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Enable customer accounts",
+          "detail": "In Shopify admin, go to Settings > Customer accounts and set to 'Customer accounts'.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+            "note": "The page says: “1. From your Shopify admin, click Settings. 2. Click Customer accounts. 3. Under Accounts in online store and checkout section, click on Edit. 4. Choose Customer accounts. 5. Clic…”"
+          }
+        },
+        {
+          "title": "Configure Customer Account API client",
+          "detail": "In the Headless or Hydrogen sales channel, select your storefront to generate your Client ID and note the Auth/Token endpoints.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+            "note": "The page says: “7. Under Application endpoints, record the Authorization, Token, and Logout endpoints to be used in your requests.”"
+          }
+        },
+        {
+          "title": "Implement Authorization Request",
+          "detail": "Redirect the user to the Authorization endpoint with parameters: client_id, scope, response_type=code, redirect_uri, state, and PKCE parameters (code_challenge and code_challenge_method=S256).",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+            "note": "The page says: “Begin the flow by redirecting a user to the Authorization endpoint (recorded in Step 2 above) and specify the following required parameters: * scope *”"
+          }
+        },
+        {
+          "title": "Exchange code for token",
+          "detail": "POST the authorization code and code_verifier to the token endpoint to receive the access and refresh tokens.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+            "note": "The page says: “To obtain an access token, the client must make a POST request to the Token endpoint specified in Step 2 above, including the following required parameters: * grant_type : Set to…”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "Invalid redirect_uri or attempt to use localhost",
+          "action": "Ensure the redirect_uri matches the configured tunnel URL and is served over HTTPS.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/authenticate-customers",
+            "note": "Not backed by the pages read: The claim says HTTPS, but the page also allows HTTP. The page says: “Invalid redirect_uri Ensure the [customer_authentication] module is included in your shopify.app.toml file and the redirect_uri matches the tunnel url. Do not use a local host URL…”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Implement Authorization Request",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+              "note": "The page says: “Begin the flow by redirecting a user to the Authorization endpoint (recorded in Step 2 above) and specify the following required parameters: * scope *”"
+            }
+          },
+          {
+            "text": "Exchange code for token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+              "note": "The page says: “To obtain an access token, the client must make a POST request to the Token endpoint specified in Step 2 above, including the following required parameters: * grant_type : Set to…”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Enable customer accounts",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+              "note": "The page says: “1. From your Shopify admin, click Settings. 2. Click Customer accounts. 3. Under Accounts in online store and checkout section, click on Edit. 4. Choose Customer accounts. 5. Clic…”"
+            }
+          },
+          {
+            "text": "Configure Customer Account API client",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started",
+              "note": "The page says: “7. Under Application endpoints, record the Authorization, Token, and Logout endpoints to be used in your requests.”"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Getting started with the Customer Account API",
+          "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/getting-started"
+        },
+        {
+          "title": "Authenticate customers with the Customer Account API",
+          "url": "https://shopify.dev/docs/storefronts/headless/building-with-the-customer-account-api/authenticate-customers"
+        },
+        {
+          "title": "Authenticate checkouts",
+          "url": "https://shopify.dev/docs/storefronts/mobile/checkout-kit/authenticate-checkouts"
+        },
+        {
+          "title": "About app distribution",
+          "url": "https://shopify.dev/docs/apps/launch/distribution"
+        }
+      ],
+      "slug": "shopify",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 8,
+          "kept": 6,
+          "lowered": 2,
+          "unchecked": 0,
+          "notesRemoved": true
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others",
+            "url": "https://shopify.dev/docs/apps/launch/distribution",
+            "quote": "title: About app distribution: Learn about how to deploy and publish your app, and the ways that you can"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ],
+        "addedAt": "2026-12-22T18:06:03.445Z"
+      }
+    },
+    {
+      "name": "Klaviyo",
+      "category": "Marketing Platform",
+      "docsUrl": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+      "tagline": "Build multi-tenant OAuth applications for the Klaviyo ecosystem.",
+      "summary": "Klaviyo supports OAuth 2.0 for building public-facing integrations. Developers register applications in the Klaviyo dashboard or via the beta API, implement PKCE, and use OAuth tokens to access user data.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires implementing PKCE, managing token storage, and handling refresh logic correctly.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+          "note": "estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Setup involves app registration, PKCE implementation, secure token storage, and building a token refresh mechanism.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation discusses listing requirements but does not state a specific timeline for review completion.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+          "note": "Listing requirements are mentioned, but no specific review timeline is published."
+        },
+        "otherCompanies": {
+          "text": "Yes. An OAuth app starts as a draft that works for the owner's account, and can be developed for third-party use.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+            "note": "The page says: “The app starts as a draft: it works for the account that owns it, which is all local development needs. Listing it on the Klaviyo marketplace is a separate review.”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "The scope 'accounts:read' is required for every OAuth app.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+            "note": "The page says: “Note that accounts:read is required by default and must remain in your scopes list.”"
+          }
+        },
+        {
+          "text": "App registration requires Owner, Admin, or Manager roles.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+            "note": "The page says: “Note that only owner, admin, and manager roles can create OAuth apps in Klaviyo.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Token exchange must be performed against 'a.klaviyo.com'; using 'www.klaviyo.com' is blocked.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+            "note": "The page says: “Token exchange goes to https://a.klaviyo.com/oauth/token — NOT www.klaviyo.com. Using www for token calls is blocked by Klaviyo as of March 31, 2025.”"
+          }
+        },
+        {
+          "text": "Klaviyo returns the client secret only once at creation time.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+            "note": "The page says: “Name your application. Then, securely save your client secret and client ID. You won’t be able to view your client secret again, although you can generate a new one later.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register the app",
+          "detail": "Navigate to the Manage apps page, create a new app, configure Redirect URIs, and save the Client ID and Secret securely.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+            "note": "The page says: “Name your application. Then, securely save your client secret and client ID. You won’t be able to view your client secret again, although you can generate a new one later. When yo…”"
+          }
+        },
+        {
+          "title": "Set scopes",
+          "detail": "Identify required API scopes and configure them in the app settings, ensuring 'accounts:read' is included.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+            "note": "The page says: “Note that accounts:read is required by default and must remain in your scopes list.”"
+          }
+        },
+        {
+          "title": "Implement PKCE Flow",
+          "detail": "Redirect to 'https://www.klaviyo.com/oauth/authorize' with 'code_challenge' and 'code_challenge_method=S256', then exchange the authorization code at 'https://a.klaviyo.com/oauth/token'.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+            "note": "The page says: “Build the authorization URL — always uses https://www.klaviyo.com/oauth/authorize”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+            "check": {
+              "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+              "at": "2026-12-22T18:06:34.671Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://www.klaviyo.com/oauth/authorize; token_endpoint=https://a.klaviyo.com/oauth2/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "App registration or management fails due to missing permissions.",
+          "action": "Ensure the account user has Owner, Admin, or Manager privileges.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+            "note": "The page says: “Note that only owner, admin, and manager roles can create OAuth apps in Klaviyo.”"
+          }
+        },
+        {
+          "problem": "403 error during API calls or OAuth flows.",
+          "action": "Check if required scopes are missing from the app configuration.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+            "note": "The page says: “Scope mismatch — 403 errors usually mean the scope wasn't added in the Klaviyo app settings”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Implement PKCE Flow",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+              "note": "The page says: “Build the authorization URL — always uses https://www.klaviyo.com/oauth/authorize”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+              "check": {
+                "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+                "at": "2026-12-22T18:06:34.671Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://www.klaviyo.com/oauth/authorize; token_endpoint=https://a.klaviyo.com/oauth2/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Register the app",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+              "note": "The page says: “Name your application. Then, securely save your client secret and client ID. You won’t be able to view your client secret again, although you can generate a new one later. When yo…”"
+            }
+          },
+          {
+            "text": "Set scopes",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app",
+              "note": "The page says: “Note that accounts:read is required by default and must remain in your scopes list.”"
+            }
+          }
+        ]
+      },
+      "notes": "Apps created for internal use start as drafts. Marketplace listing is a separate process requiring adherence to specific app listing requirements.",
+      "sources": [
+        {
+          "title": "Klaviyo New OAuth Integration Skill",
+          "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL"
+        },
+        {
+          "title": "Create a public OAuth app | Klaviyo Developers",
+          "url": "https://developers.klaviyo.com/en/docs/create_a_public_oauth_app"
+        },
+        {
+          "title": "Developer guides | Klaviyo Developers",
+          "url": "https://developers.klaviyo.com/en/docs"
+        },
+        {
+          "title": "Get started with Klaviyo | Klaviyo Developers",
+          "url": "https://developers.klaviyo.com/en/docs/get_started"
+        }
+      ],
+      "slug": "klaviyo",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 10,
+          "kept": 10,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+            "quote": "Store the returned `access_token`, `refresh_token`, `expires_at = now + expires_in * 1000`"
+          },
+          {
+            "fact": "How to refresh a token",
+            "url": "https://developers.klaviyo.com/.well-known/skills/klaviyo-new-oauth/SKILL",
+            "quote": "Store the returned `access_token`, `refresh_token`, `expires_at = now + expires_in * 1000`"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ],
+        "addedAt": "2026-12-22T18:06:56.948Z"
+      },
+      "checks": [
+        {
+          "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:06:34.671Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://www.klaviyo.com/oauth/authorize; token_endpoint=https://a.klaviyo.com/oauth2/token"
+        },
+        {
+          "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:06:34.671Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://a.klaviyo.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:06:34.671Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token. Saw: grant_types_supported=[authorization_code,refresh_token]"
+        }
+      ]
+    },
+    {
+      "name": "PagerDuty",
+      "category": "Incident Management",
+      "docsUrl": "https://docs.pagerduty.com/developer/oauth-functionality",
+      "tagline": "Register apps to perform OAuth 2.0 flows on behalf of PagerDuty users.",
+      "summary": "PagerDuty supports two OAuth types: Classic User OAuth and Scoped OAuth. Publishing your app is required for Scoped OAuth to function on other accounts, whereas Classic User OAuth works across accounts upon registration but can be published for discovery.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires understanding specific OAuth grant flows, PKCE implementation, and navigating a formal app review process.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+          "note": "Requires choosing between OAuth types and handling specific parameter sets. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Includes app registration, configuring OAuth functionality, implementing the authorization code flow with PKCE, and optional submission for review.",
+        "approvalWait": "5 business days",
+        "approvalWaitWhy": "PagerDuty aims to review submissions and approve or reply with feedback within this timeframe.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://docs.pagerduty.com/developer/publish-an-app",
+          "note": "The page says: “We aim to review your submission and approve or reply with feedback within 5 business days.”"
+        },
+        "otherCompanies": {
+          "text": "No. Scoped OAuth apps only work on the account that created them until they are published and installed by an admin on the target account. Classic User OAuth apps can be used by other accounts immediately upon registration, but publishing is recommended.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "note": "The page says: “A Scoped OAuth app works on the account that created it as soon as it is registered. Until it has been submitted for review and approved, it behaves as a private app : it only wor…”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Registration requires a PagerDuty account, and only users with the role of Manager, Global Admin, or Account Owner can register apps.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/register-an-app",
+            "note": "The page says: “App Registration is available only to users with a base role of Manager, Global Admin or Account Owner.”"
+          }
+        },
+        {
+          "text": "Scoped OAuth apps must always use PKCE.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+            "note": "The page says: “In short: Scoped OAuth apps must always use PKCE”"
+          }
+        },
+        {
+          "text": "Authorization requests must include client_id, redirect_uri, response_type=code, and scope.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+            "note": "The page says: “redirect_uri | Registered with the app when OAuth functionality is added. PagerDuty will redirect here after a user grants or denies access to your app. | ✓”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Personal access tokens are distinct from OAuth; this guide covers OAuth-based app registration for third-party use.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+            "note": "Not backed by the pages read: The pages do not contain any information about personal access tokens or their distinction from OAuth."
+          }
+        },
+        {
+          "text": "For Scoped OAuth apps on other accounts, an admin on the customer's own workspace must perform an installation step before any user can authorize the app.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "note": "The page says: “Before any user on another account can authorize your app, an admin on that account must install it.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register the app",
+          "detail": "Navigate to Integrations > Developer Tools > App Registration, click 'New App', and complete the wizard.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/register-an-app",
+            "note": "The page says: “On the My Apps page, select New App. Enter a name for your app and a brief description, and complete the rest of the New App wizard as necessary.”"
+          }
+        },
+        {
+          "title": "Add OAuth functionality",
+          "detail": "On the app's configuration page, go to the Functionality section, click 'Add' on the OAuth card, and select Classic User OAuth or Scoped OAuth.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/register-an-app",
+            "note": "The page says: “2. Scroll down to the Functionality section of the page and click the Add button on the card which represents the functionality you would like to add.”"
+          }
+        },
+        {
+          "title": "Configure authorization code flow",
+          "detail": "Direct users to https://identity.pagerduty.com/oauth/authorize with required parameters (client_id, redirect_uri, response_type=code, scope) plus PKCE parameters (code_challenge, code_challenge_method=S256).",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+            "note": "The page says: “With PKCE — always for Scoped OAuth, and recommended for Classic User OAuth: GET https://identity.pagerduty.com/oauth/authorize?client_id={CLIENT_ID}&redirect_uri={REDIRECT_URI}&s…”"
+          }
+        },
+        {
+          "title": "Exchange code for token",
+          "detail": "Post to https://identity.pagerduty.com/oauth/token with grant_type=authorization_code, client_id, code, redirect_uri, and the code_verifier (and client_secret for confidential clients).",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+            "note": "The page says: “The body of the request should include the following parameters:”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "App is unable to work on other accounts.",
+          "action": "Submit the app for publication via the Distribution Form on the app configuration page.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "note": "The page says: “On your app's configuration page, scroll down to the App Type section and select the Public option and click on the Distribution Form button.”"
+          }
+        },
+        {
+          "problem": "User authorization fails on another account.",
+          "action": "Ensure an admin on the other account has installed the app via the installation link.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.pagerduty.com/developer/publish-an-app",
+            "note": "The page says: “To have your app installed on an account, give an admin on that account the following installation link, replacing [app_id] with the ID of your app: https://app.pagerduty.com/oaut…”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Configure authorization code flow",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+              "note": "The page says: “With PKCE — always for Scoped OAuth, and recommended for Classic User OAuth: GET https://identity.pagerduty.com/oauth/authorize?client_id={CLIENT_ID}&redirect_uri={REDIRECT_URI}&s…”"
+            }
+          },
+          {
+            "text": "Exchange code for token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+              "note": "The page says: “The body of the request should include the following parameters:”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Register the app",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.pagerduty.com/developer/register-an-app",
+              "note": "The page says: “On the My Apps page, select New App. Enter a name for your app and a brief description, and complete the rest of the New App wizard as necessary.”"
+            }
+          },
+          {
+            "text": "Add OAuth functionality",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.pagerduty.com/developer/register-an-app",
+              "note": "The page says: “2. Scroll down to the Functionality section of the page and click the Add button on the card which represents the functionality you would like to add.”"
+            }
+          }
+        ]
+      },
+      "notes": "Tokens generated via this flow have expiration dates; implementing refresh tokens is recommended for a better user experience. Classic User OAuth non-confidential clients cannot refresh tokens.",
+      "sources": [
+        {
+          "title": "OAuth Functionality",
+          "url": "https://docs.pagerduty.com/developer/oauth-functionality"
+        },
+        {
+          "title": "Workflow Integrations",
+          "url": "https://docs.pagerduty.com/ai-automation/automation/incident-workflows/workflow-integrations"
+        },
+        {
+          "title": "Register an App",
+          "url": "https://docs.pagerduty.com/developer/register-an-app"
+        },
+        {
+          "title": "Publish an App | PagerDuty Docs",
+          "url": "https://docs.pagerduty.com/developer/publish-an-app"
+        }
+      ],
+      "slug": "pagerduty",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 13,
+          "kept": 12,
+          "lowered": 1,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://docs.pagerduty.com/developer/oauth-functionality",
+            "quote": "\"expires_in\":864000: Note that our access tokens do expire after a defined period of time — so you may want to make sure that you implement OAuth refresh to prevent users needing to re-authorize your a"
+          }
+        ],
+        "addedAt": "2026-12-22T18:10:09.281Z"
+      }
     }
   ]
 }
