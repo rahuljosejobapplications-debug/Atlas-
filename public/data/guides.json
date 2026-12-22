@@ -8463,6 +8463,2105 @@
           "result": "The public metadata lists these grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:jwt-bearer. Saw: grant_types_supported=[authorization_code,refresh_token,urn:ietf:params:oauth:grant-type:device_code,urn:ietf:params:oauth:grant-type:jwt-bearer]"
         }
       ]
+    },
+    {
+      "name": "Copper",
+      "category": "CRM",
+      "docsUrl": "https://developer.copper.com/introduction/oauth/index.html",
+      "tagline": "Third-party integrations may take advantage of OAuth 2.0 for the purpose of authorizing and authenticating access to the Copper Developer API.",
+      "summary": "Copper uses the Authorization Code Grant flow to authenticate access to the Developer API. Developers must register their application to receive a client_id and client_secret, then implement an authorization redirect and a token exchange.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "The OAuth 2.0 flow follows standard authorization code grant steps with simple parameters and endpoints.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.copper.com/introduction/oauth/index.html",
+          "note": "Standard Authorization Code Grant flow described in documentation. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Setting up the HTTPS callback endpoint and implementing the authorize and token exchange requests.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The documentation does not mention a review or approval waiting period after registration.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.copper.com/introduction/oauth/index.html",
+          "note": "No review timeline or process is mentioned in the fetched documentation."
+        },
+        "otherCompanies": {
+          "text": "Yes. Third-party integrations may take advantage of OAuth 2.0 to cater to existing Copper customers.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/flow.html",
+            "note": "The page says: “Third-party integrations may take advantage of OAuth 2.0 for the purpose of authorizing and authenticating access to the Copper Developer API.”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Your application must provide an HTTPS callback endpoint capable of receiving POST requests.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/flow.html",
+            "note": "The page says: “Your application provides an HTTPS callback endpoint capable of receiving POST requests”"
+          }
+        },
+        {
+          "text": "You must register your application by contacting Copper and providing the name and purpose of your application as well as a URL to an HTTPS endpoint that will handle the secure callback to receive client_id and client_secret credentials.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/index.html",
+            "note": "The page says: “To register your application, contact us . You will need to provide the name and purpose of your application as well as a URL to an HTTPS endpoint that will handle the secure call…”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Active OAuth 2.0 connections are shown in the Copper user interface under Settings ➡ Integrations ➡ Active Integrations, where users or account administrators can revoke tokens.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/index.html",
+            "note": "The page says: “Active OAuth2.0 connections are shown in the Copper user interface, under Settings ➡ Integrations ➡ Active Integrations . This interface also lets users revoke their tokens.”"
+          }
+        },
+        {
+          "text": "Currently, access tokens do not expire and do not need to be refreshed.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/flow.html",
+            "note": "The page says: “Currently, access tokens do not expire and do not need to be refreshed.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register your application",
+          "detail": "Contact Copper to register your application, providing the name and purpose of your application and a URL to an HTTPS endpoint that will handle the secure callback. You will receive a client_id and client_secret.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/index.html",
+            "note": "The page says: “To register your application, contact us . You will need to provide the name and purpose of your application as well as a URL to an HTTPS endpoint that will handle the secure call…”"
+          }
+        },
+        {
+          "title": "Send the authorization request",
+          "detail": "Redirect the user to `https://app.copper.com/oauth/authorize` with parameters `response_type=code`, `client_id`, `redirect_uri`, `scope=developer/v1/all`, and optional `state` form-encoded.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/flow.html",
+            "note": "The page says: “GET https://app.copper.com/oauth/authorize?response_type = code & client_id ={ client_id } & redirect_uri ={ redirect_uri } & scope ={ scope } & state ={ state }”"
+          }
+        },
+        {
+          "title": "Exchange the authorization code for an access token",
+          "detail": "Send a POST request to `https://app.copper.com/oauth/token` with form-encoded parameters `grant_type=authorization_code`, `code`, `redirect_uri`, `client_id`, and `client_secret` to receive the `access_token`.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.copper.com/introduction/oauth/flow.html",
+            "note": "The page says: “curl -X POST \\ -H \"Content-Type: application/x-www-form-urlencoded\" \\ -d \"grant_type=authorization_code\" \\ -d \"code={code}\" \\ -d \"redirect_uri={redirect_uri}\" \\ -d \"client_id={cli…”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+            "check": {
+              "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+              "at": "2026-12-22T17:57:29.748Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://app.copper.com/oauth/authorize; token_endpoint=https://app.copper.com/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Send the authorization request",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.copper.com/introduction/oauth/flow.html",
+              "note": "The page says: “GET https://app.copper.com/oauth/authorize?response_type = code & client_id ={ client_id } & redirect_uri ={ redirect_uri } & scope ={ scope } & state ={ state }”"
+            }
+          },
+          {
+            "text": "Exchange the authorization code for an access token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.copper.com/introduction/oauth/flow.html",
+              "note": "The page says: “curl -X POST \\ -H \"Content-Type: application/x-www-form-urlencoded\" \\ -d \"grant_type=authorization_code\" \\ -d \"code={code}\" \\ -d \"redirect_uri={redirect_uri}\" \\ -d \"client_id={cli…”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+              "check": {
+                "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+                "at": "2026-12-22T17:57:29.748Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://app.copper.com/oauth/authorize; token_endpoint=https://app.copper.com/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Register your application",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.copper.com/introduction/oauth/index.html",
+              "note": "The page says: “To register your application, contact us . You will need to provide the name and purpose of your application as well as a URL to an HTTPS endpoint that will handle the secure call…”"
+            }
+          }
+        ]
+      },
+      "notes": "Copper uses a simple Authorization Code Grant flow with a permanent access token that does not expire or require refreshing, making token storage and management straightforward.",
+      "sources": [
+        {
+          "title": "Documentation - Copper Developer API",
+          "url": "https://developer.copper.com/introduction/oauth/flow.html"
+        },
+        {
+          "title": "Quickstart Guide - Copper Developer API",
+          "url": "https://developer.copper.com/introduction/oauth/quickstart.html"
+        },
+        {
+          "title": "Overview - Copper Developer API",
+          "url": "https://developer.copper.com/introduction/oauth/index.html"
+        }
+      ],
+      "slug": "copper",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 8,
+          "kept": 8,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:57:29.748Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://app.copper.com/oauth/authorize; token_endpoint=https://app.copper.com/oauth/token"
+        },
+        {
+          "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:57:29.748Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:57:29.748Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token. Saw: grant_types_supported=[authorization_code,refresh_token]"
+        },
+        {
+          "url": "https://app.copper.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:57:29.748Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://app.copper.com/oauth/registrations"
+        }
+      ]
+    },
+    {
+      "name": "Zoho",
+      "category": "API Integration",
+      "docsUrl": "https://www.zoho.com/developer/oauth/introduction.html",
+      "tagline": "Register an OAuth app with Zoho to access protected resources using authorization flows.",
+      "summary": "Register an application in the Zoho API console as one of several client types to obtain a Client ID and Client secret. Use these credentials to execute authorization flows, acquire access tokens and refresh tokens, and access protected Zoho APIs.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "Registering an app requires basic client details and selecting a client type in the Zoho API console.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://www.zoho.com/developer/oauth/register-app.html",
+          "note": "The steps to register an application are documented in the register-app page. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "15-30 min",
+        "handsOnWhy": "Setting up the app in the API console and configuring redirect URIs or domains is straightforward.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The read pages do not mention any review or approval process for registering an application.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://www.zoho.com/developer/oauth/register-app.html",
+          "note": "No review timeline is mentioned in the provided documentation."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. Why: The documentation explains how to register client types but does not state whether other companies or external users can install or use the app prior to a review or listing.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Client Name is required for all client types (Server-based, Client-based, Mobile-based, Non-browser based, and Self client).",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The page says: “Details required Server-based Client-based Mobile-based Non-browser based Self client Client Name Y Y Y Y Y”"
+          }
+        },
+        {
+          "text": "Homepage URL is required for Server-based, Client-based, Mobile-based, and Non-browser based applications.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The second model called this supported, but the words it quoted are not on the pages read."
+          }
+        },
+        {
+          "text": "Authorized Redirect URI is required for Server-based, Client-based, and Mobile-based applications, and must begin with https:// or http://.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The page says: “The URI should begin with https:// or http://.”"
+          }
+        },
+        {
+          "text": "Javascript Domain is required for Client-based Javascript applications and must begin with https:// or http://.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The page says: “The Javascript domain should begin with https:// or http://.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Access tokens have a lifetime of only 1 hour, and authorization codes are valid for 2 minutes.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/web-server-apps/overview.html",
+            "note": "The page says: “This code will be valid for 2 minutes.”"
+          }
+        },
+        {
+          "text": "For client-based applications, the client_secret is not required when revoking tokens, but it is mandatory for other applications.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/revoke-oauth-token.html",
+            "note": "The page says: “If your app is a client-based application , client_secret is not required. Otherwise, client_secret is mandatory.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Go to the Zoho API Console",
+          "detail": "Go to Zoho API console, then click GET STARTED.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The page says: “Go to Zoho API console , then click GET STARTED .”"
+          }
+        },
+        {
+          "title": "Choose Client Type and Create App",
+          "detail": "Hover over your application's client type and click CREATE NOW. If you've previously added an application, click ADD CLIENT in the top-right corner.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The page says: “Hover over your application's client type and click CREATE NOW . If you've previously added an application, click ADD CLIENT in the top-right corner.”"
+          }
+        },
+        {
+          "title": "Enter App Details",
+          "detail": "Enter the required details such as Client Name, Homepage URL, Authorized Redirect URI, or Javascript Domain depending on your client type, then click CREATE.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.zoho.com/developer/oauth/register-app.html",
+            "note": "The page says: “Enter the required details, then click CREATE .”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+              "at": "2026-12-22T17:57:43.734Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://accounts.zoho.com/oauth/v2/auth; token_endpoint=https://accounts.zoho.com/oauth/v2/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+                "at": "2026-12-22T17:57:43.734Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://accounts.zoho.com/oauth/v2/auth; token_endpoint=https://accounts.zoho.com/oauth/v2/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Go to the Zoho API Console",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.zoho.com/developer/oauth/register-app.html",
+              "note": "The page says: “Go to Zoho API console , then click GET STARTED .”"
+            }
+          },
+          {
+            "text": "Choose Client Type and Create App",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.zoho.com/developer/oauth/register-app.html",
+              "note": "The page says: “Hover over your application's client type and click CREATE NOW . If you've previously added an application, click ADD CLIENT in the top-right corner.”"
+            }
+          },
+          {
+            "text": "Enter App Details",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.zoho.com/developer/oauth/register-app.html",
+              "note": "The page says: “Enter the required details, then click CREATE .”"
+            }
+          }
+        ]
+      },
+      "notes": "Zoho requires developers to register applications based on the client architecture (server-based, client-based, mobile-based, non-browser based, or self client), which dictates the available flows and required configuration parameters like redirect URIs and javascript domains.",
+      "sources": [
+        {
+          "title": "Introduction | OAuth 2.0 - Zoho",
+          "url": "https://www.zoho.com/developer/oauth/introduction.html"
+        },
+        {
+          "title": "Register Your App | OAuth 2.0 - Zoho",
+          "url": "https://www.zoho.com/developer/oauth/register-app.html"
+        },
+        {
+          "title": "Revoke OAuth Token | OAuth 2.0 - Zoho",
+          "url": "https://www.zoho.com/developer/oauth/revoke-oauth-token.html"
+        },
+        {
+          "title": "Server-based Application - OAuth | Zoho Accounts",
+          "url": "https://www.zoho.com/developer/oauth/web-server-apps/overview.html"
+        }
+      ],
+      "slug": "zoho",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 9,
+          "kept": 8,
+          "lowered": 1,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://www.zoho.com/developer/oauth/introduction.html",
+            "quote": "However, in any method, access token will be provided only after the user grants permission through consent"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret",
+            "url": "https://www.zoho.com/developer/oauth/web-server-apps/overview.html",
+            "quote": "you can optionally use the authorization code flow with the Proof Key for Code Exchange (PKCE) extension for added security"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:57:43.734Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://accounts.zoho.com/oauth/v2/auth; token_endpoint=https://accounts.zoho.com/oauth/v2/token"
+        },
+        {
+          "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:57:43.734Z",
+          "result": "The public metadata lists PKCE: plain, S256. Saw: code_challenge_methods_supported=[plain,S256]"
+        },
+        {
+          "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:57:43.734Z",
+          "result": "The public metadata lists these grant types: authorization_code, implicit, refresh_token, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:jwt-bearer. Saw: grant_types_supported=[authorization_code,implicit,refresh_token,urn:ietf:params:oauth:grant-type:device_code,urn:ietf:params:oauth:grant-type:jwt-bearer]"
+        }
+      ]
+    },
+    {
+      "name": "Yotpo",
+      "category": "E-Commerce & Reviews",
+      "docsUrl": "https://docs.yotpo.com/docs/registering-a-new-app",
+      "tagline": "Register an OAuth app to integrate with Yotpo merchant data.",
+      "summary": "To register an app that many merchants install, you must apply to become a technology partner, receive approval, and send your app details to the Yotpo team. Once created, you receive an Application ID and Application Secret to handle OAuth 2.0 authentication and token exchange.",
+      "difficulty": {
+        "score": 2,
+        "label": "Medium",
+        "why": "App registration requires submitting details to the Yotpo team to receive credentials.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+          "note": "App registration is handled by sending details to the team. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Gathering required integration details and setting up the OAuth endpoints.",
+        "approvalWait": "not published",
+        "approvalWaitWhy": "The documentation does not state a specific review timeline.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+          "note": "No specific review timeline is documented in the pages read."
+        },
+        "otherCompanies": {
+          "text": "Yes. Shared merchants can install the integration and authorize your app.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.yotpo.com/docs/authenticating",
+            "note": "The page says: “Whenever a shared merchant installs your integration (app) for the first time, a standard OAuth 2.0 flow will be initiated”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Send Developer Name, Developer Contact URL, Developer Contact Email, Technology Name, Technology Description, Application Name, Application Icon, Short Description, Long Description, Redirect URL, Start Install URL, product lines, partner categories, and test account info to the Yotpo team.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+            "note": "The page says: “Developer Contact Email”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The access token does not expire unless the merchant removed the integration or there is a security concern.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.yotpo.com/docs/authenticating",
+            "note": "The page says: “The access token is generated once per merchant and does not expire unless the merchant removed the integration in Yotpo or there is a security concern.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Apply to become a technology partner",
+          "detail": "Sign up for a free Yotpo test account and apply to become a technology partner to receive approval from the team.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+            "note": "The page says: “To get started, you will need a Yotpo test account. If you do not already have one, start by signing up for a free account here”"
+          }
+        },
+        {
+          "title": "Send app details for registration",
+          "detail": "Send your app details including Developer Name, Contact URL, Contact Email, Technology Name, Technology Description, Application Name, Application Icon, Short Description, Long Description, Redirect URL, Start Install URL, product lines, partner categories, and test account information to the Yotpo team so they can create your app.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+            "note": "The page says: “Once done, please send these details to Our team can create the app for you and send you your Application ID (also known as \"Kong Client ID”) and Application Secret.”"
+          }
+        },
+        {
+          "title": "Implement the OAuth token exchange",
+          "detail": "Send a POST request to `https://developers.yotpo.com/v2/oauth2/token` with `grant_type` (set to `authorization_code`), `client_id`, `client_secret`, `redirect_uri`, and `code` in the request body to generate an access token.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.yotpo.com/reference/generate-a-token",
+            "note": "The page says: “\"redirect_uri\": { \"type\": \"string\", \"description\": \"The redirect/callback URI provided upon app creation. Your token will be sent there\"”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+              "at": "2026-12-22T17:58:36.358Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.yotpo.com/authorize; token_endpoint=https://auth.yotpo.com/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Implement the OAuth token exchange",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.yotpo.com/reference/generate-a-token",
+              "note": "The page says: “\"redirect_uri\": { \"type\": \"string\", \"description\": \"The redirect/callback URI provided upon app creation. Your token will be sent there\"”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+                "at": "2026-12-22T17:58:36.358Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.yotpo.com/authorize; token_endpoint=https://auth.yotpo.com/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Apply to become a technology partner",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+              "note": "The page says: “To get started, you will need a Yotpo test account. If you do not already have one, start by signing up for a free account here”"
+            }
+          },
+          {
+            "text": "Send app details for registration",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+              "note": "The page says: “Once done, please send these details to Our team can create the app for you and send you your Application ID (also known as \"Kong Client ID”) and Application Secret.”"
+            }
+          }
+        ]
+      },
+      "notes": "Yotpo requires manual submission of your app metadata to their team to obtain your Application ID and Application Secret.",
+      "sources": [
+        {
+          "title": "Generate Access Token",
+          "url": "https://docs.yotpo.com/reference/generate-a-token"
+        },
+        {
+          "title": "Authenticating with OAuth 2.0",
+          "url": "https://docs.yotpo.com/docs/authenticating"
+        },
+        {
+          "title": "Registering your integration & opening a test account",
+          "url": "https://docs.yotpo.com/docs/registering-a-new-app"
+        },
+        {
+          "title": "Retrieve star distribution for a product",
+          "url": "https://docs.yotpo.com/reference/storefront-star-distribution"
+        }
+      ],
+      "slug": "yotpo",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 6,
+          "kept": 6,
+          "lowered": 0,
+          "unchecked": 0,
+          "summaryProblem": "Not backed by the pages read: The claim says this must be done, but the page presents it as a choice. The page says: “Once done, please send these details to Our team can create the app for you and send you your Application ID (also known as \"Kong Client ID”) and Application Secret. Please keep t…”"
+        },
+        "gaps": [
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://docs.yotpo.com/docs/registering-a-new-app",
+            "quote": "There is no separate Loyalty scope or approval: the token from the standard app install also works on the `/loyalty/v3/...` partner endpoin"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:58:36.358Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.yotpo.com/authorize; token_endpoint=https://auth.yotpo.com/oauth/token"
+        },
+        {
+          "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:58:36.358Z",
+          "result": "The public metadata lists PKCE: S256, plain. Saw: code_challenge_methods_supported=[S256,plain]"
+        },
+        {
+          "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:58:36.358Z",
+          "result": "The public metadata lists these grant types: client_credentials, authorization_code, refresh_token, password, implicit, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:token-exchange, http://auth0.com/oauth/grant-type/password-realm, http://auth0.com/oauth/grant-type/passwordless/otp, http://auth0.com/oauth/grant-type/mfa-oob, http://auth0.com/oauth/grant-type/mfa-otp, http://auth0.com/oauth/grant-type/mfa-recovery-code. Saw: grant_types_supported=[client_credentials,authorization_code,refresh_token,password,implicit,urn:ietf:params:oauth:grant-type:device_code,u"
+        },
+        {
+          "url": "https://auth.yotpo.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:58:36.358Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://auth.yotpo.com/oidc/register"
+        }
+      ]
+    },
+    {
+      "name": "Wrike",
+      "category": "Project Management",
+      "docsUrl": "https://developers.wrike.com/docs/introduction",
+      "tagline": "Connect your tools to Wrike workspaces via OAuth 2.0.",
+      "summary": "Wrike uses the OAuth 2.0 authorization code flow to allow third-party applications to access user data. You must register your application in the Wrike App Console to receive the required client credentials for your integration.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "The flow follows standard OAuth 2.0 procedures with clear documentation on required parameters and endpoint usage.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+          "note": "estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "15-20 min",
+        "handsOnWhy": "Setup involves navigating the App Console, configuring OAuth parameters, and implementing the exchange of authorization codes for tokens.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation does not outline an application review or marketplace listing process.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.wrike.com/docs/introduction",
+          "note": "Documentation contains no mention of an app approval process or wait times."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation describes the OAuth 2.0 flow generally but does not define settings for multi-tenant installation or public marketplace availability.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "A working web server with a public address that can handle Wrike requests using the HTTPS protocol.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “We assume that you have a working web server with a public address that can correctly handle Wrike requests. Redirect URI should comply with OAuth2 standard requirements and utili…”"
+          }
+        },
+        {
+          "text": "Authorization request parameters: client_id and response_type (must be set to 'code').",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “| `response_type` | Required | Whether the endpoint returns an authorization code. For web applications, a value of `code` should be used. |”"
+          }
+        },
+        {
+          "text": "Token exchange parameters: client_id, client_secret, grant_type (must be 'authorization_code'), and the authorization code retrieved from the previous step.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “grant_type=authorization_code”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Permanent access tokens provide access to all data in a Wrike account and do not expire, making them unsuitable for apps intended to be used by multiple users; use OAuth 2.0 instead.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “Generally for production purposes, OAuth 2.0 is the preferred method of authorization in the Wrike API. However if you'd like to simply test the API features or create an applicat…”"
+          }
+        },
+        {
+          "text": "Authorization codes expire in 10 minutes.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “Please note that the authorization code is only valid for **10 minutes**.”"
+          }
+        },
+        {
+          "text": "Access tokens are valid for one hour; the application must use a refresh token to obtain a new access token.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “Each access token is valid for one hour. After the access token has expired, the application should refresh it to continue.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register your application",
+          "detail": "Log in to the Wrike App Console to register your application and retrieve your Client ID and Client Secret.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “Before you get started with OAuth 2.0 authorization, you'll need to register and properly set up the Wrike API application. Each application is assigned a unique Client ID and Cli…”"
+          }
+        },
+        {
+          "title": "Request authorization",
+          "detail": "Redirect the user to the Wrike authorization endpoint at https://login.wrike.com/oauth2/authorize/v4 with your client_id, response_type='code', and any necessary scopes.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “https://login.wrike.com/oauth2/authorize/v4?client_id= &response_type=”"
+          }
+        },
+        {
+          "title": "Exchange code for token",
+          "detail": "Post the received authorization code along with your client_id and client_secret to https://login.wrike.com/oauth2/token to receive an access_token and refresh_token.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “POST https://login.wrike.com/oauth2/token”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "Authorization code expired.",
+          "action": "Ensure the code exchange occurs within 10 minutes of receiving the code.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “Please note that the authorization code is only valid for **10 minutes**.”"
+          }
+        },
+        {
+          "problem": "Access token expired.",
+          "action": "Use the refresh_token to request a new access token via the POST /oauth2/token endpoint.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "note": "The page says: “Each access token is valid for one hour. After the access token has expired, the application should refresh it to continue.”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Request authorization",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "note": "The page says: “https://login.wrike.com/oauth2/authorize/v4?client_id= &response_type=”"
+            }
+          },
+          {
+            "text": "Exchange code for token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "note": "The page says: “POST https://login.wrike.com/oauth2/token”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Register your application",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+              "note": "The page says: “Before you get started with OAuth 2.0 authorization, you'll need to register and properly set up the Wrike API application. Each application is assigned a unique Client ID and Cli…”"
+            }
+          }
+        ]
+      },
+      "notes": "Developer documentation identifies OAuth 2.0 as the preferred method for production integrations. While permanent tokens exist, they are restricted to personal or single-user testing scenarios.",
+      "sources": [
+        {
+          "title": "Build with Wrike",
+          "url": "https://developers.wrike.com/docs/introduction"
+        },
+        {
+          "title": "Oauth 2.0 Authorization",
+          "url": "https://developers.wrike.com/docs/oauth-20-authorization"
+        },
+        {
+          "title": "Query Timesheets",
+          "url": "https://developers.wrike.com/reference/gettimesheetsempty"
+        },
+        {
+          "title": "Submit Request Form",
+          "url": "https://developers.wrike.com/reference/postrequest_formssinglesubmit"
+        }
+      ],
+      "slug": "wrike",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 11,
+          "kept": 11,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://developers.wrike.com/docs/oauth-20-authorization",
+            "quote": "\"expires_in\": \"3600\",: \"host\": \"www.wrike.com\""
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Smartsheet",
+      "category": "Project Management",
+      "docsUrl": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+      "tagline": "Register and configure OAuth applications to access user resources with consent.",
+      "summary": "Smartsheet allows you to register applications via their Developer Tools to implement an OAuth 2.0 flow. Registered apps can be made publicly available for other users to discover and authorize.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "The registration process is a straightforward web-based form within the Smartsheet Developer Tools interface.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "note": "The process involves simple steps in a web UI as documented. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "15-30 min",
+        "handsOnWhy": "Requires account registration, profile creation, and app configuration steps.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided text does not mention an app review or approval process for marketplace listing.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+          "note": "The documentation does not define timelines or requirements for application review or approval."
+        },
+        "otherCompanies": {
+          "text": "Yes. By enabling the 'Publish App?' setting, the app's profile page becomes publicly available for others to learn about and potentially use.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "note": "Not backed by the pages read: The page does not state that users can use the app before any review or that the public profile allows them to use it."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "The email address used to register for Developer Tools must be a licensed Smartsheet user on a Business plan or higher.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.smartsheet.com/register",
+            "note": "The page says: “The email address used to register for Developer Tools must belong to an existing licensed Smartsheet user on a Business plan or higher.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "If an application interacts with Smartsheet directly and does not require user authorization (e.g., using a personal API key), you do not need to register for Developer Tools.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://developers.smartsheet.com/register",
+            "note": "Not backed by the pages read: The page does not mention using a personal API key in this context."
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register for Developer Tools",
+          "detail": "Navigate to the Developer Tools Registration page, enter a user account email, and submit the form to agree to the Developer Agreement.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "note": "The page says: “Go to the Developer Tools Registration page. In the Developer Tools Registration page, enter the email address of a user account to associate with your apps. Read the Smartsheet D…”"
+          }
+        },
+        {
+          "title": "Create Developer Profile",
+          "detail": "In the Smartsheet application, go to your Account icon, select Developer Tools, and click Create Developer Profile to name your profile.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "note": "The page says: “In the Smartsheet application, select your Account icon in the lower-left corner and then select Developer Tools... . The Developer Tools window appears. Click Create Developer Pr…”"
+          }
+        },
+        {
+          "title": "Register App",
+          "detail": "Within Developer Tools, click Create New App and provide the app name, description, URL, support contact, and redirect URL. Select 'Publish App?' if you want the app profile to be public.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "note": "The page says: “Click Create New App . The Create New App form appears. In the Create New App form, enter the following information: App name: A name to identify your app to the user App descript…”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "Smartsheet denies the developer tools registration request.",
+          "action": "Consult with your Customer Success Manager.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+            "note": "The page says: “Note: If Smartsheet denies your request, consult with your Customer Success Manager.”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "None of the steps is marked as something an agent can do alone."
+          }
+        ],
+        "human": [
+          {
+            "text": "Register for Developer Tools",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "note": "The page says: “Go to the Developer Tools Registration page. In the Developer Tools Registration page, enter the email address of a user account to associate with your apps. Read the Smartsheet D…”"
+            }
+          },
+          {
+            "text": "Create Developer Profile",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "note": "The page says: “In the Smartsheet application, select your Account icon in the lower-left corner and then select Developer Tools... . The Developer Tools window appears. Click Create Developer Pr…”"
+            }
+          },
+          {
+            "text": "Register App",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth",
+              "note": "The page says: “Click Create New App . The Create New App form appears. In the Create New App form, enter the following information: App name: A name to identify your app to the user App descript…”"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "OAuth",
+          "url": "https://developers.smartsheet.com/api/smartsheet/guides/advanced-topics/oauth"
+        },
+        {
+          "title": "Register for Smartsheet Developer Tools",
+          "url": "https://developers.smartsheet.com/register"
+        },
+        {
+          "title": "Partner Directory | Smartsheet",
+          "url": "https://www.smartsheet.com/marketplace/partners"
+        },
+        {
+          "title": "Smartsheet Control Center | Smartsheet",
+          "url": "https://www.smartsheet.com/marketplace/premium-apps/control-center"
+        }
+      ],
+      "slug": "smartsheet",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 7,
+          "kept": 5,
+          "lowered": 2,
+          "unchecked": 0,
+          "summaryProblem": "The second model called this supported, but the words it quoted are not on the pages read.",
+          "notesRemoved": true
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Webex",
+      "category": "Communication",
+      "docsUrl": "https://developer.webex.com/meeting/docs/basics",
+      "tagline": "Register a Webex integration or app to access Webex on behalf of users or organizations.",
+      "summary": "To access Webex APIs for other users or maintain access beyond personal tokens, register an OAuth integration. Follow the setup steps to configure your app, handle the callback, and exchange codes for access and refresh tokens.",
+      "difficulty": {
+        "score": 2,
+        "label": "Medium",
+        "why": "Requires configuring a redirect URI, handling authorization callbacks, and securely exchanging codes for token pairs.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.webex.com/meeting/docs/basics",
+          "note": "Documentation outlines the full OAuth flow requirements and parameter handling. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-30 min",
+        "handsOnWhy": "Setting up the app in the developer portal and implementing the code exchange takes a short time.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The read pages do not state any review timeline or mandatory listing process for integrations.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.webex.com/meeting/docs/basics",
+          "note": "No review time is documented in the provided text."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. Why: The fetched pages describe creating an integration and handling user auth, but do not specify whether other companies can install it without review.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "A registered Webex integration and its client ID and client secret.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.webex.com/meeting/docs/basics",
+            "note": "The page says: “and its client ID and client secret.”"
+          }
+        },
+        {
+          "text": "A redirect URI that exactly matches one of the URIs registered for the integration.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.webex.com/meeting/docs/basics",
+            "note": "The page says: “- A redirect URI that exactly matches one of the URIs registered for the integration.”"
+          }
+        },
+        {
+          "text": "The minimum integration scopes required by your application.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.webex.com/meeting/docs/basics",
+            "note": "The page says: “- The minimum integration scopes required by your application.”"
+          }
+        },
+        {
+          "text": "A server that can receive the OAuth callback and protect the client secret and tokens.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.webex.com/meeting/docs/basics",
+            "note": "The page says: “- A server that can receive the OAuth callback and protect the client secret and tokens.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Each Webex user account is limited to 20 integrations.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "The page cited for this was not one of the pages read, so the source was removed."
+          }
+        },
+        {
+          "text": "The client secret is shown only when you create or regenerate the integration, so copy it immediately.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "The page cited for this was not one of the pages read, so the source was removed."
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create an integration",
+          "detail": "Sign in and open My Webex Apps, select Create a New App, then select Create an Integration. Enter a user-facing name and description, and add an icon. Add each redirect URI that your application can use for the OAuth callback, select only the required integration scopes, save the integration, and copy its client ID and client secret.",
+          "actor": "human",
+          "evidence": {
+            "label": "uncertain",
+            "note": "The page cited for this was not one of the pages read, so the source was removed."
+          }
+        },
+        {
+          "title": "Request permission",
+          "detail": "Send the user to the Webex authorization endpoint `https://webexapis.com/v1/authorize` with query parameters response_type=code, client_id, redirect_uri, scope, and a unique state value.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.webex.com/meeting/docs/basics",
+            "note": "The page says: “Send the user to the Webex authorization endpoint:”"
+          }
+        },
+        {
+          "title": "Handle the callback and exchange tokens",
+          "detail": "Receive the callback with the code and state at your redirect_uri, verify the state, and send an application/x-www-form-urlencoded POST request to `https://webexapis.com/v1/access_token` with grant_type=authorization_code, client_id, client_secret, code, and redirect_uri.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.webex.com/meeting/docs/basics",
+            "note": "The page says: “After the user approves access, Webex redirects the browser to the registered `redirect_uri`. The callback includes the one-time authorization code and the state value”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Request permission",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.webex.com/meeting/docs/basics",
+              "note": "The page says: “Send the user to the Webex authorization endpoint:”"
+            }
+          },
+          {
+            "text": "Handle the callback and exchange tokens",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.webex.com/meeting/docs/basics",
+              "note": "The page says: “After the user approves access, Webex redirects the browser to the registered `redirect_uri`. The callback includes the one-time authorization code and the state value”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Create an integration",
+            "evidence": {
+              "label": "uncertain",
+              "note": "The page cited for this was not one of the pages read, so the source was removed."
+            }
+          }
+        ]
+      },
+      "notes": "Webex uses a straightforward OAuth 2.0 authorization code flow requiring explicit registration of redirect URIs and scopes in the developer portal before initiating API calls.",
+      "sources": [
+        {
+          "title": "Webex Meetings | Webex for Developers",
+          "url": "https://developer.webex.com/meeting/docs/basics"
+        }
+      ],
+      "slug": "webex",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 6,
+          "kept": 6,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RingCentral",
+      "category": "Communications",
+      "docsUrl": "https://developers.ringcentral.com/guide/authentication/quick-start",
+      "tagline": "Register an OAuth app with RingCentral and integrate using authorization code flow.",
+      "summary": "This guide covers registering an OAuth application in the RingCentral Developer Console, configuring authorization code flow parameters, and handling tokens. It also details server-to-server connection options using JWT credentials.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "The Developer Console provides a straightforward app creation wizard and clear parameter guidelines.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+          "note": "Quick start provides explicit steps to create an app and set up redirect URIs and scopes. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Setting up the Developer Console app, configuring redirect URIs, and implementing the authorization code flow codebase takes a short amount of time.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation does not contain any mention of a review or approval timeline for apps.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+          "note": "No review or approval process or duration is mentioned in the fetched text."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation mentions private apps callable using credentials from the same account, but does not describe the general multi-tenant policy for other companies.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Must specify a redirect URI matching `http://localhost:5000/oauth2callback` or registered redirect URLs for security purposes.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/oauth-request",
+            "note": "The page says: “For security purposes, the URL you specify here must match one of the Redirect URLs you have registered for this corresponding application.”"
+          }
+        },
+        {
+          "text": "Authorize request must include `response_type=code`, `client_id`, and `redirect_uri`.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/oauth-request",
+            "note": "The page says: “https://platform.ringcentral.com/restapi/oauth/authorize?response_type=code&client_id=<CLIENTID>&redirect_uri=<URL (escaped)>”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The password (ROPC) grant type is obsolete and restricted, so use authorization code flow or JWT instead.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/jwt/jwt-for-public-apps",
+            "note": "The page says: “The above technique was necessary because the OAuth \"password\" (or \"resource owner password credentials\" - ROPC) grant type was only permitted to be used with private applications.”"
+          }
+        },
+        {
+          "text": "RingCentral ignores any value passed in the `state` parameter and echoes it back.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/oauth-request",
+            "note": "The page says: “RingCentral ignores any value passed in this parameter and echoes it back as a parameter to the specified redirect URI.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create a RingCentral app",
+          "detail": "Log in or create a RingCentral account, go to Console/Apps, and click the 'Create App' button. Select \"REST API App\" under \"What type of app are you creating?\" and click \"Next.\"",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+            "note": "The page says: “Select \"REST API App\" under \"What type of app are you creating?\" Click \"Next.\"”"
+          }
+        },
+        {
+          "title": "Configure authentication and redirect URI",
+          "detail": "Under \"Authentication\", select \"3-legged OAuth flow authorization code\" and then \"Server-side web app\". Specify the redirect URI as `http://localhost:5000/oauth2callback`.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+            "note": "The page says: “Under \"Authentication\" select \"3-legged OAuth flow authorization code\" and then \"Server-side web app.\"”"
+          }
+        },
+        {
+          "title": "Configure security permissions and visibility",
+          "detail": "Under \"Security\", add permissions such as `ReadCallLog` and select \"This app is private and will only be callable using credentials from the same RingCentral account.\"",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+            "note": "The page says: “Under \"Security\" select \"This app is private and will only be callable using credentials from the same RingCentral account.\"”"
+          }
+        },
+        {
+          "title": "Retrieve client credentials",
+          "detail": "After saving, note the Client ID and Client Secret from the app's dashboard to use in your application environment.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+            "note": "The page says: “When you are done, you will be taken to the app's dashboard. Make note of the Client ID and Client Secret. We will be using those momentarily.”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://platform.ringcentral.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://platform.ringcentral.com/.well-known/openid-configuration",
+              "at": "2026-12-22T17:59:20.640Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://platform.ringcentral.com/restapi/oauth/authorize; token_endpoint=https://platform.ringcentral.com/restapi/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://platform.ringcentral.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://platform.ringcentral.com/.well-known/openid-configuration",
+                "at": "2026-12-22T17:59:20.640Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://platform.ringcentral.com/restapi/oauth/authorize; token_endpoint=https://platform.ringcentral.com/restapi/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Create a RingCentral app",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+              "note": "The page says: “Select \"REST API App\" under \"What type of app are you creating?\" Click \"Next.\"”"
+            }
+          },
+          {
+            "text": "Configure authentication and redirect URI",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+              "note": "The page says: “Under \"Authentication\" select \"3-legged OAuth flow authorization code\" and then \"Server-side web app.\"”"
+            }
+          },
+          {
+            "text": "Configure security permissions and visibility",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+              "note": "The page says: “Under \"Security\" select \"This app is private and will only be callable using credentials from the same RingCentral account.\"”"
+            }
+          },
+          {
+            "text": "Retrieve client credentials",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+              "note": "The page says: “When you are done, you will be taken to the app's dashboard. Make note of the Client ID and Client Secret. We will be using those momentarily.”"
+            }
+          }
+        ]
+      },
+      "notes": "RingCentral's developer platform supports standard 3-legged OAuth authorization code flows with optional PKCE, as well as alternative server-to-server integration using JWT credentials.",
+      "sources": [
+        {
+          "title": "Getting started using OAuth authorization code flow",
+          "url": "https://developers.ringcentral.com/guide/authentication/quick-start"
+        },
+        {
+          "title": "Generating an authorization request",
+          "url": "https://developers.ringcentral.com/guide/authentication/oauth-request"
+        },
+        {
+          "title": "Using JWT to help customers connect to an application",
+          "url": "https://developers.ringcentral.com/guide/authentication/jwt/jwt-for-public-apps"
+        },
+        {
+          "title": "RingEX Integration Apps | RingCentral Developers",
+          "url": "https://developers.ringcentral.com/guide/video"
+        }
+      ],
+      "slug": "ringcentral",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 8,
+          "kept": 8,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others",
+            "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+            "quote": "Using JWT for public apps: Auth code grant type"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token",
+            "url": "https://developers.ringcentral.com/guide/authentication/quick-start",
+            "quote": "Using refresh tokens: Technical deep-dives"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "url": "https://platform.ringcentral.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:59:20.640Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://platform.ringcentral.com/restapi/oauth/authorize; token_endpoint=https://platform.ringcentral.com/restapi/oauth/token"
+        },
+        {
+          "url": "https://platform.ringcentral.com/.well-known/openid-configuration",
+          "at": "2026-12-22T17:59:20.640Z",
+          "result": "The public metadata lists PKCE: plain, S256. Saw: code_challenge_methods_supported=[plain,S256]"
+        }
+      ]
+    },
+    {
+      "name": "Aircall",
+      "category": "Communication",
+      "docsUrl": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+      "tagline": "Build public integrations for Aircall's phone and messaging platform.",
+      "summary": "To build a public app for multiple Aircall customers, you must register as a technology partner to receive OAuth credentials. Your application must implement an install URI and a redirect URI to handle the authorization code flow, allowing admins to consent to data access.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires implementing OAuth endpoints for installation and callback and managing persistent token storage.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+          "note": "Documentation outlines specific server-side implementation steps. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Development time depends on implementing the web server endpoints and OAuth handshake logic.",
+        "approvalWait": "5 business days",
+        "approvalWaitWhy": "Aircall reviews technology partner applications before providing access to developer credentials.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+          "note": "The page says: “We'll review your application and get back to you within 5 business days. If you are approved, you'll receive instructions to move on to the Build & Launch”"
+        },
+        "otherCompanies": {
+          "text": "No. Applications must be approved via the technology partner program to be accessible to other Aircall customers.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+            "note": "The page says: “An app designed for use in a single Aircall account. It does not require a review process, marketplace listing, or OAuth flow, and it is authenticated with API keys scoped to that…”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Registration as a Technology Partner to receive client_id and client_secret.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+            "note": "The page says: “If you are approved, you'll receive instructions to move on to the Build & Launch phase, where we'll set up your developer account, OAuth credentials, and everything else you need…”"
+          }
+        },
+        {
+          "text": "Support for HTTPS on all redirect and install URIs.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+            "note": "The page says: “Redirect URIs must use HTTPS as they will communicate over SSL connection.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Private apps for a single account do not use OAuth and are authenticated via account-scoped API keys.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+            "note": "The page says: “An app designed for use in a single Aircall account. It does not require a review process, marketplace listing, or OAuth flow, and it is authenticated with API keys scoped to that…”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Apply for partnership",
+          "detail": "Submit the technology partner application form to Aircall to be considered for developer account access.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+            "note": "The page says: “We'll review your application and get back to you within 5 business days. If you are approved, you'll receive instructions to move on to the Build”"
+          }
+        },
+        {
+          "title": "Implement the install endpoint",
+          "detail": "Create an endpoint that redirects the administrator to https://dashboard.aircall.io/oauth/authorize with parameters: client_id, redirect_uri, response_type=code, and scope=public_api.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+            "note": "The page says: “const finalUrl = aircallUrl + '?client_id=' + clientId + '&redirect_uri=' + callbackUri + '&response_type=code' + '&scope=public_api'; // Redirect immediately this request to the…”"
+          }
+        },
+        {
+          "title": "Handle the redirect callback",
+          "detail": "Implement an endpoint to receive the authorization code, which must be exchanged for an access token within 10 minutes.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+            "note": "The page says: “Aircall will provide an OAuth code in the query param that will expire 10min after being generated. This OAuth code needs to be exchanged for a permanent access_token via the Publ…”"
+          }
+        },
+        {
+          "title": "Exchange code for token",
+          "detail": "Send a POST request to https://api.aircall.io/v1/oauth/token with code, redirect_uri, client_id, client_secret, and grant_type=authorization_code.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+            "note": "The page says: “Retrieving this access_token can be done by sending a HTTP POST request to https://api.aircall.io/v1/oauth/token with the following body params: code : the OAuth code sent by Airc…”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Implement the install endpoint",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+              "note": "The page says: “const finalUrl = aircallUrl + '?client_id=' + clientId + '&redirect_uri=' + callbackUri + '&response_type=code' + '&scope=public_api'; // Redirect immediately this request to the…”"
+            }
+          },
+          {
+            "text": "Handle the redirect callback",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+              "note": "The page says: “Aircall will provide an OAuth code in the query param that will expire 10min after being generated. This OAuth code needs to be exchanged for a permanent access_token via the Publ…”"
+            }
+          },
+          {
+            "text": "Exchange code for token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works",
+              "note": "The page says: “Retrieving this access_token can be done by sending a HTTP POST request to https://api.aircall.io/v1/oauth/token with the following body params: code : the OAuth code sent by Airc…”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Apply for partnership",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.aircall.io/docs/how-to-publish-an-app",
+              "note": "The page says: “We'll review your application and get back to you within 5 business days. If you are approved, you'll receive instructions to move on to the Build”"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Get started with Aircall OAuth | Aircall",
+          "url": "https://developers.aircall.io/tutorials/how-aircall-oauth-flow-works"
+        },
+        {
+          "title": "How to publish an App",
+          "url": "https://developer.aircall.io/docs/how-to-publish-an-app"
+        },
+        {
+          "title": "The most connected _AI ecosystem for voice and messaging_",
+          "url": "https://aircall.io/integrations/"
+        }
+      ],
+      "slug": "aircall",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 9,
+          "kept": 9,
+          "lowered": 0,
+          "unchecked": 0,
+          "notesRemoved": true
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      }
+    },
+    {
+      "name": "MessageBird",
+      "category": "Communications",
+      "docsUrl": "https://bird.com/docs/guides/authentication",
+      "tagline": "Register API keys and integrate Bird verification services into your applications.",
+      "summary": "MessageBird provides documentation on workspace API keys, authentication scopes, and OAuth tokens for the CLI and MCP server. The provided pages do not describe how to register a third-party OAuth app for other companies to authorize. They explain workspace API keys and delegated CLI access.",
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "why": "The fetched documentation describes creating workspace API keys and signing into the CLI or MCP server via browser OAuth, but does not cover registering third-party multi-tenant apps.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://bird.com/docs/guides/authentication",
+          "note": "Documentation covers workspace API keys and delegated CLI/MCP OAuth tokens. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "10-20 min",
+        "handsOnWhy": "Creating a workspace API key or logging in via the CLI takes only a few moments.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "No third-party app review or approval process is documented in the fetched pages.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://bird.com/docs/guides/authentication",
+          "note": "No review timeline or third-party OAuth app registration details are present in the documentation."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The fetched documentation discusses internal workspace API keys and delegated CLI/MCP user tokens, but does not mention multi-tenant app installations for other companies.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "API key creation requires the api_keys:write scope.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://bird.com/docs/guides/authentication",
+            "note": "The page says: “Key issuance needs the api_keys:write scope”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The full API key is shown exactly once in the response that creates it and cannot be retrieved later.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://bird.com/docs/guides/authentication",
+            "note": "The page says: “The full key is returned once , in the response that creates it. You cannot retrieve the plaintext later.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Open API Keys settings",
+          "detail": "Create keys in the dashboard under Platform tools > Developer tools > API keys.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://bird.com/docs/guides/authentication",
+            "note": "The page says: “Create keys in the dashboard under Platform tools > Developer tools > API keys .”"
+          }
+        },
+        {
+          "title": "Create a key via CLI",
+          "detail": "Run bird auth login --scope api_keys:write followed by bird api-keys create to create a key.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://bird.com/docs/guides/authentication",
+            "note": "The page says: “bird auth login --scope api_keys:write --scope emails:write”"
+          }
+        },
+        {
+          "title": "Manage Connected Apps",
+          "detail": "Revoke access for tools under Profile > Connected apps.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://bird.com/docs/guides/authentication",
+            "note": "The page says: “You can revoke access for each tool under Profile > Connected apps .”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://bird.com/.well-known/oauth-authorization-server",
+            "check": {
+              "url": "https://bird.com/.well-known/oauth-authorization-server",
+              "at": "2026-12-22T17:59:43.287Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://platform.bird.com/v1/oauth/authorize; token_endpoint=https://platform.bird.com/v1/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Create a key via CLI",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://bird.com/docs/guides/authentication",
+              "note": "The page says: “bird auth login --scope api_keys:write --scope emails:write”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://bird.com/.well-known/oauth-authorization-server",
+              "check": {
+                "url": "https://bird.com/.well-known/oauth-authorization-server",
+                "at": "2026-12-22T17:59:43.287Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://platform.bird.com/v1/oauth/authorize; token_endpoint=https://platform.bird.com/v1/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Open API Keys settings",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://bird.com/docs/guides/authentication",
+              "note": "The page says: “Create keys in the dashboard under Platform tools > Developer tools > API keys .”"
+            }
+          },
+          {
+            "text": "Manage Connected Apps",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://bird.com/docs/guides/authentication",
+              "note": "The page says: “You can revoke access for each tool under Profile > Connected apps .”"
+            }
+          }
+        ]
+      },
+      "notes": "The provided documentation focuses on workspace API keys, resource limits, and CLI/MCP delegated OAuth tokens rather than third-party OAuth app registration.",
+      "sources": [
+        {
+          "title": "Authentication &amp; API keys · Docs — Bird",
+          "url": "https://bird.com/docs/guides/authentication"
+        },
+        {
+          "title": "Authoring WhatsApp templates · Docs — Bird",
+          "url": "https://bird.com/docs/guides/whatsapp/authoring-templates"
+        },
+        {
+          "title": "OTP providers compared: login codes by SMS, WhatsApp and email",
+          "url": "https://bird.com/verify-api/compare/otp-providers"
+        },
+        {
+          "title": "Verify API for developers",
+          "url": "https://bird.com/verify-api"
+        }
+      ],
+      "slug": "messagebird",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 5,
+          "kept": 5,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one",
+            "url": "https://bird.com/verify-api/compare/otp-providers",
+            "quote": "Best for a first login code with no sender registration and no verification fee"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      },
+      "checks": [
+        {
+          "url": "https://bird.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:59:43.287Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://platform.bird.com/v1/oauth/authorize; token_endpoint=https://platform.bird.com/v1/oauth/token"
+        },
+        {
+          "url": "https://bird.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:59:43.287Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://bird.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:59:43.287Z",
+          "result": "The public metadata lists these grant types: authorization_code, urn:ietf:params:oauth:grant-type:device_code, refresh_token, urn:ietf:params:oauth:grant-type:jwt-bearer. Saw: grant_types_supported=[authorization_code,urn:ietf:params:oauth:grant-type:device_code,refresh_token,urn:ietf:params:oauth:grant-type:jwt-bearer]"
+        },
+        {
+          "url": "https://bird.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T17:59:43.287Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://platform.bird.com/v1/oauth/register"
+        }
+      ]
+    },
+    {
+      "name": "Bandwidth",
+      "category": "Communication APIs",
+      "docsUrl": "https://dev.bandwidth.com/",
+      "tagline": "Bandwidth provides communication APIs for voice and messaging authentication.",
+      "summary": "The provided documentation describes a machine-to-machine authentication process using OAuth 2.0 client credentials. It does not contain instructions for registering an app to be used by other companies or users.",
+      "difficulty": {
+        "score": 2,
+        "label": "Medium",
+        "why": "Requires implementing a token caching and refresh flow in a secure server environment.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://www.bandwidth.com/glossary/minting/",
+          "note": "estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Implementation requires setting up secure token storage and the logic to refresh tokens based on the 3600-second expiration.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation does not describe a review or approval process for third-party applications.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://www.bandwidth.com/glossary/minting/",
+          "note": "Documentation provides technical setup steps but does not mention application review workflows."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The provided text covers machine-to-machine authentication for your own application, but not settings for multi-tenant or third-party OAuth app authorization.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Client ID and Client Secret generated in the Bandwidth App.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/minting/",
+            "note": "The page says: “You create API credentials (a Client ID and a Client Secret) in the Bandwidth App, then follow these steps:”"
+          }
+        },
+        {
+          "text": "A secure server environment to store and mint tokens.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/caching-token-caching/",
+            "note": "The page says: “Mint and store tokens on a server in a secure environment. Never place your Client Secret or a token in client-side code.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Never place your Client Secret or an access token in client-side code.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/caching-token-caching/",
+            "note": "The page says: “Never place your Client Secret or a token in client-side code.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create credentials",
+          "detail": "Create your Client ID and Client Secret in the Bandwidth App.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/minting/",
+            "note": "The page says: “You create API credentials (a Client ID and a Client Secret) in the Bandwidth App, then follow these steps:”"
+          }
+        },
+        {
+          "title": "Mint access token",
+          "detail": "Send a POST request to https://api.bandwidth.com/api/v1/oauth2/token with grant_type=client_credentials and authenticate using your Client ID and Client Secret.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/minting/",
+            "note": "The page says: “Authenticate the request with your Client ID and Client Secret, using client_id and client_secret body parameters.”"
+          }
+        },
+        {
+          "title": "Cache token",
+          "detail": "Store the returned access_token and refresh it 5 to 10 seconds before the expires_in value (default 3600 seconds) is reached.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/caching-token-caching/",
+            "note": "The page says: “Request a new token 5 to 10 seconds before the cached token expires, then replace the cached copy.”"
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "API requests fail authentication.",
+          "action": "Request a new token from the token endpoint using your Client ID and Client Secret, then retry the request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://www.bandwidth.com/glossary/minting/",
+            "note": "The page says: “API requests that use an expired token fail authentication. Request a new token from the token endpoint with your current Client ID and Client Secret, then retry the request.”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Mint access token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.bandwidth.com/glossary/minting/",
+              "note": "The page says: “Authenticate the request with your Client ID and Client Secret, using client_id and client_secret body parameters.”"
+            }
+          },
+          {
+            "text": "Cache token",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.bandwidth.com/glossary/caching-token-caching/",
+              "note": "The page says: “Request a new token 5 to 10 seconds before the cached token expires, then replace the cached copy.”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Create credentials",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://www.bandwidth.com/glossary/minting/",
+              "note": "The page says: “You create API credentials (a Client ID and a Client Secret) in the Bandwidth App, then follow these steps:”"
+            }
+          }
+        ]
+      },
+      "notes": "The documentation focuses exclusively on machine-to-machine client credentials flow. There is no information regarding OAuth apps that others can authorize or how to list such apps in a marketplace.",
+      "sources": [
+        {
+          "title": "What Is Minting? API Token Minting with OAuth 2.0 | Bandwidth",
+          "url": "https://www.bandwidth.com/glossary/minting/"
+        },
+        {
+          "title": "Token Caching: Reuse Bandwidth OAuth 2.0 Tokens | Bandwidth",
+          "url": "https://www.bandwidth.com/glossary/caching-token-caching/"
+        },
+        {
+          "title": "Understanding API Keys: What They Are and How They Work | Bandwidth",
+          "url": "https://www.bandwidth.com/glossary/api-key/"
+        },
+        {
+          "title": "Phone Call Verification & Authentication for Contact Centers | Bandwidth",
+          "url": "https://www.bandwidth.com/products/call-verification/"
+        }
+      ],
+      "slug": "bandwidth",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 7,
+          "kept": 7,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How to refresh a token",
+            "url": "https://www.bandwidth.com/glossary/minting/",
+            "quote": "Bandwidth SDKs at the versions listed above mint, cache, and refresh tokens for you after you supply your Client ID and Client Secret"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://www.bandwidth.com/glossary/minting/",
+            "quote": "The token carries the permissions assigned to your credentials, so each Client ID reaches only the APIs you allow"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ]
+      }
     }
   ]
 }
