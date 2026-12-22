@@ -1,4 +1,4 @@
-import { renderGuide, renderNoOauth, fillOwnApp, esc } from "./render.js?v=20261223d";
+import { renderGuide, renderNoOauth, fillOwnApp, esc } from "./render.js?v=20261223m";
 
 const form = document.getElementById("form");
 const query = document.getElementById("query");

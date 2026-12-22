@@ -12,6 +12,7 @@
     "deploy:project": "wrangler pages project create oauth-atlas --production-branch main",
     "dev:local": "node scripts/dev-server.mjs",
     "library": "node scripts/build-library.mjs",
+    "corrections": "node scripts/corrections.mjs",
     "library:parts": "node scripts/build-library.mjs --parts"
   },
   "devDependencies": {

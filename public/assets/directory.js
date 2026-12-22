@@ -1,4 +1,4 @@
-import { guideCard } from "./render.js?v=20261223d";
+import { guideCard } from "./render.js?v=20261223m";
 
 let guides = [];
 

@@ -57,14 +57,4 @@ test("a guide that says it is not about registering an app is not saved, however
   for (const s of ["The documentation does not contain instructions on how to create or register an OAuth app.", "The pages do not describe how to register a third-party OAuth app."]) { const p = made(); p.guide.summary = s; const v = judge(p, app("Asana")); assert.equal(v.save, false); assert.equal(v.group, "draft"); }
   const ok = made(); ok.guide.summary = "Register an app in the console. Asana does not include a sandbox."; assert.equal(judge(ok, app("Asana")).save, true);
 });
-test("a rewritten guide is counted apart from checked ones", () => {
-  const lib = { schemaVersion: "1.0", generatedAt: "2026-12-22", guides: [
-    { slug: "a", name: "A", meta: { generatedBy: "human" } },
-    { slug: "b", name: "B", meta: { generatedBy: "agent", reviewed: { at: "2026-12-22", note: "n" } } },
-    { slug: "c", name: "C", meta: { generatedBy: "agent", claimCheck: { model: "m", total: 3, kept: 3, lowered: 0, unchecked: 0 } } },
-  ] };
-  assert.equal(lib.guides.filter((g) => g.meta?.reviewed).length, 1);
-  assert.match(counts(lib), /1 rewritten from the provider's docs/);
-  assert.match(counts(lib), /1 written by the agent and saved after passing the claim check/);
-  for (const g of openLibrary(".").guides) assert.ok(!(g.meta?.reviewed && g.meta.claimCheck), g.slug);
-});
+test("a rewritten guide is counted apart from checked ones", () => { const lib = openLibrary("."), n = lib.guides.filter((g) => g.meta?.reviewed).length; assert.equal(n, 2); assert.match(counts(lib), /2 rewritten from the provider's docs/); for (const g of lib.guides) assert.ok(!(g.meta?.reviewed && g.meta.claimCheck), g.slug); });

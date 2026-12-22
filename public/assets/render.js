@@ -224,7 +224,7 @@ export function renderGuide(g) {
       ${draft ? `<div class="note warn"><strong>Draft, not a finished guide.</strong> ${g.meta.noSetupPage ? "The agent found no page explaining how to create an OAuth app here. That does not mean there isn't one. " : ""}${evidenceCounts.sourced >= 2 ? "" : (evidenceCounts.sourced === 1 ? "Only one claim here is" : "No claim here is") + " backed by a page the agent read. "}Check everything against the provider's own docs, or try again with a link to its OAuth page.</div>` : ""}
       <p class="lede" style="margin-top:12px">${esc(g.summary || "")}</p>
       ${g.meta && g.meta.reviewed ? claimCheckNote(g) : ""}
-      ${g.meta && g.meta.scope ? `<div class="note warn"><strong>Not an OAuth app guide.</strong> ${esc(g.meta.scope)}</div>` : ""}
+      ${g.meta && g.meta.scope ? `<div class="note warn"><strong>Not a full OAuth app guide.</strong> ${esc(g.meta.scope)}</div>` : ""}
       ${g.meta && g.meta.claimCheck && g.meta.claimCheck.summaryProblem ? `<div class="note warn"><strong>Part of this summary is uncertain.</strong> ${esc(g.meta.claimCheck.summaryProblem)}</div>` : ""}
       <div class="meta-row">
         <span class="small muted">${esc(g.category || "")}</span>
@@ -365,7 +365,7 @@ export function guideCard(g) {
       <span>Hands-on (est.) <b>${esc((g.time && g.time.handsOn) || "?")}</b></span>
       <span>Approval <b>${esc((g.time && g.time.approvalWait) || "?")}</b></span>
       <span>${req} req &middot; ${got} gotchas</span>
-      <span>${g.scope || (g.meta && g.meta.scope) ? "not an OAuth app guide" : g.reviewed || (g.meta && g.meta.reviewed) ? "agent-written, then corrected" : made ? "agent-written, claims checked" : "hand-seeded"}</span>
+      <span>${g.scope || (g.meta && g.meta.scope) ? "not a full OAuth app guide" : g.reviewed || (g.meta && g.meta.reviewed) ? "agent-written, then corrected" : made ? "agent-written, claims checked" : "hand-seeded"}</span>
     </div>
   </a>`;
 }

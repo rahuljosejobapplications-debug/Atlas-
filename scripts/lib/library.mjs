@@ -30,7 +30,7 @@ export const GROUPS = {
 const USED_UP = /free AI allowance is used up|free allowance used up/i;
 const no = (group, reason) => ({ save: false, group, reason: String(reason || "no reason given").replace(/\s+/g, " ").slice(0, 400) });
 
-const NOT_ABOUT_APPS = /\b(?:do(?:es)? not|don't|doesn't)\s+(?:contain|describe|cover|include|explain|provide)\b[^.]{0,60}\b(?:regist|creat|oauth app|app registration)[^.]*/i;
+const NOT_ABOUT_APPS = /\b(?:do(?:es)? not|don't|doesn't)\s+(?:contain|describe|cover|include|explain|provide|document)\b[^.]{0,60}\b(?:regist|creat|oauth app|app registration)[^.]*/i;
 
 // app: { name, names, known }. payload: what /api/generate answers.
 export function judge(payload, app) {
