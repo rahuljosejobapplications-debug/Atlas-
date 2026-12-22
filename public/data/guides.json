@@ -1,0 +1,1376 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-22",
+  "guides": [
+    {
+      "slug": "github",
+      "name": "GitHub",
+      "category": "Source code hosting",
+      "docsUrl": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+      "tagline": "A client ID in ten minutes and nothing to get approved. Only an organization's own restrictions can stop you.",
+      "summary": "Registering an OAuth app is two fields and a callback URL. GitHub reviews nothing, so a working client ID exists the moment you click Register. The only real gate is an organization's own access restrictions, which a new organization turns on by default.",
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "why": "Fully self-serve: a form, a client ID, a client secret. No submission and no review.",
+        "evidence": {
+          "label": "uncertain",
+          "note": "Our reading of GitHub's docs: registration is a form, and no review step appears anywhere in it."
+        }
+      },
+      "time": {
+        "handsOn": "10-20 min",
+        "handsOnWhy": "One form, then generating a client secret.",
+        "approvalWait": "None",
+        "approvalWaitWhy": "No provider review for app registration. A Marketplace listing is optional and separate.",
+        "evidence": {
+          "label": "uncertain",
+          "note": "Hands-on time is our estimate from the documented steps, not a measured run. The absence of review is sourced below."
+        }
+      },
+      "requirements": [
+        {
+          "text": "A GitHub account, or admin access to an organization that should own the app.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "note": "Create under a personal account or an organization you administer."
+          }
+        },
+        {
+          "text": "A homepage URL and at least one authorization callback URL. Up to 10 callback URLs are allowed.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        },
+        {
+          "text": "Nothing sensitive in the app record: GitHub warns that app details are public, so no internal URLs or private data.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "note": "The docs put a warning on this field."
+          }
+        },
+        {
+          "text": "A decision between an OAuth app and a GitHub App, if you only need to act on a user's behalf for repository work.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "note": "GitHub recommends a GitHub App: fine-grained permissions, repo-scoped access, short-lived tokens."
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "An organization can restrict OAuth app access, and a newly created organization has restrictions enabled by default. Members then cannot authorize your app until an owner approves it.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+          }
+        },
+        {
+          "text": "From 5 January 2027, newly registered GitHub Apps and OAuth apps on github.com only support expiring user access tokens; you can no longer turn expiry off at registration.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app",
+            "note": "Dated note in the registration docs."
+          }
+        },
+        {
+          "text": "A user or organization can own at most 100 OAuth apps.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        },
+        {
+          "text": "Marketplace listing is optional and separate: free plans need the general listing requirements, paid plans also need publisher verification for the organization.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps"
+          }
+        },
+        {
+          "text": "If your product reads private organization repositories, an org with restrictions enabled will make every new customer find an owner before your app works.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "Our inference from the access-restriction behaviour GitHub documents, not a GitHub statement."
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Open the OAuth app form",
+          "detail": "Profile picture, then Settings, then Developer settings, then OAuth apps, then New OAuth App. On an account that has never created one, the button reads Register a new application.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        },
+        {
+          "title": "Fill in name, homepage URL and callback URL",
+          "detail": "Application name, Homepage URL, an optional description, and the Authorization callback URL. Only use information you would be happy to see published.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        },
+        {
+          "title": "Set the two optional switches deliberately",
+          "detail": "Enable Device Flow only for a CLI or limited-input client. Leave Expire user access tokens on unless your code cannot handle short-lived tokens yet.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        },
+        {
+          "title": "Register and collect the credentials",
+          "detail": "Registering creates the app and gives you the client ID. The client secret is generated on the app page afterwards.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        },
+        {
+          "title": "Put the secret in the deploy environment",
+          "detail": "Store it as a secret in the host, not in the repository and not in the app form. Rotate by generating a new secret and replacing the old one.",
+          "actor": "agent",
+          "evidence": {
+            "label": "uncertain",
+            "note": "Standard practice; GitHub's registration page says only that app details are public, not where the secret should live."
+          }
+        },
+        {
+          "title": "Build the redirect and token exchange",
+          "detail": "Send the user to GitHub's authorize URL with the client ID and a state value, receive the code on the callback, then exchange it for an access token using the client secret.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+            "note": "Flow documented on GitHub's authorizing OAuth apps page."
+          }
+        },
+        {
+          "title": "Point users at the authorize endpoint",
+          "detail": "github.com/login/oauth/authorize is live before you hold any credentials: an unauthenticated request with a client_id answers 302 and sends the browser to GitHub's sign-in page.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "check": {
+              "url": "https://github.com/login/oauth/authorize?client_id=atlas-check&scope=read:user",
+              "at": "2026-12-22T13:38:06Z",
+              "result": "HTTP 302 to github.com/login (GitHub sign-in) for an unauthenticated request with a client_id"
+            }
+          }
+        },
+        {
+          "title": "Add a callback URL per environment",
+          "detail": "A separate callback URL for local, staging and production avoids the most common local-vs-prod breakage. Up to 10 are allowed.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Create the app through the browser and read back the client ID."
+          },
+          {
+            "text": "Generate a client secret and write it straight into the deploy environment."
+          },
+          {
+            "text": "Add or edit callback URLs for each environment."
+          },
+          {
+            "text": "Scaffold the redirect and token-exchange handlers."
+          }
+        ],
+        "human": [
+          {
+            "text": "Own the GitHub account, or the organization that owns the app."
+          },
+          {
+            "text": "Approve the app inside any organization with OAuth app access restrictions on."
+          },
+          {
+            "text": "Decide OAuth app versus GitHub App."
+          }
+        ]
+      },
+      "notes": "The cheapest of the five to finish and the cheapest to demo, which makes it the right first integration for a product that needs a proof of concept before the harder approvals land.",
+      "sources": [
+        {
+          "title": "Creating an OAuth app",
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app"
+        },
+        {
+          "title": "Authorizing OAuth apps",
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps"
+        },
+        {
+          "title": "About OAuth app access restrictions",
+          "url": "https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data/about-oauth-app-access-restrictions"
+        },
+        {
+          "title": "About GitHub Marketplace for apps",
+          "url": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps"
+        }
+      ],
+      "checks": [
+        {
+          "claim": "authorization endpoint answers",
+          "url": "https://github.com/login/oauth/authorize?client_id=atlas-check&scope=read:user",
+          "at": "2026-12-22T13:38:06Z",
+          "result": "HTTP 302 to github.com/login (sign-in)"
+        },
+        {
+          "claim": "cited page resolves: authorizing OAuth apps",
+          "url": "https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps",
+          "at": "2026-12-22T13:38:00Z",
+          "result": "HTTP 200"
+        }
+      ]
+    },
+    {
+      "slug": "microsoft",
+      "name": "Microsoft (Entra ID)",
+      "category": "Identity platform",
+      "docsUrl": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+      "tagline": "Twenty minutes to register an app. Weeks of prerequisites before other tenants will trust it.",
+      "summary": "Registering the app is 20 minutes. Getting it usable by people outside your own tenant is the hard part: unverified multitenant apps hit consent walls, and publisher verification needs a verified Microsoft AI Cloud Partner Program account plus a work identity.",
+      "difficulty": {
+        "score": 5,
+        "label": "Heavy",
+        "why": "Registration is easy; the approval surface is tenant consent plus publisher verification, and publisher verification depends on a partner account most people do not have.",
+        "evidence": {
+          "label": "uncertain",
+          "note": "Our judgement from the documented prerequisites, not a Microsoft difficulty rating."
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "One registration form, then redirect URI, secret, permissions and consent.",
+        "approvalWait": "Minutes, once the prerequisites exist",
+        "approvalWaitWhy": "Microsoft says publishers who already meet the requirements can be verified in minutes. The long pole is getting a verified Partner One ID and a work account, and Microsoft publishes no timeline for that.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+          "note": "\"Developers who have already met these requirements can be verified in minutes.\""
+        }
+      },
+      "requirements": [
+        {
+          "text": "An Azure account with an active subscription, and a user who is at least Application Developer in the tenant.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "text": "A workforce or external tenant to register into. The app cannot be moved to another tenant later.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "text": "For publisher verification: a verified Microsoft AI Cloud Partner Program account with a Partner One ID, and it must be the partner global account, not a location ID.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+          }
+        },
+        {
+          "text": "The app must be registered with a work or school account, with a publisher domain set that is not a *.onmicrosoft.com domain, and the email domain used to verify the partner account must match the publisher domain or a DNS-verified custom domain.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+          }
+        },
+        {
+          "text": "The person who starts verification needs MFA, an Entra role (Application Administrator or Cloud Application Administrator) and a Partner Center role (CPP Partner Admin or Account Admin).",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Risk-based step-up consent: users cannot consent to most newly registered multitenant apps that are not publisher verified when the app asks for more than basic sign-in and profile, so an admin has to consent for them.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview",
+            "note": "Applies to apps registered after 8 November 2020."
+          }
+        },
+        {
+          "text": "App-only access acts as the application's own identity rather than on behalf of a user, so it needs a tenant admin to grant that consent instead of each user.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+          }
+        },
+        {
+          "text": "New app registrations are hidden from users' My Apps page by default. You have to set Visible to users to Yes in Enterprise apps.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "text": "Publisher verification is not supported in national clouds, and apps registered in a national cloud tenant cannot be publisher verified at all.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+          }
+        },
+        {
+          "text": "A blue verified badge is not a quality signal: Microsoft states it says nothing about certifications, standards or best practice.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+          }
+        },
+        {
+          "text": "Expect at least one customer admin to block or delay a rollout: enterprise tenants commonly restrict user consent, so each tenant's admin is a separate approval you do not control.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "Our inference from Microsoft's consent documentation. Microsoft publishes no data on how often consent is blocked."
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Sign in to the Microsoft Entra admin center",
+          "detail": "Use an account with at least the Application Developer role, and switch to the right tenant if you have more than one.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "title": "Register the application",
+          "detail": "Entra ID, then App registrations, then New registration. Give it a name users will see.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "title": "Choose supported account types carefully",
+          "detail": "Single tenant, multiple Entra tenants, or Entra tenants plus personal Microsoft accounts. This choice decides whether you have a consent problem at all, and it cannot be changed after registration.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "title": "Record the Application (client) ID",
+          "detail": "The Overview page shows it. It identifies the app in every token request.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the discovery document",
+          "detail": "login.microsoftonline.com/common/v2.0/.well-known/openid-configuration answers 200 and publishes issuer https://login.microsoftonline.com/{tenantid}/v2.0 with authorization_endpoint https://login.microsoftonline.com/common/oauth2/v2.0/authorize. Swap in the tenant you actually registered in.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "check": {
+              "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+              "at": "2026-12-22T13:38:00Z",
+              "result": "HTTP 200; issuer=https://login.microsoftonline.com/{tenantid}/v2.0; authorization_endpoint=https://login.microsoftonline.com/common/oauth2/v2.0/authorize"
+            }
+          }
+        },
+        {
+          "title": "Add a platform and redirect URI",
+          "detail": "Authentication, then Add a platform, then Web (or the mobile/desktop platform you need), and register the redirect URI.",
+          "actor": "both",
+          "evidence": {
+            "label": "uncertain",
+            "note": "This is the standard path in the portal; the registration quickstart we cite stops at the client ID, so we have not sourced the exact blade labels."
+          }
+        },
+        {
+          "title": "Create a client secret or certificate",
+          "detail": "Certificates and secrets, then New client secret. Record the expiry: an expiring secret is the most common cause of a working integration breaking quietly.",
+          "actor": "agent",
+          "evidence": {
+            "label": "uncertain",
+            "note": "Documented across Microsoft's app-registration how-tos; not on the page we cite for registration."
+          }
+        },
+        {
+          "title": "Add API permissions and grant consent",
+          "detail": "Add the delegated scopes the product actually calls. Any app-only permission needs an admin to grant consent in that tenant.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+            "note": "The quickstart shows Grant admin consent for the tenant."
+          }
+        },
+        {
+          "title": "Set the publisher domain, then verify the publisher",
+          "detail": "Branding and properties, set the publisher domain, then Add Partner ID to verify publisher and paste the Partner One ID. Verification normally resolves in minutes.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+          }
+        },
+        {
+          "title": "Test the consent screen as a user in another tenant",
+          "detail": "Use prompt=consent to force the prompt if you have already consented, and confirm the verified badge appears.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Register the app, add redirect URIs, add permissions and create a secret in the portal."
+          },
+          {
+            "text": "Read the API calls the product makes and draft the permission list from them."
+          },
+          {
+            "text": "Track secret expiry and warn before it lapses."
+          },
+          {
+            "text": "Check the consent screen text and branding before anyone outside sees it."
+          }
+        ],
+        "human": [
+          {
+            "text": "Own the tenant and the account that registers the app."
+          },
+          {
+            "text": "Complete MFA and the Partner Center steps."
+          },
+          {
+            "text": "Grant admin consent for app-only permissions."
+          },
+          {
+            "text": "Decide whether to pursue publisher verification at all, since it commits the company's business identity."
+          }
+        ]
+      },
+      "notes": "This is the guide that best shows the difference between an hour and a week. The technical work is smaller than Google's. The approval work is bigger, because it starts outside the developer portal: a verified partner account, a domain, and a work identity that Microsoft will check.",
+      "sources": [
+        {
+          "title": "Register an application in Microsoft Entra ID",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app"
+        },
+        {
+          "title": "Publisher verification overview",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/publisher-verification-overview"
+        },
+        {
+          "title": "Mark an app as publisher verified",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/mark-app-as-publisher-verified"
+        },
+        {
+          "title": "Overview of permissions and consent",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+        }
+      ],
+      "checks": [
+        {
+          "claim": "identity platform discovery document",
+          "url": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+          "at": "2026-12-22T13:38:00Z",
+          "result": "HTTP 200; issuer and authorization_endpoint published"
+        },
+        {
+          "claim": "cited page resolves: register an application",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app",
+          "at": "2026-12-22T13:38:03Z",
+          "result": "HTTP 200"
+        }
+      ]
+    },
+    {
+      "slug": "slack",
+      "name": "Slack",
+      "category": "Team messaging",
+      "docsUrl": "https://docs.slack.dev/authentication/installing-with-oauth/",
+      "tagline": "An afternoon to build. Unlisted installs need no review at all. A Marketplace listing is a ten-week review that starts only after ten active workspaces.",
+      "summary": "Building the app and the OAuth flow is an afternoon's work. Distribution is the gate: an unlisted app can install in any workspace with no Slack review, but a Marketplace listing is a multi-week review that Slack will not accelerate, and you only become eligible after ten active workspaces.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "The OAuth flow is standard and self-serve. Difficulty depends entirely on whether you need a Marketplace listing.",
+        "evidence": {
+          "label": "uncertain",
+          "note": "Our judgement: the technical path is documented and short, the listing path is long and bureaucratic."
+        }
+      },
+      "time": {
+        "handsOn": "2-4 hours",
+        "handsOnWhy": "App config, scopes, install flow, token storage and refresh handling.",
+        "approvalWait": "None unlisted; up to 10 business days then up to 10 weeks for a Marketplace listing",
+        "approvalWaitWhy": "Preliminary review feedback takes up to 10 business days; functional review takes up to 10 weeks for a new submission and 6 weeks for a published app resubmitting changes.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+        }
+      },
+      "requirements": [
+        {
+          "text": "A Slack workspace to develop in. The app is created against one workspace first.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+            "note": "The rotation guide walks through picking the workspace to build in."
+          }
+        },
+        {
+          "text": "A redirect URL and the bot and user scopes the app actually needs. Bot scopes go in scope, user scopes in user_scope.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+          }
+        },
+        {
+          "text": "For a Marketplace listing: the app installed on 10 or more active workspaces, where active means used in the past 28 days. Apps below that are blocked from submitting.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+          }
+        },
+        {
+          "text": "For a Marketplace listing: test accounts with dummy data for reviewers, and credentials for any paid third-party service the app connects to.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Slack runs automated tests on the app before you can submit, and returns submissions that are not production-ready.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+          }
+        },
+        {
+          "text": "The 10-week functional review is Slack's stated upper limit, not an average, and Slack says it cannot skip or accelerate review to fit your launch.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+          }
+        },
+        {
+          "text": "Token rotation cannot be turned off once enabled, and with it on the access token expires every 12 hours, so a broken refresh path takes the app down within a day.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/using-token-rotation/"
+          }
+        },
+        {
+          "text": "Requesting excessive permissions can cause installations to be rejected, so scope choices are an approval decision, not just a technical one.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+          }
+        },
+        {
+          "text": "Unlisted distribution needs no Slack review: the OAuth flow alone lets the app install in any workspace.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/app-management/distribution/"
+          }
+        },
+        {
+          "text": "Apps not published in the Marketplace enable rotation in OAuth and Permissions; published apps do it in Published App Settings, which is easy to miss after a listing is approved.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/using-token-rotation/"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create the app",
+          "detail": "api.slack.com/apps, Create New App, then From scratch (or paste an app manifest, which is the faster path if you already know the scopes and redirect URLs).",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/using-token-rotation/"
+          }
+        },
+        {
+          "title": "Add the redirect URL",
+          "detail": "In OAuth and Permissions, add the redirect URL that Slack will send users back to after they approve.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+          }
+        },
+        {
+          "title": "Point users at the OAuth v2 authorize endpoint",
+          "detail": "slack.com/oauth/v2/authorize answers, but an unknown client_id gets HTTP 200 with Slack's error page instead of a redirect. That proves the endpoint is live, not that your request is right, so check the client_id and scopes rather than reading anything into the response code.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "check": {
+              "url": "https://slack.com/oauth/v2/authorize?client_id=atlas-check&scope=chat:write",
+              "at": "2026-12-22T13:38:06Z",
+              "result": "HTTP 200; unknown client_id returns Slack's error page, no redirect"
+            }
+          }
+        },
+        {
+          "title": "Add bot and user scopes",
+          "detail": "Add only what the product calls. Bot scopes go in scope, user scopes in user_scope, and both are visible to the person installing.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+          }
+        },
+        {
+          "title": "Install to the development workspace",
+          "detail": "A single-workspace install produces a token with no OAuth code at all, which is the quickest way to test the API calls before building the flow.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/app-management/distribution/"
+          }
+        },
+        {
+          "title": "Build the three-step OAuth flow",
+          "detail": "Redirect to slack.com/oauth/v2/authorize with client_id and scopes, wait for the user's approval, then exchange the code for a token with the client secret. The exchange is what proves you hold the secret.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+          }
+        },
+        {
+          "title": "Store tokens per workspace and user",
+          "detail": "Each install returns its own token for that workspace, so the data model is one row per installation, not one token per app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+            "note": "The docs describe generating access tokens for each workspace and user."
+          }
+        },
+        {
+          "title": "Turn on token rotation and handle refresh",
+          "detail": "Enable it in OAuth and Permissions before launch and implement the refresh path first. It cannot be turned off, and tokens then expire every 12 hours.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/authentication/using-token-rotation/"
+          }
+        },
+        {
+          "title": "If you need a listing, earn the right to submit",
+          "detail": "Get to 10 active workspaces, run the install and uninstall flow on a workspace that is not your development one, then submit from Submit to the Slack Marketplace.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+          }
+        },
+        {
+          "title": "Clear the two review stages",
+          "detail": "Preliminary review gives feedback within about 10 business days and must be fully addressed before functional review starts. Functional review is the long one.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Create the app, set the redirect URL and the scope list."
+          },
+          {
+            "text": "Build and test the authorize, exchange and refresh paths."
+          },
+          {
+            "text": "Write the per-installation token store and the reinstall path for scope changes."
+          },
+          {
+            "text": "Draft the listing copy, scope justifications and reviewer test instructions."
+          }
+        ],
+        "human": [
+          {
+            "text": "Own the workspace used for development and the Slack account."
+          },
+          {
+            "text": "Get the app to ten active workspaces, which needs real customers or a pilot."
+          },
+          {
+            "text": "Hold any paid test credentials the reviewers need."
+          },
+          {
+            "text": "Accept the launch delay: the review cannot be accelerated."
+          }
+        ]
+      },
+      "notes": "The useful split for a product decision: if unlisted installs are acceptable, Slack is a same-day integration. If the plan needs discoverability in the Marketplace, it is a quarter-end dependency and should be started before the launch date is promised.",
+      "sources": [
+        {
+          "title": "Installing via OAuth authorization code flow",
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/"
+        },
+        {
+          "title": "App lifecycle and distribution",
+          "url": "https://docs.slack.dev/app-management/distribution/"
+        },
+        {
+          "title": "Using token rotation",
+          "url": "https://docs.slack.dev/authentication/using-token-rotation/"
+        },
+        {
+          "title": "Slack Marketplace review process",
+          "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/"
+        }
+      ],
+      "checks": [
+        {
+          "claim": "authorization endpoint answers",
+          "url": "https://slack.com/oauth/v2/authorize?client_id=atlas-check&scope=chat:write",
+          "at": "2026-12-22T13:38:06Z",
+          "result": "HTTP 200; unknown client_id returns an error page, not a redirect"
+        },
+        {
+          "claim": "docs moved to docs.slack.dev: installing with OAuth",
+          "url": "https://docs.slack.dev/authentication/installing-with-oauth/",
+          "at": "2026-12-22T13:38:01Z",
+          "result": "HTTP 200 (api.slack.com/authentication/oauth-v2 now 302s here)"
+        },
+        {
+          "claim": "docs moved: token rotation",
+          "url": "https://docs.slack.dev/authentication/using-token-rotation/",
+          "at": "2026-12-22T13:38:01Z",
+          "result": "HTTP 200"
+        },
+        {
+          "claim": "docs moved: distribution",
+          "url": "https://docs.slack.dev/app-management/distribution/",
+          "at": "2026-12-22T13:38:01Z",
+          "result": "HTTP 200"
+        }
+      ]
+    },
+    {
+      "slug": "google",
+      "name": "Google",
+      "category": "Identity and workspace APIs",
+      "docsUrl": "https://developers.google.com/identity/protocols/oauth2",
+      "tagline": "Credentials in fifteen minutes. Six weeks and a security audit before strangers can use it with Gmail or Drive data.",
+      "summary": "Client credentials take about fifteen minutes. Shipping past your test users is the work: a brand check in days, about ten business days for sensitive scopes, and around six weeks for restricted scopes, plus an annual third-party security assessment if you store restricted data on a server.",
+      "difficulty": {
+        "score": 4,
+        "label": "Heavy",
+        "why": "Three separate verification tracks, a 100-user lifetime cap while unverified, and a paid annual security assessment for restricted scopes.",
+        "evidence": {
+          "label": "uncertain",
+          "note": "Our judgement from Google's published verification tracks, not a Google difficulty rating."
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Project, consent screen, scopes and client, plus the material for a verification submission if you need one.",
+        "approvalWait": "2-3 business days brand, 10 business days sensitive scopes, 6 weeks restricted scopes",
+        "approvalWaitWhy": "Google's own estimates, which it says are not guaranteed and vary with developer responsiveness. The security assessment for restricted scopes is additional and separately timed.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://support.google.com/cloud/answer/13463817",
+          "note": "Table of expected completion times, with the caveat that the estimates are not guaranteed."
+        }
+      },
+      "requirements": [
+        {
+          "text": "A Google Cloud project with the OAuth consent screen configured and an OAuth client of the right application type. Web application is for server-side or JavaScript apps and must not be used for native or mobile apps.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2"
+          }
+        },
+        {
+          "text": "For brand verification: external user type, published status, and a logo or display name on the consent screen.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification"
+          }
+        },
+        {
+          "text": "For sensitive scopes: the narrowest scopes that work, verified domain ownership, accurate consent screen information and policy links, a written justification for each scope, and a video demonstration.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+          }
+        },
+        {
+          "text": "For restricted scopes: everything above plus an annual security assessment by a Google-approved third party if you store or transmit restricted data on servers.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "In Testing publishing status, refresh tokens expire after 7 days unless the only scopes requested are a subset of name, email and profile.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2",
+            "note": "This is the classic \"it worked last week\" bug for an app still in testing."
+          }
+        },
+        {
+          "text": "An unverified app shows a warning screen and is capped at 100 users over the life of the project, and that cap cannot be reset or changed.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463817"
+          }
+        },
+        {
+          "text": "Adding a new sensitive or restricted scope while a review is in progress sends users back to the unverified screen and back under the user cap.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463817"
+          }
+        },
+        {
+          "text": "Verification timelines are estimates, not guarantees, and Google says they vary with how responsive the developer is.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463817"
+          }
+        },
+        {
+          "text": "Apps with restricted scopes need annual re-verification, and some configuration changes require re-verification before they reach users.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463073"
+          }
+        },
+        {
+          "text": "Brand verification is often automated in minutes, but falls into manual review, usually 2-3 business days, when it cannot be decided automatically. Branding changes are blocked while verification is running.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification"
+          }
+        },
+        {
+          "text": "There is a limit of 100 refresh tokens per Google account per client ID, and going over it silently invalidates the oldest token.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create the project and configure the consent screen",
+          "detail": "App name, support email, logo, homepage and privacy policy links, authorised domains, and developer contact details. Internal versus external user type decides whether verification applies at all.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463073",
+            "note": "Internal-only apps in a Workspace domain can be marked internal and skip verification."
+          }
+        },
+        {
+          "title": "Add only the scopes the product calls",
+          "detail": "The console shows each scope's category: non-sensitive, sensitive or restricted. That category, not your intent, decides which verification track you are on.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463073"
+          }
+        },
+        {
+          "title": "Create the OAuth client",
+          "detail": "Choose Web application for server-side or JavaScript, then register the authorised redirect URIs.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2"
+          }
+        },
+        {
+          "title": "Confirm the endpoint before you wire it in",
+          "detail": "accounts.google.com/o/oauth2/v2/auth answers: an incomplete request comes back as 302 and lands on Google's OAuth error page saying redirect_uri is missing. That is the endpoint rejecting a bad request, not the endpoint being down, and it means you can confirm the URL before your client exists.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "check": {
+              "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=atlas-check&response_type=code&scope=openid",
+              "at": "2026-12-22T13:38:06Z",
+              "result": "HTTP 302 to accounts.google.com/signin/oauth/error with invalid_request: missing redirect_uri"
+            }
+          }
+        },
+        {
+          "title": "Test with test users while in Testing status",
+          "detail": "Test users can authorise the app before verification, but refresh tokens expire in 7 days unless you only ask for name, email and profile.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2"
+          }
+        },
+        {
+          "title": "Move to production and submit brand verification",
+          "detail": "Publishing to external users with a logo or display name triggers brand verification. It is usually automatic, and manual review is usually 2-3 business days.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification"
+          }
+        },
+        {
+          "title": "Submit for scope verification",
+          "detail": "Justification per scope and a video demonstration for sensitive scopes, from the Verification Center in the console.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+          }
+        },
+        {
+          "title": "Book the security assessment if you hold restricted data",
+          "detail": "Restricted scopes with data stored or transmitted on servers need an assessment by a Google-approved third party, and it repeats every year.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+          }
+        },
+        {
+          "title": "Re-check the user cap while you wait",
+          "detail": "The cap counts over the life of the project, so a busy test period can exhaust it before verification lands. The console shows current usage.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://support.google.com/cloud/answer/13463817"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Create the project, consent screen and OAuth client, and register redirect URIs."
+          },
+          {
+            "text": "Read the code and produce the scope list and per-scope justification text."
+          },
+          {
+            "text": "Check the consent screen and policy links before submission."
+          },
+          {
+            "text": "Track the user cap and refresh-token expiry, and warn before either bites."
+          }
+        ],
+        "human": [
+          {
+            "text": "Own the Cloud project, billing and the domain used for verification."
+          },
+          {
+            "text": "Publish a privacy policy and terms that match what the app does with data."
+          },
+          {
+            "text": "Record the demonstration video, which has to show the app using the scopes."
+          },
+          {
+            "text": "Pay for and complete the annual security assessment if restricted scopes are in play."
+          }
+        ]
+      },
+      "notes": "The practical trick is scope choice. A product that reads Gmail or Drive is on the restricted track with a six-week review and an annual assessment; a product that only signs users in is on no track at all. That is a product decision to make before the integration is promised.",
+      "sources": [
+        {
+          "title": "OAuth App Verification Help Center",
+          "url": "https://support.google.com/cloud/answer/13463073"
+        },
+        {
+          "title": "OAuth verification FAQ (expected completion times)",
+          "url": "https://support.google.com/cloud/answer/13463817"
+        },
+        {
+          "title": "Submit for brand verification",
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/brand-verification"
+        },
+        {
+          "title": "Sensitive scope verification",
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification"
+        },
+        {
+          "title": "Restricted scope verification",
+          "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/restricted-scope-verification"
+        },
+        {
+          "title": "Using OAuth 2.0 to access Google APIs",
+          "url": "https://developers.google.com/identity/protocols/oauth2"
+        }
+      ],
+      "checks": [
+        {
+          "claim": "authorization endpoint answers",
+          "url": "https://accounts.google.com/o/oauth2/v2/auth?client_id=atlas-check&response_type=code&scope=openid",
+          "at": "2026-12-22T13:38:06Z",
+          "result": "HTTP 302 to accounts.google.com/signin/oauth/error (invalid_request: missing redirect_uri)"
+        },
+        {
+          "claim": "OIDC discovery document",
+          "url": "https://accounts.google.com/.well-known/openid-configuration",
+          "at": "2026-12-22T13:37:59Z",
+          "result": "HTTP 200"
+        },
+        {
+          "claim": "cited page resolves: OAuth verification FAQ",
+          "url": "https://support.google.com/cloud/answer/13463817",
+          "at": "2026-12-22T13:38:03Z",
+          "result": "HTTP 200"
+        }
+      ]
+    },
+    {
+      "slug": "spotify",
+      "name": "Spotify",
+      "category": "Music streaming",
+      "docsUrl": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers",
+      "tagline": "Five minutes to a client ID, five users for free, then a business registration and a verification check to reach everyone else.",
+      "summary": "A client ID takes five minutes if you have Premium, and up to five people can use the app with no review at all. Reaching everyone else means the Business tier: a registered business, Know Your Business verification, and Spotify's approval of the integration, which has no published turnaround.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "The technical work is small. The gate is a business registration and a verification check that no developer can complete alone, and the review time is not published.",
+        "evidence": {
+          "label": "uncertain",
+          "note": "Our judgement. The two tiers and the business requirements are sourced; how hard the approval feels is not something Spotify states."
+        }
+      },
+      "time": {
+        "handsOn": "15-30 min",
+        "handsOnWhy": "One dashboard form plus redirect URIs and an auth flow.",
+        "approvalWait": "None on the Personal tier; no published time for Business approval",
+        "approvalWaitWhy": "Personal apps need no review. A Business application needs business verification and approval, and Spotify publishes no turnaround, only that you can follow the review in the Developer Dashboard.",
+        "evidence": {
+          "label": "sourced",
+          "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers",
+          "note": "The access-tiers page describes the Business application and says you can follow the review in the dashboard; it gives no timeline."
+        }
+      },
+      "requirements": [
+        {
+          "text": "A Spotify account with Premium for the app owner. The Personal tier requires it.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+          }
+        },
+        {
+          "text": "App name, description, at least one redirect URI, and acceptance of the Developer Terms and Design Guidelines.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+          }
+        },
+        {
+          "text": "Redirect URIs that follow Spotify's rules: HTTPS, or a loopback address with an explicit IP and port. localhost is not allowed.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri"
+          }
+        },
+        {
+          "text": "For the Business tier: a registered business, business verification (Know Your Business), and approval for the integration, applied for from the app itself.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "New apps start on the Personal tier, which serves the app owner and up to five other Spotify users you add in User Management.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+          }
+        },
+        {
+          "text": "The 250,000 monthly active user minimum is gone: since 8 December 2026 any registered business can apply for the Business tier, subject to Know Your Business verification.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+            "note": "Spotify's own announcement of the change."
+          }
+        },
+        {
+          "text": "Apps that had a pending Extended Quota Access application have to reapply for the Business tier; the old tier no longer exists.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers"
+          }
+        },
+        {
+          "text": "An app stays on its current tier while the Business application is under review, so the five-user limit still applies in the meantime.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+          }
+        },
+        {
+          "text": "The redirect URI must match exactly, including scheme, host, port and path. The only exception is the port on a loopback address in a PKCE request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri",
+            "note": "The docs call INVALID_CLIENT: Invalid redirect URI the most common OAuth error on the platform."
+          }
+        },
+        {
+          "text": "A developer account can hold at most 25 apps.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+          }
+        },
+        {
+          "text": "Quota errors and rate limits both return 429. Only quota errors carry reason QUOTA_EXCEEDED, and quota waits can be far longer.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal"
+          }
+        },
+        {
+          "text": "The updated Developer Terms take effect for existing developers on 7 January 2027, and every new and existing app has to be compliant by then.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Create the app in the developer dashboard",
+          "detail": "Dashboard, Create app, then app name, description and at least one redirect URI. Accept the Developer Terms and Design Guidelines.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+          }
+        },
+        {
+          "title": "Collect the client ID and secret",
+          "detail": "The app overview shows the client ID and a View client secret control. Treat the secret as a deploy-time secret from the start.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+          }
+        },
+        {
+          "title": "Register redirect URIs for every environment",
+          "detail": "Separate URIs for local, staging and production. For local use 127.0.0.1 with a port, and open the app on the same host, not localhost.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri"
+          }
+        },
+        {
+          "title": "Use the endpoint Spotify's discovery document publishes",
+          "detail": "The authorize URL Spotify's guides show is accounts.spotify.com/authorize, and it answers 303 to accounts.spotify.com/en/login. Spotify's OIDC discovery document publishes a different path, accounts.spotify.com/oauth2/v2/auth, as authorization_endpoint. That path returns 500 to a bare request and 400 to one with parameters, so the discovery document is the authority for the value, not proof that the path itself works end to end.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "check": {
+              "url": "https://accounts.spotify.com/.well-known/openid-configuration",
+              "at": "2026-12-22T13:38:00Z",
+              "result": "HTTP 200; authorization_endpoint=https://accounts.spotify.com/oauth2/v2/auth; token_endpoint=https://accounts.spotify.com/api/token; scopes_supported=email,openid,profile"
+            }
+          }
+        },
+        {
+          "title": "Build the authorization code flow",
+          "detail": "Authorization code with PKCE is the safe default for a public client, and PKCE is what allows any loopback port.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri"
+          }
+        },
+        {
+          "title": "Add up to five users on the Personal tier",
+          "detail": "User Management on the app overview is the allowlist. That is the whole audience until the app moves to Business.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+          }
+        },
+        {
+          "title": "Apply for Business access when you need everyone",
+          "detail": "Select the app, give the company details for verification, and describe the integration and the permissions it needs. Follow the review from the Developer Dashboard.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+          }
+        },
+        {
+          "title": "Complete Know Your Business verification",
+          "detail": "The business has to pass KYB verification as part of the application. That is the step a developer cannot do alone.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers"
+          }
+        },
+        {
+          "title": "Plan for a wait Spotify does not publish",
+          "detail": "There is no stated turnaround for the Business review. Keep building and demoing on the Personal tier while it runs, because the app keeps working for five users.",
+          "actor": "human",
+          "evidence": {
+            "label": "uncertain",
+            "note": "Spotify publishes no turnaround for the Business review. We are not guessing one."
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Create the app, set redirect URIs, and store the client secret."
+          },
+          {
+            "text": "Build and test the authorization code with PKCE flow."
+          },
+          {
+            "text": "Handle 429s differently for rate limits and quota errors."
+          },
+          {
+            "text": "Draft the integration description and the permission list for the Business application."
+          }
+        ],
+        "human": [
+          {
+            "text": "Hold the Premium account the app is created under."
+          },
+          {
+            "text": "Register the business and complete Know Your Business verification."
+          },
+          {
+            "text": "Submit the Business application and follow the review."
+          },
+          {
+            "text": "Accept the updated Developer Terms before 7 January 2027."
+          }
+        ]
+      },
+      "notes": "The shape changed on 8 December 2026: what used to be Development Mode is now the Personal tier, and what used to be Extended Quota Access is now the Business tier with the 250,000 monthly active user minimum removed. The gate is no longer a popularity bar, it is a business identity check: easier to plan for, and still not something a developer can do alone.",
+      "sources": [
+        {
+          "title": "Access tiers (Personal and Business)",
+          "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers"
+        },
+        {
+          "title": "Updates to Spotify for Developers, 8 Dec 2026",
+          "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers"
+        },
+        {
+          "title": "Apps (create and manage an app)",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps"
+        },
+        {
+          "title": "Redirect URIs",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri"
+        },
+        {
+          "title": "Quotas and rate limits",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal"
+        }
+      ],
+      "checks": [
+        {
+          "claim": "authorize endpoint answers",
+          "url": "https://accounts.spotify.com/authorize",
+          "at": "2026-12-22T13:38:06Z",
+          "result": "HTTP 303 to accounts.spotify.com/en/login"
+        },
+        {
+          "claim": "OIDC discovery document",
+          "url": "https://accounts.spotify.com/.well-known/openid-configuration",
+          "at": "2026-12-22T13:38:00Z",
+          "result": "HTTP 200; publishes /oauth2/v2/auth and /api/token, scopes email, openid, profile"
+        },
+        {
+          "claim": "discovery-published authorize path, bare request",
+          "url": "https://accounts.spotify.com/oauth2/v2/auth",
+          "at": "2026-12-22T13:38:07Z",
+          "result": "HTTP 500 (no parameters)"
+        },
+        {
+          "claim": "discovery-published authorize path, with parameters",
+          "url": "https://accounts.spotify.com/oauth2/v2/auth?client_id=atlas-check&response_type=code&redirect_uri=https%3A%2F%2Fexample.com%2Fcb",
+          "at": "2026-12-22T13:38:07Z",
+          "result": "HTTP 400"
+        },
+        {
+          "claim": "cited page resolves: personal apps",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/apps",
+          "at": "2026-12-22T13:38:02Z",
+          "result": "HTTP 200 (legacy /documentation/... path 308s here)"
+        },
+        {
+          "claim": "cited page resolves: personal rate limits",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/rate-limits-personal",
+          "at": "2026-12-22T13:38:02Z",
+          "result": "HTTP 200 (legacy /quota-modes path 308s here)"
+        },
+        {
+          "claim": "cited page resolves: redirect URIs",
+          "url": "https://developer.spotify.com/personal/documentation/web-api/concepts/redirect_uri",
+          "at": "2026-12-22T13:38:02Z",
+          "result": "HTTP 200"
+        },
+        {
+          "claim": "cited page resolves: access tiers",
+          "url": "https://developer.spotify.com/business/documentation/web-api/concepts/access-tiers",
+          "at": "2026-12-22T13:38:02Z",
+          "result": "HTTP 200"
+        },
+        {
+          "claim": "cited page resolves: 8 Dec 2026 announcement",
+          "url": "https://developer.spotify.com/blog/2026-12-08-updates-to-spotify-for-developers",
+          "at": "2026-12-22T13:38:02Z",
+          "result": "HTTP 200"
+        }
+      ]
+    }
+  ]
+}

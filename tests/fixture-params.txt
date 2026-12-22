@@ -1,0 +1,149 @@
+OAuth 2.0 authentication
+It is highly recommended you create a workspace for the OAuth2 Application, as each admin user will have access.
+scope:0
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:1
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:2
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:3
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:4
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:5
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:6
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:7
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:8
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:9
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:10
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:11
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:12
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:13
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:14
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:15
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:16
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:17
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:18
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:19
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:20
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:21
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:22
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:23
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:24
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:25
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:26
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:27
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:28
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:29
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:30
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:31
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:32
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:33
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:34
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:35
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:36
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:37
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:38
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:39
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:40
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:41
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:42
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:43
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+scope:44
+- App actor only. Allows an authorized application token to create and review records; request it only when required.
+Exchange code for an access token
+POST https://api.linear.app/oauth/token HTTP/1.1
+Parameter
+Description
+code
+(required) Authorization code from the previous step
+redirect_uri
+(required) Same redirect URI
+client_id
+(required) client ID
+grant_type=authorization_code
+(required)
+Rotation note 0. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 1. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 2. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 3. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 4. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 5. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 6. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 7. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 8. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 9. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 10. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 11. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 12. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 13. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 14. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 15. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 16. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 17. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 18. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 19. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 20. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 21. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 22. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 23. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 24. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 25. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 26. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 27. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 28. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 29. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 30. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 31. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 32. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 33. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 34. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 35. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 36. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 37. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 38. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Rotation note 39. Refresh requests that require a client secret must use the current client secret, and OAuth tokens expire after 30 days; the application must be configured again.
+Refresh an access token
+refresh_token
+(required) Refresh token
+grant_type=refresh_token
+(required)

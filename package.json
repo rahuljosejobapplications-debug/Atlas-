@@ -1,0 +1,19 @@
+{
+  "name": "oauth-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browsable library of OAuth app setup guides, plus an agent that researches a provider and writes a new guide in the same schema.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs",
+    "deploy": "wrangler pages deploy public --project-name oauth-atlas",
+    "deploy:project": "wrangler pages project create oauth-atlas --production-branch main",
+    "dev:local": "node scripts/dev-server.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "wrangler": "^3.90.0"
+  }
+}

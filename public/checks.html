@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What we checked — Atlas</title>
+<link rel="stylesheet" href="./assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5eff'/></svg>" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>Atlas</a>
+    <nav>
+      <a href="/">Guides</a>
+      <a href="/generate">Generate</a>
+      <a href="/checks" aria-current="page">Checks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wrap-narrow" style="padding-top:44px">
+  <h1 style="font-size:32px">What we checked and got wrong</h1>
+  <p class="lede" style="margin-top:12px">On 22 December 2026 we generated guides for Notion, Linear and Dropbox, then read their claims against each provider's own pages. This is what we found, including the mistakes our own checks missed.</p>
+
+  <section class="block">
+    <h2>What we corrected</h2>
+    <ul class="claim-list" style="margin-top:14px">
+      <li class="claim">
+        <div class="claim-text"><strong>Linear.</strong> Said setting up an OAuth app is “not documented”.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> It is. Atlas skipped the link because its menu item was full of icon code, so it had only read the menu.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> It now follows those links and reads the site's own list of docs. The writer may only say “not in the pages read”.</div>
+        <div class="claim-src"><a href="https://linear.app/developers/oauth-2-0-authentication" target="_blank" rel="noopener">linear.app/developers/oauth-2-0-authentication</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Linear.</strong> Left out that new apps are private.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> The default is private: only your own workspace can install the app until you set it to public.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> The writer is told to look for this setting, and code lists it as missing if a guide leaves it out.</div>
+        <div class="claim-src"><a href="https://linear.app/developers/oauth-app-manifests" target="_blank" rel="noopener">linear.app/developers/oauth-app-manifests</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Linear.</strong> Said a customer's admin must turn on app approvals before anyone can install. It carried a real quote and passed the check.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Backwards. The setting makes installs wait for approval. The quote only said admins “can turn on” the setting.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Code now rejects a “must” that rests on a quote saying “can”.</div>
+        <div class="claim-src"><a href="https://linear.app/docs/third-party-application-approvals" target="_blank" rel="noopener">linear.app/docs/third-party-application-approvals</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Linear.</strong> Said redirect addresses must be HTTPS, beside a quote saying “HTTP or HTTPS”.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Plain HTTP is accepted too.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Code now compares the two. Both this case and the one above are tests.</div>
+        <div class="claim-src"><a href="https://linear.app/developers/oauth-app-manifests" target="_blank" rel="noopener">linear.app/developers/oauth-app-manifests</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Notion.</strong> Described personal access tokens.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Those are for your own scripts. Other people connect through a public OAuth integration.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Guides must now be about an app that other people can authorize.</div>
+        <div class="claim-src"><a href="https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview" target="_blank" rel="noopener">developers.notion.com/guides/connections-and-tokens/public-integrations/overview</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Notion.</strong> Said no review time was given.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Notion aims to reply to Marketplace submissions in 5–10 business days. The page never says “OAuth”, so Atlas had skipped it.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Review and listing pages are now read even if they never mention OAuth.</div>
+        <div class="claim-src"><a href="https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing" target="_blank" rel="noopener">developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Linear.</strong> Marked two correct token steps as uncertain.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> The page does list those fields. The likely cause was our own trimming of long pages, which cut them on a test page with the same layout.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Trimming now keeps request fields and token addresses.</div>
+        <div class="claim-src"><a href="https://linear.app/developers/oauth-2-0-authentication" target="_blank" rel="noopener">linear.app/developers/oauth-2-0-authentication</a></div>
+      </li>
+      <li class="claim">
+        <div class="claim-text"><strong>Dropbox.</strong> Came back as a draft with nothing backed, after reading two articles about “distributed” work.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> The docs are on a second domain, docs.dropboxapi.com, which Atlas did not follow.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Three things. It follows a provider's own link to a docs site carrying the same name, and prefers the section named after the provider. When the pages found on the provider's site read like marketing, it tries the developer entry points itself (<code>developers.&lt;domain&gt;</code>, <code>docs.&lt;domain&gt;</code>, <code>/developers</code>, <code>/docs</code>) and follows one only if the page it lands on reads like developer documentation. A marketing section such as <code>/resources/</code> is never accepted as documentation. And every page request is counted, including redirects, because the first live rerun failed by asking for more pages than our free hosting allows.</div>
+        <div class="claim-text" style="margin-top:6px"><strong>What the live rerun then showed.</strong> It works. Asked for dropbox.com it read <code>docs.dropboxapi.com/dropbox-api/docs/oauth</code>, <code>/docs/get-started/authorization</code>, <code>/docs/get-started/quick-start</code> and <code>/docs/developer-resources/developer-guide</code>, and no blog post. A guide was written from them in 44 seconds and a second model re-read every claim: 11 compared, 11 backed, 0 marked uncertain, 10 claims sourced, 2 live endpoint checks recorded.</div>
+        <div class="claim-src"><a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth" target="_blank" rel="noopener">docs.dropboxapi.com/dropbox-api/docs/oauth</a></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>What we learned</h2>
+    <ul class="split-list">
+      <li><strong>A link proves a page was read, not that it backs the claim.</strong> That is why a second model now has to find the exact words, and code confirms they are on the page.</li>
+      <li><strong>A real quote can still sit beside a wrong claim.</strong> One Linear guide passed all nine of its checks with two claims wrong. We added rules for those two mistakes. They will not catch every misreading.</li>
+      <li><strong>“Not found” and “does not exist” are different answers.</strong> Atlas now says which facts it could not find.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>What we could not verify</h2>
+    <ul class="split-list">
+      <li><strong>No setup has been run from start to finish.</strong> “Verified” covers public addresses only: what a provider's own metadata listed, and when.</li>
+      <li><strong>Hands-on times are estimates.</strong> Nobody has timed them.</li>
+      <li><strong>Review times are what providers publish.</strong> We have not been through a review.</li>
+      <li><strong>Spotify's Business review has no published turnaround,</strong> so we do not give one.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Atlas</span>
+    <span>&middot;</span>
+    <a href="/">All guides</a>
+    <span>&middot;</span>
+    <a href="/generate">Generate a guide for another provider</a>
+  </div>
+</footer>
+
+</body>
+</html>

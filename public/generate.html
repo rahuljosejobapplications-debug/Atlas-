@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Generate a guide — Atlas</title>
+<link rel="stylesheet" href="./assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5eff'/></svg>" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>Atlas</a>
+    <nav>
+      <a href="/">Guides</a>
+      <a href="/generate" aria-current="page">Generate</a>
+      <a href="/checks">Checks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap wrap-narrow" style="padding-top:44px">
+  <h1 style="font-size:32px">Generate a guide</h1>
+  <p class="lede" style="margin-top:12px">Name a provider or paste its website. An agent fetches that provider's own documentation, then writes a guide in the same schema as the seeded ones: same fields, same evidence labels, same rule that nothing gets called verified unless code checked it live.</p>
+
+  <form class="form-card" id="form" style="margin-top:26px">
+    <div class="form-row">
+      <label for="query">Provider name or website</label>
+      <input type="text" id="query" name="query" placeholder="e.g. Notion, https://developer.atlassian.com" autocomplete="off" required />
+      <div class="form-hint">A name alone works when the provider's docs live on its main domain. A docs URL is more reliable.</div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" id="go">Research and write the guide</button>
+      <span class="small muted" id="status"></span>
+    </div>
+    <div class="progress" id="progress" hidden></div>
+  </form>
+
+  <div id="out"></div>
+
+  <section class="block">
+    <h2>What happens behind the form</h2>
+    <ol class="steps" style="margin-top:16px">
+      <li><div class="step-head"><h3>Resolve the provider</h3></div><div class="step-detail">Turn a name or URL into a documentation entry point.</div></li>
+      <li><div class="step-head"><h3>Fetch the provider's own pages</h3></div><div class="step-detail">Find the OAuth or app-registration docs on the provider's domain and pull the text. No third-party summaries, no model memory.</div></li>
+      <li><div class="step-head"><h3>Write against the schema</h3></div><div class="step-detail">An LLM turns the fetched text into the guide schema. Code then checks that every cited page is one it fetched. If not, the claim is marked uncertain.</div></li>
+      <li><div class="step-head"><h3>Compare each claim with its page</h3></div><div class="step-detail">A second reading looks for the exact words behind every sourced claim, and code confirms those words are on the page. Claims without them are marked uncertain, with the reason. The guide appears before this finishes, marked "Not checked yet".</div></li>
+      <li><div class="step-head"><h3>Check the live endpoints</h3></div><div class="step-detail">While the guide is written, code reads the provider's public OAuth metadata, if it publishes any, and records what came back. It never signs in or registers anything.</div></li>
+      <li><div class="step-head"><h3>Validate before showing</h3></div><div class="step-detail">The output is checked against the schema. A guide that fails is retried once, then shown as a failure rather than a half-filled page.</div></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Atlas</span>
+    <span>&middot;</span>
+    <a href="/">All guides</a>
+  </div>
+</footer>
+
+<script type="module" src="./assets/generate.js?v=20261222f"></script>
+</body>
+</html>

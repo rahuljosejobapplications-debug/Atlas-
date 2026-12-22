@@ -1,0 +1,9 @@
+name = "oauth-atlas"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+GUIDES_PER_VISITOR = "25"

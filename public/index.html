@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Atlas — setup guides for OAuth app approval</title>
+<meta name="description" content="A library of OAuth app setup guides, each claim labelled verified, sourced or uncertain. Includes an agent that researches a provider and writes a new guide in the same schema." />
+<link rel="stylesheet" href="./assets/style.css" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5eff'/></svg>" />
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="dot"></span>Atlas</a>
+    <nav>
+      <a href="/" aria-current="page">Guides</a>
+      <a href="/generate">Generate</a>
+      <a href="/checks">Checks</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>The path from "we should integrate X" to an approved OAuth app.</h1>
+    <p class="lede">Every guide answers the same questions in the same shape: how hard it is, how long it really takes including the approval wait, what the provider will reject you for, and which steps an agent can do alone versus where a person has to take over. Every factual claim carries an evidence label.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/generate">Generate a guide for any provider</a>
+      <a class="btn" href="#guides">Browse the seeded guides</a>
+    </div>
+  </section>
+
+  <section class="block" id="guides" style="margin-top:10px">
+    <div class="toolbar">
+      <input type="text" id="filter" placeholder="Filter by name, category or keyword" aria-label="Filter guides" />
+      <select id="sort" aria-label="Sort guides" style="max-width:220px">
+        <option value="difficulty">Sort: easiest first</option>
+        <option value="wait">Sort: longest approval wait</option>
+        <option value="name">Sort: name</option>
+      </select>
+      <span class="small muted" id="count"></span>
+    </div>
+    <div class="grid" id="grid"><p class="skeleton">Loading guides…</p></div>
+  </section>
+
+  <section class="block">
+    <h2>How the evidence labels work</h2>
+    <p class="block-sub">The label is the product. A guide is only useful if you can tell which lines you can trust and which ones you still have to check.</p>
+    <ul class="claim-list">
+      <li class="claim"><div class="claim-row"><span class="badge badge-verified">verified</span><div class="claim-text">Code made the check and saved the url, the result and the time. A model saying it is true does not count, and a guide page lists every recorded check.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">sourced</span><div class="claim-text">Read from the provider's own documentation, with the link attached to the claim.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-uncertain">uncertain</span><div class="claim-text">No authoritative source, a stale source, or a judgement call. The reason is stated, and an estimate is never dressed up as a fact.</div></div></li>
+    </ul>
+    <div class="note warn" style="margin-top:18px">
+      <strong>Five seeded claims are verified, one per guide, and they are all endpoint-liveness checks.</strong> Each carries the url, the result and the time it was made. Everything else is documentation-read (<em>sourced</em>) or an explicit gap (<em>uncertain</em>). The label is not a badge for confidence, it is a record: the AI that writes a guide cannot use it, and a verified claim without a saved url, result and time fails our checks. <a href="/checks">See what we checked and got wrong</a>.
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What the guides are for</h2>
+    <p class="lede" style="font-size:15.5px">A developer asking "how do I integrate with Slack" gets an answer in minutes. The question that actually decides whether a project ships, "how long until Slack will let other people install this, and what will they reject", usually gets answered by a person who already did it once. The guides are an attempt to make that second answer browsable, comparable and honest about what is unknown.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Atlas</span>
+    <span>&middot;</span>
+    <span>Seeded guides compiled 22 Dec 2026 from provider documentation</span>
+    <span>&middot;</span>
+    <a href="/generate">Generate a guide</a>
+  </div>
+</footer>
+
+<script type="module" src="./assets/directory.js"></script>
+</body>
+</html>

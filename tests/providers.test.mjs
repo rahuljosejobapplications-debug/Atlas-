@@ -1,0 +1,12 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { lookUp, inLibrary } from "../functions/lib/providers.js";
+const is = (q, name, corrected) => { const r = lookUp(q); assert.equal(r?.name, name, q); if (name) assert.equal(r.corrected, corrected, q); };
+test("slips are corrected", () => { for (const [q, n] of [["notoin", "Notion"], ["Noton", "Notion"], ["lienar", "Linear"], ["dropbx", "Dropbox"], ["git hbu", "GitHub"], ["gogle", "Google"], ["Mircosoft", "Microsoft"], ["spotifi", "Spotify"], ["slak", "Slack"], ["salesfroce", "Salesforce"], ["hubspto", "HubSpot"], ["Atlasian", "Atlassian"]]) is(q, n, true); });
+test("other names and spacing are not corrections", () => { for (const [q, n] of [["git hub", "GitHub"], ["NOTION", "Notion"], ["jira", "Atlassian"], ["twitter", "X"], ["Entra ID", "Microsoft"], ["Slack OAuth app", "Slack"], ["canvas", "Canvas"], ["box", "Box"]]) is(q, n, false); });
+test("different companies, short words and addresses are left alone", () => { for (const q of ["Acme", "Slab", "Fox", "Supabase", "Resend", "Plaid", "notoin.com", "https://spotfiy.com", "Segment", "Clerk"]) is(q, undefined); });
+test("exact turns correction off but keeps known names", () => { assert.equal(lookUp("notoin", true), null); assert.equal(lookUp("notion", true).name, "Notion"); });
+test("a shared site does not borrow another provider's guide", () => {
+  const g = [{ slug: "google", name: "Google", docsUrl: "https://developers.google.com/x" }, { slug: "microsoft", name: "Microsoft (Entra ID)", docsUrl: "https://learn.microsoft.com/x" }];
+  assert.equal(inLibrary(g, "developers.google.com", null)?.slug, "google"); assert.equal(inLibrary(g, "https://developers.google.com/youtube/v3", null), null); assert.equal(inLibrary(g, "https://learn.microsoft.com/en-us/linkedin/shared", null), null); assert.equal(inLibrary(g, "ms teams", lookUp("ms teams"))?.slug, "microsoft"); assert.equal(inLibrary(g, "YouTube", lookUp("YouTube")), null);
+});

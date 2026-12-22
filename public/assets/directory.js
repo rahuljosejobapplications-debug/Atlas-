@@ -1,0 +1,56 @@
+import { guideCard } from "./render.js?v=20261222b";
+
+let guides = [];
+
+const grid = document.getElementById("grid");
+const filter = document.getElementById("filter");
+const sort = document.getElementById("sort");
+const count = document.getElementById("count");
+
+const waitWeight = (g) => {
+  const t = ((g.time && g.time.approvalWait) || "").toLowerCase();
+  if (t.includes("10 weeks") || t.includes("6 weeks")) return 4;
+  if (t.includes("week")) return 3;
+  if (t.includes("business day")) return 2;
+  if (t.includes("none")) return 0;
+  if (t.includes("no published")) return 5;
+  return 1;
+};
+
+function apply() {
+  const q = filter.value.trim().toLowerCase();
+  let list = guides.slice();
+  if (q) {
+    list = list.filter((g) =>
+      [g.name, g.category, g.tagline, g.summary, ...(g.gotchas || []).map((x) => x.text)]
+        .join(" ")
+        .toLowerCase()
+        .includes(q)
+    );
+  }
+  const s = sort.value;
+  if (s === "difficulty") list.sort((a, b) => (a.difficulty?.score || 0) - (b.difficulty?.score || 0));
+  if (s === "wait") list.sort((a, b) => waitWeight(b) - waitWeight(a));
+  if (s === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+
+  grid.innerHTML = list.length
+    ? list.map(guideCard).join("")
+    : `<p class="muted">No guide matches that filter.</p>`;
+  count.textContent = `${list.length} of ${guides.length} guides`;
+}
+
+async function load() {
+  try {
+    const res = await fetch("./data/guides.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`guides.json returned ${res.status}`);
+    const data = await res.json();
+    guides = data.guides || [];
+    apply();
+  } catch (err) {
+    grid.innerHTML = `<div class="alert alert-error">Could not load the guide library: ${String(err.message || err)}</div>`;
+  }
+}
+
+filter.addEventListener("input", apply);
+sort.addEventListener("change", apply);
+load();
