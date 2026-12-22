@@ -11499,6 +11499,1083 @@
         ],
         "addedAt": "2026-12-22T18:10:09.281Z"
       }
+    },
+    {
+      "name": "Sentry",
+      "category": "Error Tracking and Monitoring",
+      "docsUrl": "https://docs.sentry.io/api/auth",
+      "tagline": "Register an OAuth app with Sentry to allow third-party applications to access Sentry on behalf of users.",
+      "summary": "This guide covers how to authenticate with Sentry using OAuth2 with the authorization code grant type or device authorization flow. The fetched documentation does not explain how to register a new OAuth app in the Sentry UI, focusing instead on authorization requests, token exchanges, and token management.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "The provider documents standard OAuth2 endpoints and parameters clearly, though registration UI steps are not covered in the provided text.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.sentry.io/api/auth",
+          "note": "OAuth2 parameters and endpoints are documented. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-40 min",
+        "handsOnWhy": "Implementing the authorization code grant, token exchange, and optional PKCE or device flow requires standard integration work.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "No marketplace review or approval process is mentioned in the provided documentation.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.sentry.io/api/auth",
+          "note": "No review timeline is published in the fetched pages."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The provided text details how third-party applications use OAuth2 to access Sentry on behalf of users, but does not state whether cross-company app installation requires prior review.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "For authorization requests, you must pass `client_id`, `response_type=code`, and a space-separated list of permissions in `scope`.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “| scope | Yes | Space-separated list of [permissions]”"
+          }
+        },
+        {
+          "text": "For token exchange, you must send `client_id`, `client_secret`, `grant_type=authorization_code`, `code`, and `code_verifier` if PKCE was used.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “-d client_secret={CLIENT_SECRET} \\”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "Access tokens expire after 30 days (2591999 seconds).",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “Access tokens expire after 30 days.”"
+          }
+        },
+        {
+          "text": "API keys are a legacy means of authenticating, are disabled for new accounts, and require an empty password value passed with HTTP Basic auth.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “API keys are passed using HTTP Basic auth where the username is your api key, and the password is an empty value.”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Direct users to the authorization endpoint",
+          "detail": "Direct users to `https://sentry.io/oauth/authorize/` passing `client_id`, `response_type=code`, `scope`, and optionally `redirect_uri`, `state`, `code_challenge`, and `code_challenge_method=S256`.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “https://sentry.io/oauth/authorize/?client_id={CLIENT_ID}&response_type=code&scope={SCOPES}”"
+          }
+        },
+        {
+          "title": "Exchange the authorization code for tokens",
+          "detail": "Send a POST request to `https://sentry.io/oauth/token/` with `client_id`, `client_secret`, `grant_type=authorization_code`, `code`, and `code_verifier`.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “Exchange the authorization code for an access token:”"
+          }
+        },
+        {
+          "title": "Refresh expired access tokens",
+          "detail": "Send a POST request to `https://sentry.io/oauth/token/` with `client_id`, `client_secret`, `grant_type=refresh_token`, and `refresh_token` to obtain new tokens.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “curl -X POST https://sentry.io/oauth/token/ \\”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://sentry.io/.well-known/oauth-authorization-server",
+            "check": {
+              "url": "https://sentry.io/.well-known/oauth-authorization-server",
+              "at": "2026-12-22T18:10:26.376Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://sentry.io/oauth/authorize/; token_endpoint=https://sentry.io/oauth/token/",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "blockers": [
+        {
+          "problem": "The error `authorization_pending` is returned while polling the device authorization endpoint.",
+          "action": "Continue polling the token endpoint at the specified interval until you receive a token or an error.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “Continue polling until you receive a token or an error.”"
+          }
+        },
+        {
+          "problem": "The error `access_denied` occurs during device authorization because the user denied the request.",
+          "action": "Stop polling and notify the user.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “| access_denied | User denied the authorization request | Stop polling, notify user |”"
+          }
+        },
+        {
+          "problem": "The error `expired_token` occurs because the device code has expired.",
+          "action": "Restart the flow from step 1.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.sentry.io/api/auth",
+            "note": "The page says: “| expired_token | Device code has expired | Restart the flow from step 1 |”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Direct users to the authorization endpoint",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.sentry.io/api/auth",
+              "note": "The page says: “https://sentry.io/oauth/authorize/?client_id={CLIENT_ID}&response_type=code&scope={SCOPES}”"
+            }
+          },
+          {
+            "text": "Exchange the authorization code for tokens",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.sentry.io/api/auth",
+              "note": "The page says: “Exchange the authorization code for an access token:”"
+            }
+          },
+          {
+            "text": "Refresh expired access tokens",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.sentry.io/api/auth",
+              "note": "The page says: “curl -X POST https://sentry.io/oauth/token/ \\”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://sentry.io/.well-known/oauth-authorization-server",
+              "check": {
+                "url": "https://sentry.io/.well-known/oauth-authorization-server",
+                "at": "2026-12-22T18:10:26.376Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://sentry.io/oauth/authorize/; token_endpoint=https://sentry.io/oauth/token/",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "None of the steps is marked as needing a person."
+          }
+        ]
+      },
+      "notes": "Sentry heavily recommends implementing PKCE (`code_challenge_method=S256`) for all OAuth clients to protect against authorization code interception attacks.",
+      "sources": [
+        {
+          "title": "API Authentication | Sentry Docs",
+          "url": "https://docs.sentry.io/api/auth"
+        },
+        {
+          "title": "Build Distribution for iOS",
+          "url": "https://docs.sentry.io/platforms/apple/guides/ios/build-distribution"
+        }
+      ],
+      "slug": "sentry",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 10,
+          "kept": 10,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others",
+            "url": "https://docs.sentry.io/api/auth",
+            "quote": "A Sentry user can belong to multiple organizations"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          }
+        ],
+        "addedAt": "2026-12-22T18:10:37.372Z"
+      },
+      "checks": [
+        {
+          "url": "https://sentry.io/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:10:26.376Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://sentry.io/oauth/authorize/; token_endpoint=https://sentry.io/oauth/token/"
+        },
+        {
+          "url": "https://sentry.io/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:10:26.376Z",
+          "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
+        },
+        {
+          "url": "https://sentry.io/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:10:26.376Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:device_code. Saw: grant_types_supported=[authorization_code,refresh_token,urn:ietf:params:oauth:grant-type:device_code]"
+        }
+      ]
+    },
+    {
+      "name": "Databricks",
+      "category": "Data and AI",
+      "docsUrl": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+      "tagline": "Authenticate access to Databricks using OAuth token federation and access data products via Databricks Marketplace.",
+      "summary": "The provided documentation explains how to configure Databricks OAuth token federation using trusted identity providers and how to consume data products in Databricks Marketplace. It does not explain how to register an OAuth app that other companies can install.",
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "why": "The documentation only covers configuring account-wide or workload identity federation and browsing Marketplace data products.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+          "note": "Explains OAuth token federation configuration steps. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "Not stated in the pages read",
+        "handsOnWhy": "The pages read do not provide timing estimates for configuration.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "No review timeline or process for registering a public third-party app is stated in the pages read.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+          "note": "No timing or review details for app registration are documented in the fetched pages."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "For account-wide token federation, you will need your account ID and information from the tool or provider that will issue federated tokens.",
+          "evidence": {
+            "label": "uncertain",
+            "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+            "note": "The second model called this supported, but the words it quoted are not on the pages read."
+          }
+        },
+        {
+          "text": "For workload identity federation, you will need the ID of the service principal you will use and information from the tool or provider that will issue federated tokens.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+            "note": "The page says: “* The ID of the [service principal](https://docs.databricks.com/aws/en/admin/users-groups/manage-service-principals.md) you will use (for workload identity federation). * Informat…”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "By default, all users in any Unity Catalog-enabled workspace have the ability to request data products in Databricks Marketplace via the account users group having the USE MARKETPLACE ASSETS privilege on all Unity Catalog metastores unless a metastore admin revokes it.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.databricks.com/aws/en/marketplace/get-started-consumer",
+            "note": "The page says: “By default, all users in any Unity Catalog-enabled workspace have the ability to request data products in Databricks Marketplace. In other words, the account users group has the U…”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Determine federation type",
+          "detail": "Determine whether you will use account-wide token federation or workload identity federation.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+            "note": "The page says: “1. Determine whether you will use account-wide token federation or workload identity federation.”"
+          }
+        },
+        {
+          "title": "Create a federation policy",
+          "detail": "Create a federation policy using your account ID (for account-wide token federation) or service principal ID (for workload identity federation) alongside information from the issuing tool or provider.",
+          "actor": "both",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+            "note": "The page says: “2. Create a [federation policy](https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation-policy.md). You will need: * Your [account ID](https://docs.databricks.com/aws/e…”"
+          }
+        },
+        {
+          "title": "Configure identity provider or tool",
+          "detail": "Configure the tool or identity provider to authenticate to Databricks using federated tokens.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+            "note": "The page says: “3. Configure the tool or identity provider to authenticate to Databricks using federated tokens.”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Create a federation policy",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+              "note": "The page says: “2. Create a [federation policy](https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation-policy.md). You will need: * Your [account ID](https://docs.databricks.com/aws/e…”"
+            }
+          },
+          {
+            "text": "Configure identity provider or tool",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+              "note": "The page says: “3. Configure the tool or identity provider to authenticate to Databricks using federated tokens.”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Determine federation type",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation",
+              "note": "The page says: “1. Determine whether you will use account-wide token federation or workload identity federation.”"
+            }
+          }
+        ]
+      },
+      "notes": "The fetched Databricks documentation focuses entirely on OAuth token federation (OIDC) with identity providers and consuming data via Databricks Marketplace. It does not document the creation or approval workflow for a traditional third-party multi-tenant OAuth application.",
+      "sources": [
+        {
+          "title": "Authenticate access to Databricks using OAuth token federation",
+          "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation"
+        },
+        {
+          "title": "Access data products in Databricks Marketplace (Unity Catalog-enabled workspaces)",
+          "url": "https://docs.databricks.com/aws/en/marketplace/get-started-consumer"
+        },
+        {
+          "title": "Enable workload identity federation in CI/CD",
+          "url": "https://docs.databricks.com/aws/en/dev-tools/auth/oauth-federation-provider"
+        },
+        {
+          "title": "Databricks Marketplace: Open Marketplace for Data and AI",
+          "url": "https://www.databricks.com/product/marketplace"
+        }
+      ],
+      "slug": "databricks",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 6,
+          "kept": 5,
+          "lowered": 1,
+          "unchecked": 0
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://docs.databricks.com/aws/en/marketplace/get-started-consumer",
+            "quote": "* `CREATE CATALOG` and `USE PROVIDER` permissions on the Unity Catalog metastore"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:11:01.922Z"
+      }
+    },
+    {
+      "name": "Supabase",
+      "category": "Backend as a Service / Management API",
+      "docsUrl": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+      "tagline": "Build a Supabase integration using OAuth 2.0 and the Management API to manage users' organizations and projects.",
+      "summary": "Developers can register an OAuth app in Supabase organization settings to authenticate users and manage their organizations and projects via the Management API. The OAuth 2.0 flow supports authorization codes, PKCE, access tokens, and refresh tokens.",
+      "difficulty": {
+        "score": 2,
+        "label": "Easy",
+        "why": "Standard OAuth 2.0 implementation with straightforward app creation steps in the Supabase dashboard.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+          "note": "Steps for creating an app and implementing the OAuth flow are well-documented. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "20-30 min",
+        "handsOnWhy": "Setting up the OAuth client, configuring redirect URIs, and implementing the authorization code exchange.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The documentation does not mention a review or waiting process for publishing an OAuth app.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+          "note": "No review time or publishing approval duration is stated in the provided text."
+        },
+        "otherCompanies": {
+          "text": "Yes. Any member can authorize your app with their own role, and people can choose which projects it can reach.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “Any member can then authorize your app with their own role, and people can choose which projects it can reach.”"
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Provide client_id, redirect_uri, response_type set to code, and state in the authorization request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “redirect_uri: The URL where Supabase will redirect the user to after providing consent.”"
+          }
+        },
+        {
+          "text": "Send grant_type as authorization_code, code, redirect_uri, and basic auth credentials in the token exchange request.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “Exchange the authorization code for an access and refresh token by calling POST https://api.supabase.com/v1/oauth/token with the following query parameters as content-type applica…”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The redirect_uri and state parameters together cannot exceed 4kB in size.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “Note that redirect_uri and state together cannot exceed 4kB in size.”"
+          }
+        },
+        {
+          "text": "You cannot turn off scoped access settings after you save them.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/test-scoped-access",
+            "note": "The page says: “You can't turn off a setting after you save it”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Navigate to OAuth Apps",
+          "detail": "In your organization's settings, navigate to the OAuth Apps tab.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “In your organization's settings, navigate to the OAuth Apps tab.”"
+          }
+        },
+        {
+          "title": "Publish OAuth App",
+          "detail": "In the upper-right section of the page, click Publish OAuth app, fill in the required details, and click Confirm.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “In the upper-right section of the page, click Publish OAuth app.”"
+          }
+        },
+        {
+          "title": "Redirect to Authorize URL",
+          "detail": "Within your app's UI, redirect the user to `https://api.supabase.com/v1/oauth/authorize` with client_id, redirect_uri, response_type=code, and state.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “redirect_uri: The URL where Supabase will redirect the user to after providing consent.”"
+          }
+        },
+        {
+          "title": "Exchange Code for Tokens",
+          "detail": "Call `POST https://api.supabase.com/v1/oauth/token` with grant_type=authorization_code, code, redirect_uri, and Basic authentication headers using your client ID and client secret.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "note": "The page says: “Exchange the authorization code for an access and refresh token by calling POST https://api.supabase.com/v1/oauth/token”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+            "check": {
+              "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+              "at": "2026-12-22T18:11:09.782Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://api.supabase.com/v1/oauth/authorize; token_endpoint=https://api.supabase.com/v1/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Redirect to Authorize URL",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+              "note": "The page says: “redirect_uri: The URL where Supabase will redirect the user to after providing consent.”"
+            }
+          },
+          {
+            "text": "Exchange Code for Tokens",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+              "note": "The page says: “Exchange the authorization code for an access and refresh token by calling POST https://api.supabase.com/v1/oauth/token”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+              "check": {
+                "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+                "at": "2026-12-22T18:11:09.782Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://api.supabase.com/v1/oauth/authorize; token_endpoint=https://api.supabase.com/v1/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Navigate to OAuth Apps",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+              "note": "The page says: “In your organization's settings, navigate to the OAuth Apps tab.”"
+            }
+          },
+          {
+            "text": "Publish OAuth App",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+              "note": "The page says: “In the upper-right section of the page, click Publish OAuth app.”"
+            }
+          }
+        ]
+      },
+      "notes": "Supabase allows publishing OAuth apps directly from organization settings without a stated review queue in the documentation read, making integration setup fast for developers.",
+      "sources": [
+        {
+          "title": "Build a Supabase OAuth integration",
+          "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration"
+        },
+        {
+          "title": "Test scoped access on a staging app",
+          "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/test-scoped-access"
+        },
+        {
+          "title": "Database token access for Trusted Partners",
+          "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/database-token-access-for-trusted-partners"
+        },
+        {
+          "title": "Vercel Marketplace",
+          "url": "https://supabase.com/docs/guides/integrations/vercel-marketplace"
+        }
+      ],
+      "slug": "supabase",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 9,
+          "kept": 9,
+          "lowered": 0,
+          "unchecked": 0
+        },
+        "gaps": [
+          {
+            "fact": "How long an access token lasts",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration/database-token-access-for-trusted-partners",
+            "quote": "The access token expires after 24 hours"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://supabase.com/docs/guides/integrations/build-a-supabase-oauth-integration",
+            "quote": "- \\[Deprecated] `scope`: Scopes are configured when you create your OAuth app"
+          }
+        ],
+        "addedAt": "2026-12-22T18:11:46.414Z"
+      },
+      "checks": [
+        {
+          "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:11:09.782Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://api.supabase.com/v1/oauth/authorize; token_endpoint=https://api.supabase.com/v1/oauth/token"
+        },
+        {
+          "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:11:09.782Z",
+          "result": "The public metadata lists PKCE: S256, plain. Saw: code_challenge_methods_supported=[S256,plain]"
+        },
+        {
+          "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:11:09.782Z",
+          "result": "The public metadata lists these grant types: authorization_code, refresh_token, urn:ietf:params:oauth:grant-type:jwt-bearer. Saw: grant_types_supported=[authorization_code,refresh_token,urn:ietf:params:oauth:grant-type:jwt-bearer]"
+        },
+        {
+          "url": "https://api.supabase.com/.well-known/oauth-authorization-server",
+          "at": "2026-12-22T18:11:09.782Z",
+          "result": "The public metadata lists a client registration endpoint. We did not try to register. Saw: registration_endpoint=https://api.supabase.com/platform/oauth/apps/register"
+        }
+      ]
+    },
+    {
+      "name": "Auth0",
+      "category": "Authentication",
+      "docsUrl": "https://auth0.com/docs",
+      "tagline": "Add user authentication to your application with Auth0.",
+      "summary": "The provided pages document Auth0 documentation indices, authentication and authorization fundamentals, and customer case studies. They do not document how to register an OAuth app for third-party use.",
+      "difficulty": {
+        "score": 1,
+        "label": "Easy",
+        "why": "No application registration steps are documented in the provided pages.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://auth0.com/docs",
+          "note": "Application registration steps are not in the pages read."
+        }
+      },
+      "time": {
+        "handsOn": "Not stated",
+        "handsOnWhy": "Not in the pages read.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "No review process is documented in the fetched pages.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://auth0.com/docs",
+          "note": "Review timeline is not in the pages read."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read. The documentation index mentions application types and register applications, but the specific settings for other companies are not present.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Valid credentials for authentication as documented in the overview.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://auth0.com/docs/authenticate",
+            "note": "The page says: “In authentication, a user or application proves they are who they say they are by providing valid credentials.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The provided documentation pages do not explain how to register an app for third-party use.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://auth0.com/docs",
+            "note": "The page says: “Register Applications”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Navigate Documentation Index",
+          "detail": "Browse the Auth0 documentation index to find configuration sections.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://auth0.com/docs",
+            "note": "The page says: “Documentation Index”"
+          }
+        },
+        {
+          "title": "Review Authentication Fundamentals",
+          "detail": "Understand authentication versus authorization concepts in Auth0.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://auth0.com/docs/get-started/identity-fundamentals/authentication-and-authorization",
+            "note": "The page says: “Authentication vs. Authorization - Auth0 Docs”"
+          }
+        },
+        {
+          "title": "Explore Protocols",
+          "detail": "Review OAuth 2.0, OIDC, and SAML protocol options.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://auth0.com/docs/authenticate",
+            "note": "The page says: “Auth0 simplifies the use of open industry standards like OAuth 2.0, OIDC, and SAML to authenticate.”"
+          }
+        },
+        {
+          "title": "Confirm the endpoints from the provider's public metadata",
+          "detail": "Our code read this document while the guide was being written. It shows what the provider lists, not that the endpoints will accept your app.",
+          "actor": "agent",
+          "evidence": {
+            "label": "verified",
+            "url": "https://auth.auth0.com/.well-known/openid-configuration",
+            "check": {
+              "url": "https://auth.auth0.com/.well-known/openid-configuration",
+              "at": "2026-12-22T18:12:06.213Z",
+              "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.auth0.com/authorize; token_endpoint=https://auth.auth0.com/oauth/token",
+              "method": "http"
+            }
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Navigate Documentation Index",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://auth0.com/docs",
+              "note": "The page says: “Documentation Index”"
+            }
+          },
+          {
+            "text": "Review Authentication Fundamentals",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://auth0.com/docs/get-started/identity-fundamentals/authentication-and-authorization",
+              "note": "The page says: “Authentication vs. Authorization - Auth0 Docs”"
+            }
+          },
+          {
+            "text": "Explore Protocols",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://auth0.com/docs/authenticate",
+              "note": "The page says: “Auth0 simplifies the use of open industry standards like OAuth 2.0, OIDC, and SAML to authenticate.”"
+            }
+          },
+          {
+            "text": "Confirm the endpoints from the provider's public metadata",
+            "evidence": {
+              "label": "verified",
+              "url": "https://auth.auth0.com/.well-known/openid-configuration",
+              "check": {
+                "url": "https://auth.auth0.com/.well-known/openid-configuration",
+                "at": "2026-12-22T18:12:06.213Z",
+                "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.auth0.com/authorize; token_endpoint=https://auth.auth0.com/oauth/token",
+                "method": "http"
+              }
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "None of the steps is marked as needing a person."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "Auth0 Docs - Auth0 Docs",
+          "url": "https://auth0.com/docs"
+        },
+        {
+          "title": "Authentication vs. Authorization - Auth0 Docs",
+          "url": "https://auth0.com/docs/get-started/identity-fundamentals/authentication-and-authorization"
+        },
+        {
+          "title": "Authenticate - Auth0 Docs",
+          "url": "https://auth0.com/docs/authenticate"
+        },
+        {
+          "title": "Jersey Mike's - Jersey Mike's secures 15 million of their most loyal users",
+          "url": "https://auth0.com/case-studies/jersey-mikes"
+        }
+      ],
+      "slug": "auth0",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.5-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.1-flash-lite",
+          "total": 5,
+          "kept": 5,
+          "lowered": 0,
+          "unchecked": 0,
+          "notesRemoved": true
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token",
+            "url": "https://auth0.com/docs",
+            "quote": "Refresh Tokens: Token Best Practices"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://auth0.com/docs",
+            "quote": ": _createMdxContent(props);\\n}\\nreturn {\\n default: MDXContent\\n};\\n\",\"frontmatter\":{},\"scope\":{}},\"pageType\":\"default\",\"mdx\":{\"mdxSource\":{\"compiledSource\":\"\\\"use strict\\\";const{Fragment:_Fragment,"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:12:18.027Z"
+      },
+      "checks": [
+        {
+          "url": "https://auth.auth0.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:12:06.213Z",
+          "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://auth.auth0.com/authorize; token_endpoint=https://auth.auth0.com/oauth/token"
+        },
+        {
+          "url": "https://auth.auth0.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:12:06.213Z",
+          "result": "The public metadata lists PKCE: S256, plain. Saw: code_challenge_methods_supported=[S256,plain]"
+        },
+        {
+          "url": "https://auth.auth0.com/.well-known/openid-configuration",
+          "at": "2026-12-22T18:12:06.213Z",
+          "result": "The public metadata lists these grant types: client_credentials, authorization_code, refresh_token, password, implicit, urn:ietf:params:oauth:grant-type:device_code, urn:ietf:params:oauth:grant-type:token-exchange, http://auth0.com/oauth/grant-type/password-realm, http://auth0.com/oauth/grant-type/passwordless/otp, http://auth0.com/oauth/grant-type/mfa-oob, http://auth0.com/oauth/grant-type/mfa-otp, http://auth0.com/oauth/grant-type/mfa-recovery-code. Saw: grant_types_supported=[client_credentials,authorization_code,refresh_token,password,implicit,urn:ietf:params:oauth:grant-type:device_code,u"
+        }
+      ]
+    },
+    {
+      "name": "Workday",
+      "category": "Administration & Integrations",
+      "docsUrl": "https://developer.workday.com/doc/jzx1537909761291",
+      "tagline": "Register and configure OAuth2 credentials for Workday Extend integrations.",
+      "summary": "Workday Extend supports OAuth2 authorization code and client credentials flows for external REST services. Developers must store third-party credentials in the Workday credential store to facilitate these connections.",
+      "difficulty": {
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires configuring external credentials within the Workday environment and mapping them to specific authentication schemes.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.workday.com/doc/jzx1537909761291",
+          "note": "Requires task-based configuration in Workday and definition of authentication schemes in SMD files. — estimate, not a sourced figure: no page states a number for this"
+        }
+      },
+      "time": {
+        "handsOn": "30-60 min",
+        "handsOnWhy": "Configuration involves registering apps with third-party services and completing specific Workday tasks for credential management.",
+        "approvalWait": "none mentioned in the pages read",
+        "approvalWaitWhy": "The provided documentation does not specify a timeline for external OAuth app reviews.",
+        "evidence": {
+          "label": "uncertain",
+          "url": "https://developer.workday.com/doc/jzx1537909761291",
+          "note": "Review processes are not mentioned in the OAuth configuration documentation."
+        },
+        "otherCompanies": {
+          "text": "Not stated in the pages read.",
+          "evidence": {
+            "label": "uncertain",
+            "note": "No page that was read is cited for this."
+          }
+        }
+      },
+      "requirements": [
+        {
+          "text": "Register your custom app with the third-party REST service provider to obtain client credentials.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.workday.com/doc/axp1537909839739",
+            "note": "The page says: “Register your custom app with the third-party REST service provider to get an OAuth2 client ID and client secret.”"
+          }
+        },
+        {
+          "text": "Store third-party credentials in the Workday credential store using the Create External Client CredStore task.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.workday.com/doc/jzx1537909761291",
+            "note": "The page says: “Store the third-party credentials in the Workday credential store using the Create External Client CredStore task on Workday.”"
+          }
+        }
+      ],
+      "gotchas": [
+        {
+          "text": "The default authentication type in Workday is SSO; you must explicitly override this with your OAUTH2 or OAUTH_CLIENT_CREDENTIAL ID in the PMD definition.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.workday.com/doc/axp1537909839739",
+            "note": "The page says: “Note: The default authentication type is always `SSO`. To override `SSO` with the `OAUTH_CLIENT_CREDENTIAL` authentication type, specify its `id` in the `authType` attribute of th…”"
+          }
+        }
+      ],
+      "steps": [
+        {
+          "title": "Register with third-party provider",
+          "detail": "Obtain your OAuth2 client ID and/or client secret from the external service you intend to connect.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.workday.com/doc/axp1537909839739",
+            "note": "The page says: “Register your custom app with the third-party REST service provider to get an OAuth2 client ID and client secret.”"
+          }
+        },
+        {
+          "title": "Create Credential Store entry",
+          "detail": "Use the Create External Client CredStore task in Workday to save your third-party credentials.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.workday.com/doc/jzx1537909761291",
+            "note": "The page says: “Store the third-party credentials in the Workday credential store using the Create External Client CredStore task on Workday.”"
+          }
+        },
+        {
+          "title": "Declare authentication in SMD",
+          "detail": "Define the `authTypes` in your SMD, setting the scheme to OAUTH2 or OAUTH_CLIENT_CREDENTIAL and referencing the ID from the credential store.",
+          "actor": "agent",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.workday.com/doc/axp1537909839739",
+            "note": "The page says: “scheme OAUTH_CLIENT_CREDENTIAL (case-sensitive)”"
+          }
+        }
+      ],
+      "split": {
+        "agent": [
+          {
+            "text": "Declare authentication in SMD",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.workday.com/doc/axp1537909839739",
+              "note": "The page says: “scheme OAUTH_CLIENT_CREDENTIAL (case-sensitive)”"
+            }
+          }
+        ],
+        "human": [
+          {
+            "text": "Register with third-party provider",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.workday.com/doc/axp1537909839739",
+              "note": "The page says: “Register your custom app with the third-party REST service provider to get an OAuth2 client ID and client secret.”"
+            }
+          },
+          {
+            "text": "Create Credential Store entry",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.workday.com/doc/jzx1537909761291",
+              "note": "The page says: “Store the third-party credentials in the Workday credential store using the Create External Client CredStore task on Workday.”"
+            }
+          }
+        ]
+      },
+      "sources": [
+        {
+          "title": "https://developer.workday.com/doc/jzx1537909761291",
+          "url": "https://developer.workday.com/doc/jzx1537909761291"
+        },
+        {
+          "title": "https://developer.workday.com/doc/axp1537909839739",
+          "url": "https://developer.workday.com/doc/axp1537909839739"
+        },
+        {
+          "title": "https://developer.workday.com/doc/GUID-0c234da7-dde1-4445-b16e-95c7d4ea7554-enHYPHENus",
+          "url": "https://developer.workday.com/doc/GUID-0c234da7-dde1-4445-b16e-95c7d4ea7554-enHYPHENus"
+        },
+        {
+          "title": "https://developer.workday.com/doc/GUID-14830fd0-75ea-44a8-990a-ecaed15f494e",
+          "url": "https://developer.workday.com/doc/GUID-14830fd0-75ea-44a8-990a-ecaed15f494e"
+        }
+      ],
+      "slug": "workday",
+      "meta": {
+        "generatedBy": "agent",
+        "generatedAt": "2026-12-22",
+        "model": "gemini-3.1-flash-lite",
+        "claimCheck": {
+          "model": "gemini-3.5-flash-lite",
+          "total": 6,
+          "kept": 6,
+          "lowered": 0,
+          "unchecked": 0,
+          "notesRemoved": true
+        },
+        "liveCheck": {
+          "tried": 7
+        },
+        "gaps": [
+          {
+            "fact": "Who can install the app, and the setting that opens it to others"
+          },
+          {
+            "fact": "How long an access token lasts"
+          },
+          {
+            "fact": "How to refresh a token"
+          },
+          {
+            "fact": "How long a review takes, or that there isn't one"
+          },
+          {
+            "fact": "Which permissions (scopes) to ask for",
+            "url": "https://developer.workday.com/doc/GUID-0c234da7-dde1-4445-b16e-95c7d4ea7554-enHYPHENus",
+            "quote": "Each connector asks for a fixed set of scopes through the shared client"
+          },
+          {
+            "fact": "PKCE, the extra protection for apps that cannot keep a secret"
+          }
+        ],
+        "addedAt": "2026-12-22T18:13:29.543Z"
+      }
     }
   ]
 }

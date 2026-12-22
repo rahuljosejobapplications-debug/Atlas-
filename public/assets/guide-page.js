@@ -1,4 +1,4 @@
-import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261223b";
+import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261223d";
 
 const app = document.getElementById("app");
 
@@ -33,15 +33,17 @@ async function main() {
   const shared = decodeShared(location.hash);
   if (shared && shared.__error) return notFound(`The shared guide link is malformed (${shared.__error}).`);
   if (shared) return show(shared);
-  const id = new URLSearchParams(location.search).get("id");
+  // /guide/<slug> and /guide?id=<slug> both name a guide, so a copied address keeps working.
+  const inPath = location.pathname.match(/^\/guide\/([A-Za-z0-9_-]+)\/?$/);
+  const id = (inPath && inPath[1]) || new URLSearchParams(location.search).get("id");
   if (!id) return notFound("No guide was named in the link.");
   try {
     // One small file for each guide. A missing file can come back as a web page, so check what arrived.
     if (/^[a-z0-9-]+$/.test(id)) {
-      const one = await fetch(`./data/guide/${id}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      const one = await fetch(`/data/guide/${id}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (one && one.slug === id) return show(one);
     }
-    const res = await fetch("./data/guides.json", { cache: "no-cache" });
+    const res = await fetch("/data/guides.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(`the library returned ${res.status}`);
     const guide = ((await res.json()).guides || []).find((g) => g.slug === id);
     if (!guide) return notFound(`There is no guide with the id “${id}” in the library.`);

@@ -343,7 +343,7 @@ export function renderGuide(g) {
 export function guideCard(g) {
   const req = g.counts ? g.counts.requirements : (g.requirements || []).length, made = g.generated || (g.meta && g.meta.generatedBy === "agent");
   const got = g.counts ? g.counts.gotchas : (g.gotchas || []).length;
-  return `<a class="card" href="/guide?id=${encodeURIComponent(g.slug)}">
+  return `<a class="card" href="/guide/${encodeURIComponent(g.slug)}">
     <div class="card-head">
       <div style="display:flex;gap:12px;align-items:center">
         <span class="logo-mark">${esc((g.name || "?").slice(0, 2).toUpperCase())}</span>

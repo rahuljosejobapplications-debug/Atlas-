@@ -1,5 +1,5 @@
 // What may join the library, and why the rest may not. No network here, so every rule can be tested.
-import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, readdirSync, unlinkSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync, readdirSync, unlinkSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { validateGuide } from "../../functions/lib/schema.js";
 import { claimsOf } from "../../functions/lib/claims.js";
@@ -81,6 +81,17 @@ export const card = (g) => ({
   find: g.gotchas.map((x) => x.text).join(" ").slice(0, 600),
 });
 
+// Every guide gets an address of its own: public/guide/<slug>/index.html, a copy of the one guide page.
+// Pages serves the directory form, so /guide/<slug> redirects once to /guide/<slug>/ and reloads work.
+export function writeGuidePages(root, lib) {
+  const shell = join(root, "public/guide.html");
+  if (!existsSync(shell)) return;
+  const page = readFileSync(shell, "utf8"), base = join(root, "public/guide");
+  mkdirSync(base, { recursive: true });
+  for (const g of lib.guides) { const dir = join(base, g.slug); mkdirSync(dir, { recursive: true }); write(join(dir, "index.html"), page); }
+  for (const f of readdirSync(base)) if (readdirSync(join(base, f)).length && !lib.guides.some((g) => g.slug === f)) rmSync(join(base, f), { recursive: true, force: true });
+}
+
 export const openLibrary = (root) => JSON.parse(readFileSync(join(root, "public/data/guides.json"), "utf8"));
 
 // guides.json is the library. The index and the one-guide files are made from it, so pages stay quick at a hundred guides.
@@ -91,6 +102,7 @@ export function writeLibrary(root, lib, { onlyParts = false } = {}) {
   for (const g of lib.guides) write(join(dir, `${g.slug}.json`), JSON.stringify(g));
   for (const f of readdirSync(dir)) if (f.endsWith(".json") && !lib.guides.some((g) => `${g.slug}.json` === f)) unlinkSync(join(dir, f));
   write(join(data, "index.json"), JSON.stringify({ schemaVersion: lib.schemaVersion, generatedAt: lib.generatedAt, guides: lib.guides.map(card) }));
+  writeGuidePages(root, lib);
   const readme = join(root, "README.md");
   if (existsSync(readme)) { const was = readFileSync(readme, "utf8"), now = was.replace(COUNT, (_, a, b) => `${a}${counts(lib)}${b}`); if (now !== was) write(readme, now); }
 }
@@ -102,6 +114,7 @@ export function partsProblems(root, lib) {
   const out = [], data = join(root, "public/data"), read = (f) => { try { return readFileSync(join(data, f), "utf8"); } catch { return null; } };
   if (read("index.json") !== JSON.stringify({ schemaVersion: lib.schemaVersion, generatedAt: lib.generatedAt, guides: lib.guides.map(card) })) out.push("public/data/index.json does not match guides.json");
   for (const g of lib.guides) if (read(`guide/${g.slug}.json`) !== JSON.stringify(g)) out.push(`public/data/guide/${g.slug}.json does not match guides.json`);
+  if (existsSync(join(root, "public/guide.html"))) for (const g of lib.guides) if (!existsSync(join(root, "public/guide", g.slug, "index.html"))) out.push(`public/guide/${g.slug}/index.html is missing`);
   try { const m = [...readFileSync(join(root, "README.md"), "utf8").matchAll(COUNT)]; if (m.some((x) => !x[0].includes(counts(lib)))) out.push("the guide count in README.md is out of date"); } catch { /* no README */ }
   return out;
 }

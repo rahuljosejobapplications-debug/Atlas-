@@ -12,7 +12,7 @@ An **OAuth app** is registered once with a provider. A **connection** is one use
 
 ## Scope
 
-A library plus a generator. The library holds <!-- library-count -->**49 guides**: 5 hand-seeded, 44 written by the agent and saved after passing the claim check<!-- /library-count -->. The generator writes a guide in the same shape for any app that is not on the shelf.
+A library plus a generator. The library holds <!-- library-count -->**58 guides**: 5 hand-seeded, 53 written by the agent and saved after passing the claim check<!-- /library-count -->. The generator writes a guide in the same shape for any app that is not on the shelf.
 
 The count is written by the script that adds guides, and `npm test` fails if it is wrong. The aim is a hundred. If it says fewer, that is how many passed: [LIBRARY-REPORT.md](LIBRARY-REPORT.md), written by the first run, lists every app left out and why.
 
