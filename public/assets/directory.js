@@ -1,4 +1,4 @@
-import { guideCard } from "./render.js?v=20261223a";
+import { guideCard } from "./render.js?v=20261223b";
 
 let guides = [];
 
@@ -22,7 +22,7 @@ function apply() {
   let list = guides.slice();
   if (q) {
     list = list.filter((g) =>
-      [g.name, g.category, g.tagline, g.summary, ...(g.gotchas || []).map((x) => x.text)]
+      [g.name, g.category, g.tagline, g.summary, g.find, ...(g.gotchas || []).map((x) => x.text)]
         .join(" ")
         .toLowerCase()
         .includes(q)
@@ -41,9 +41,9 @@ function apply() {
 
 async function load() {
   try {
-    const res = await fetch("./data/guides.json", { cache: "no-cache" });
-    if (!res.ok) throw new Error(`guides.json returned ${res.status}`);
-    const data = await res.json();
+    const read = async (file) => { const res = await fetch(file, { cache: "no-cache" }); if (!res.ok) throw new Error(`${file} returned ${res.status}`); return res.json(); };
+    // The index holds what the cards need. The whole library is the fallback.
+    const data = await read("./data/index.json").catch(() => read("./data/guides.json"));
     guides = data.guides || [];
     apply();
   } catch (err) {

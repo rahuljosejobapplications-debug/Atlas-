@@ -466,8 +466,12 @@ async function answer(request, env, emit) {
     // The library's own guides open at once: they were researched by hand and hold recorded checks.
     if (body.fresh !== true && env.ASSETS) {
       try {
-        const res = await env.ASSETS.fetch(new URL("/data/guides.json", request.url));
-        const guide = res.ok && inLibrary((await res.json()).guides || [], query, known);
+        // The index is small. A hundred whole guides would take most of the free plan's 10 ms to parse.
+        const read = async (path) => { try { const res = await env.ASSETS.fetch(new URL(path, request.url)); return res.ok ? await res.json() : null; } catch { return null; } };
+        const index = await read("/data/index.json");
+        const hit = index?.guides && inLibrary(index.guides, query, known);
+        const own = hit && (await read(`/data/guide/${hit.slug}.json`));
+        const guide = own?.slug === hit?.slug && own ? own : (!index || hit) && inLibrary((await read("/data/guides.json"))?.guides || [], query, known);
         if (guide) { step("library", "ok", `${guide.name} is already in the library`); return json({ ok: true, guide, library: true, corrected, trace }); }
       } catch { /* no library: write one */ }
     }

@@ -341,8 +341,8 @@ export function renderGuide(g) {
 }
 
 export function guideCard(g) {
-  const req = (g.requirements || []).length;
-  const got = (g.gotchas || []).length;
+  const req = g.counts ? g.counts.requirements : (g.requirements || []).length, made = g.generated || (g.meta && g.meta.generatedBy === "agent");
+  const got = g.counts ? g.counts.gotchas : (g.gotchas || []).length;
   return `<a class="card" href="/guide?id=${encodeURIComponent(g.slug)}">
     <div class="card-head">
       <div style="display:flex;gap:12px;align-items:center">
@@ -359,6 +359,7 @@ export function guideCard(g) {
       <span>Hands-on (est.) <b>${esc((g.time && g.time.handsOn) || "?")}</b></span>
       <span>Approval <b>${esc((g.time && g.time.approvalWait) || "?")}</b></span>
       <span>${req} req &middot; ${got} gotchas</span>
+      <span>${made ? "agent-written, claims checked" : "hand-seeded"}</span>
     </div>
   </a>`;
 }

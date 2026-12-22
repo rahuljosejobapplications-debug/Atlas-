@@ -7,10 +7,12 @@
   "scripts": {
     "dev": "wrangler pages dev public",
     "validate": "node scripts/validate.mjs",
-    "test": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test",
     "deploy": "wrangler pages deploy public --project-name oauth-atlas",
     "deploy:project": "wrangler pages project create oauth-atlas --production-branch main",
-    "dev:local": "node scripts/dev-server.mjs"
+    "dev:local": "node scripts/dev-server.mjs",
+    "library": "node scripts/build-library.mjs",
+    "library:parts": "node scripts/build-library.mjs --parts"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

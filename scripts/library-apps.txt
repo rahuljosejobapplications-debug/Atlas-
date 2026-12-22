@@ -1,0 +1,168 @@
+# Apps for the library, tried from the top. One name a line. Where each one's docs start is in functions/lib/providers.js.
+# Seeds are hand-written and are never replaced. The rest are taken from Composio's own toolkit directory
+# (https://docs.composio.dev/toolkits.md, 2,580 toolkits) and are apps Composio already supports.
+Google
+Microsoft
+GitHub
+Slack
+Spotify
+Salesforce
+HubSpot
+Trello
+Airtable
+Jira
+Confluence
+Gmail
+Outlook
+OneDrive
+SharePoint
+Stripe
+Paypal
+Shopify
+BigCommerce
+Klaviyo
+Twilio
+Canva
+Zoom
+Dialpad
+Twitter
+LinkedIn
+Facebook
+Instagram
+Tiktok
+YouTube
+Vimeo
+Reddit
+Bitbucket
+PagerDuty
+Datadog
+Sentry
+Snowflake
+Databricks
+MongoDB
+Supabase
+Railway
+Auth0
+Xero
+FreshBooks
+Netsuite
+Ramp
+Brex
+Workday
+BambooHR
+Deel
+Greenhouse
+Lever
+Personio
+ClickUp
+Basecamp
+Todoist
+Mural
+Typeform
+SurveyMonkey
+Eventbrite
+Ticketmaster
+Wix
+Contentful
+Storyblok
+LaunchDarkly
+Mollie
+Razorpay
+Front
+Gorgias
+ServiceNow
+Bitwarden
+Pipedrive
+Gong
+Zoominfo
+Pinecone
+eBay
+Monday
+Threads
+Workable
+Recruitee
+Canvas
+Blackboard
+Egnyte
+Omnisend
+Buffer
+CrowdStrike Falcon
+Microsoft 365
+Webex Calling
+Infisical
+Genesys Cloud
+Microsoft Fabric
+Azure DevOps
+SendPulse
+NICE CXone
+ServiceTitan
+Zoho Projects
+ClickFunnels 2.0
+Site24x7
+Lark
+Webex Contact Center
+Procore Core
+Zoho Inventory
+Salesforce Data 360
+Jira Service Management
+Linode
+Zoom Phone
+Procore Resource Management
+TikTok Ads
+Procore Field Operations
+Microsoft Teams
+Coupa
+Amelia
+Sophos Central
+Roblox
+Azure SQL
+Zoho Books
+Zoom Contact Center
+SignNow
+Daytona
+bexio
+Microsoft Dynamics 365 Business Central
+Microsoft Power Bi
+SAP Ariba
+freee
+Buddy.Works
+Microsoft Intune
+PingOne
+Deputy
+PlanetScale
+Zoho SalesIQ
+Crowdin
+Zoho Billing
+OpenText Documentum REST Services
+Zoho WorkDrive
+Aikido Security
+GetResponse
+Microsoft Purview
+Clover
+GoTo Connect
+Harvest
+Zoho Analytics
+SharePoint Graph
+Procore Preconstruction
+Zoho FSM
+Google BigQuery
+Cal
+Rillet
+Lawmatics
+8x8 Contact Center and Work
+Dynatrace
+Discord Bot
+Smokeball
+Zelt
+Zoho Cliq
+Zoho People
+Dialogflow CX
+Procore Company Admin
+Borneo
+MailUp
+Zoho Expense
+Snapchat
+Zoho Invoice
+Podio
+Hugging Face
+Polar

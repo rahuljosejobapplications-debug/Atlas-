@@ -1654,80 +1654,104 @@
     },
     {
       "name": "Box",
-      "category": "Cloud Storage & Content Management",
+      "category": "Cloud Content Management",
       "docsUrl": "https://developer.box.com/guides/getting-started/first-application",
-      "tagline": "Register and configure Box platform applications for user authentication or server-to-server integrations.",
-      "summary": "Box allows developers to create Server applications using CCG or JWT, or User-facing applications using OAuth 2.0. This guide covers registering an app in the Developer Console and navigating enterprise admin approval.",
+      "tagline": "Box provides OAuth 2.0 and server-side authentication for third-party application integration.",
+      "summary": "Box apps for other companies require configuration in the Developer Console and approval from an enterprise administrator. You must choose between Server-based (CCG/JWT) or User-based (OAuth 2.0) authentication depending on your needs. Once registered, apps must often be explicitly enabled or authorized by a Box Admin within the target enterprise.",
       "difficulty": {
-        "score": 2,
-        "label": "Easy",
-        "why": "Creating an app requires a few clicks in the Developer Console, though enterprise deployment involves administrator approvals.",
+        "score": 3,
+        "label": "Medium",
+        "why": "Requires navigating both a Developer Console for setup and an Admin Console for manual authorization and enablement.",
         "evidence": {
           "label": "uncertain",
-          "url": "https://developer.box.com/guides/getting-started/first-application",
-          "note": "The developer console provides a straightforward wizard for creating applications. — estimate, not a sourced figure: no page states a number for this"
+          "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+          "note": "The process involves coordination between a developer and an enterprise admin. — estimate, not a sourced figure: no page states a number for this"
         }
       },
       "time": {
         "handsOn": "10-20 min",
-        "handsOnWhy": "Setting up the application, configuring scopes, and copying credentials takes a few minutes.",
+        "handsOnWhy": "Setup involves creating an app in the Developer Console, configuring scopes, and copying credentials.",
         "approvalWait": "none mentioned in the pages read",
-        "approvalWaitWhy": "The documentation does not specify a timeline for admin approvals.",
+        "approvalWaitWhy": "The documentation details internal enterprise authorization and enablement, but does not provide a timeline for a public marketplace or app store review.",
         "evidence": {
           "label": "uncertain",
           "url": "https://developer.box.com/guides/authorization/platform-app-approval",
-          "note": "No specific time duration is stated for the admin approval process."
+          "note": "Documentation discusses internal approval flows between developers and enterprise admins rather than a third-party review timeline."
+        },
+        "otherCompanies": {
+          "text": "No. In enterprise environments, applications must be manually authorized and enabled by the customer's Box Admin or Co-Admin.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+            "note": "The page says: “For enterprise accounts, a Box Admin must approve the application.”"
+          }
         }
       },
       "requirements": [
         {
-          "text": "A Box Admin or Co-Admin needs an application's Client ID to authorize or enable it in the Admin Console.",
+          "text": "App must be authorized by a Box Admin or Co-Admin if the user is in an enterprise account.",
           "evidence": {
             "label": "sourced",
             "url": "https://developer.box.com/guides/authorization/platform-app-approval",
-            "note": "The page says: “A Box Admin or Co-Admin needs an application's Client ID to authorize or enable it in the Admin Console.”"
+            "note": "The page says: “For enterprise accounts, a Box Admin must approve the application.”"
+          }
+        },
+        {
+          "text": "App must have specific scopes enabled in the Developer Console before authorization.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/getting-started/first-application",
+            "note": "The page says: “Add scopes before you authorize the app in the Admin Console.”"
           }
         }
       ],
       "gotchas": [
         {
-          "text": "Changing scopes, access level, or advanced features after authorization of a CCG or JWT app requires an administrator to reauthorize the app in the Admin Console under Integrations > Platform Apps.",
+          "text": "Changing scopes or advanced features after an app is authorized requires an administrator to re-authorize it in the Admin Console.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/getting-started/first-application",
+            "note": "The page says: “Changing scopes, access level, or advanced features after authorization of a CCG or JWT app requires an administrator to reauthorize the app in the Admin Console”"
+          }
+        },
+        {
+          "text": "Apps created by free developer accounts are authorized automatically, but this does not apply to enterprise production environments.",
           "evidence": {
             "label": "uncertain",
-            "url": "https://developer.box.com/guides/getting-started/first-application",
-            "note": "Not backed by the pages read: The documentation states reauthorization occurs under the 'Platform Apps' tab in the Admin Console, but specifies that for some apps, 'Apps published in Box Integrations are listed under Integrations instead of Platform Apps.' The claim implies all such apps…"
+            "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+            "note": "Not backed by the pages read: The documentation states that free developer account apps are authorized automatically, but it does not specify that this rule does not apply to \"enterprise production environments\"."
           }
         }
       ],
       "steps": [
         {
-          "title": "Go to the Developer Console",
-          "detail": "Navigate to the Developer Console at https://cloud.app.box.com/developers/console.",
-          "actor": "agent",
-          "evidence": {
-            "label": "sourced",
-            "url": "https://developer.box.com/guides/getting-started/first-application",
-            "note": "The page says: “https://cloud.app.box.com/developers/console”"
-          }
-        },
-        {
-          "title": "Select New App",
-          "detail": "Select New App in the Developer Console.",
-          "actor": "agent",
-          "evidence": {
-            "label": "uncertain",
-            "url": "https://developer.box.com/guides/getting-started/first-application",
-            "note": "The second model called this supported, but the words it quoted are not on the pages read."
-          }
-        },
-        {
-          "title": "Enter application name and type",
-          "detail": "Enter your application name. Choose the application type: Server or User. For Server, select the authentication method: Client Credentials Grant (CCG) or JSON Web Token (JWT). For User, the authentication method is automatically set to OAuth 2.0.",
+          "title": "Create Application",
+          "detail": "Go to the Developer Console, select New App, enter a name, and choose the application type (Server or User).",
           "actor": "human",
           "evidence": {
             "label": "sourced",
             "url": "https://developer.box.com/guides/getting-started/first-application",
-            "note": "The page says: “User: The authentication method is automatically set to”"
+            "note": "The page says: “Enter your application name.”"
+          }
+        },
+        {
+          "title": "Configure Scopes",
+          "detail": "Enable only the permissions required for your application on the Configuration tab.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/getting-started/first-application",
+            "note": "The page says: “Application Scopes — Enable only the permissions your app requires. Add scopes before you authorize the app in the Admin Console.”"
+          }
+        },
+        {
+          "title": "Submit for Admin Approval",
+          "detail": "If you are not the admin, use the Developer Console to submit the app for authorization, which sends an email request to the enterprise Primary Admin.",
+          "actor": "human",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+            "note": "The page says: “Submitting the application for approval sends an email to your enterprise's Primary Admin to approve the application.”"
           }
         },
         {
@@ -1739,31 +1763,35 @@
             "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
             "check": {
               "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
-              "at": "2026-12-22T17:44:35.234Z",
+              "at": "2026-12-22T18:01:14.969Z",
               "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://account.box.com/api/oauth2/authorize; token_endpoint=https://api.box.com/oauth2/token",
               "method": "http"
             }
           }
         }
       ],
+      "blockers": [
+        {
+          "problem": "App shows as disabled in the Admin Console after authorization.",
+          "action": "A Box Admin or Co-Admin must manually enable the app by navigating to Platform Apps, selecting the app, and choosing to enable it.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+            "note": "The page says: “If an app still shows as disabled after you authorize it:”"
+          }
+        },
+        {
+          "problem": "App settings (scopes/access) changed since last authorization.",
+          "action": "Submit the app for re-authorization in the Developer Console or have an admin perform a re-authorization in the Admin Console.",
+          "evidence": {
+            "label": "sourced",
+            "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+            "note": "The page says: “When an application's scopes or access level change, the application must be re-authorized for the changes to take effect.”"
+          }
+        }
+      ],
       "split": {
         "agent": [
-          {
-            "text": "Go to the Developer Console",
-            "evidence": {
-              "label": "sourced",
-              "url": "https://developer.box.com/guides/getting-started/first-application",
-              "note": "The page says: “https://cloud.app.box.com/developers/console”"
-            }
-          },
-          {
-            "text": "Select New App",
-            "evidence": {
-              "label": "uncertain",
-              "url": "https://developer.box.com/guides/getting-started/first-application",
-              "note": "The second model called this supported, but the words it quoted are not on the pages read."
-            }
-          },
           {
             "text": "Confirm the endpoints from the provider's public metadata",
             "evidence": {
@@ -1771,7 +1799,7 @@
               "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
               "check": {
                 "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
-                "at": "2026-12-22T17:44:35.234Z",
+                "at": "2026-12-22T18:01:14.969Z",
                 "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://account.box.com/api/oauth2/authorize; token_endpoint=https://api.box.com/oauth2/token",
                 "method": "http"
               }
@@ -1780,16 +1808,32 @@
         ],
         "human": [
           {
-            "text": "Enter application name and type",
+            "text": "Create Application",
             "evidence": {
               "label": "sourced",
               "url": "https://developer.box.com/guides/getting-started/first-application",
-              "note": "The page says: “User: The authentication method is automatically set to”"
+              "note": "The page says: “Enter your application name.”"
+            }
+          },
+          {
+            "text": "Configure Scopes",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.box.com/guides/getting-started/first-application",
+              "note": "The page says: “Application Scopes — Enable only the permissions your app requires. Add scopes before you authorize the app in the Admin Console.”"
+            }
+          },
+          {
+            "text": "Submit for Admin Approval",
+            "evidence": {
+              "label": "sourced",
+              "url": "https://developer.box.com/guides/authorization/platform-app-approval",
+              "note": "The page says: “Submitting the application for approval sends an email to your enterprise's Primary Admin to approve the application.”"
             }
           }
         ]
       },
-      "notes": "Box distinguishes between server applications using CCG/JWT and user-facing applications using OAuth 2.0, with enterprise setups requiring administrative enablement.",
+      "notes": "Box distinguishes between 'authorization' (approving scopes/access) and 'enablement' (allowing the app to be used). Both may be required by an enterprise administrator to successfully use a custom application.",
       "sources": [
         {
           "title": "Connect Okta identities to Box App Users",
@@ -1815,17 +1859,12 @@
         "model": "gemini-3.5-flash-lite",
         "claimCheck": {
           "model": "gemini-3.1-flash-lite",
-          "total": 5,
-          "kept": 3,
-          "lowered": 2,
+          "total": 10,
+          "kept": 9,
+          "lowered": 1,
           "unchecked": 0
         },
         "gaps": [
-          {
-            "fact": "Who can install the app, and the setting that opens it to others",
-            "url": "https://developer.box.com/guides/getting-started/first-application",
-            "quote": "Bulk delete external users: Intelligent workflow"
-          },
           {
             "fact": "How long an access token lasts"
           },
@@ -1840,22 +1879,23 @@
             "url": "https://developer.box.com/tutorials/connect-okta-to-app-users",
             "quote": "openid-client for OIDC discovery from OKTA_ISSUER and the Authorization Code flow with PKCE and scope openid profile"
           }
-        ]
+        ],
+        "addedAt": "2026-12-22T18:01:30.018Z"
       },
       "checks": [
         {
           "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
-          "at": "2026-12-22T17:44:35.234Z",
+          "at": "2026-12-22T18:01:14.969Z",
           "result": "The provider's public metadata lists an authorization endpoint and a token endpoint. Saw: authorization_endpoint=https://account.box.com/api/oauth2/authorize; token_endpoint=https://api.box.com/oauth2/token"
         },
         {
           "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
-          "at": "2026-12-22T17:44:35.234Z",
+          "at": "2026-12-22T18:01:14.969Z",
           "result": "The public metadata lists PKCE: S256. Saw: code_challenge_methods_supported=[S256]"
         },
         {
           "url": "https://accounts.box.com/.well-known/oauth-authorization-server",
-          "at": "2026-12-22T17:44:35.234Z",
+          "at": "2026-12-22T18:01:14.969Z",
           "result": "The public metadata lists these grant types: authorization_code, refresh_token. Saw: grant_types_supported=[authorization_code,refresh_token]"
         }
       ]

@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { validateGuide } from "../functions/lib/schema.js";
+import { partsProblems, isSeed } from "./lib/library.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -41,6 +42,10 @@ for (const guide of library.guides) {
     for (const e of checkSchema.errors.slice(0, 8)) fail(guide.slug, `schema ${e.instancePath || "/"} ${e.message}`);
   }
 
+  // An agent's guide is in the library only if its claims were compared with the pages, and every one got an answer.
+  const c = guide.meta?.claimCheck;
+  if (!isSeed(guide) && (!c || c.failed || c.pending || c.unchecked || guide.meta.draft || !(c.kept >= 2 && c.kept >= 2 * c.lowered))) fail(guide.slug, "an agent-written guide without a passed claim check");
+
   const semantic = validateGuide(guide, { allowVerified: true });
   for (const e of semantic.errors.slice(0, 8)) fail(guide.slug, e);
 
@@ -73,6 +78,8 @@ for (const guide of library.guides) {
     console.log("  note: no verified claims (expected for a docs-compiled seed guide)");
   }
 }
+
+for (const p of partsProblems(root, library)) fail("library files", `${p}. Run: npm run library:parts`);
 
 console.log(`\n${failures === 0 ? "PASS" : "FAIL"} — ${library.guides.length} guides checked, ${failures} problem(s)`);
 process.exit(failures === 0 ? 0 : 1);

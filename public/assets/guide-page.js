@@ -1,4 +1,4 @@
-import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261223a";
+import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261223b";
 
 const app = document.getElementById("app");
 
@@ -36,6 +36,11 @@ async function main() {
   const id = new URLSearchParams(location.search).get("id");
   if (!id) return notFound("No guide was named in the link.");
   try {
+    // One small file for each guide. A missing file can come back as a web page, so check what arrived.
+    if (/^[a-z0-9-]+$/.test(id)) {
+      const one = await fetch(`./data/guide/${id}.json`, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (one && one.slug === id) return show(one);
+    }
     const res = await fetch("./data/guides.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(`the library returned ${res.status}`);
     const guide = ((await res.json()).guides || []).find((g) => g.slug === id);

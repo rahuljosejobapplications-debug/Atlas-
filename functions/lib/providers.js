@@ -8,18 +8,31 @@ const LIST = [
   ["Microsoft", "learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow|learn.microsoft.com/en-us/entra/identity-platform/|learn.microsoft.com", "microsoft entra|entra|entra id|azure ad|azure active directory|microsoft graph|ms graph|office 365|outlook|ms teams|microsoft teams"],
   ["Slack", "docs.slack.dev|slack.com", "slack api"], ["Spotify", "developer.spotify.com", ""],
   ["Notion", "developers.notion.com|notion.com", "notion so"], ["Linear", "linear.app/developers", ""], ["Dropbox", "www.dropbox.com/developers", ""],
-  ["Atlassian", "developer.atlassian.com", "jira|confluence|trello"], ["Asana", "developers.asana.com", ""], ["ClickUp", "developer.clickup.com", ""],
+  ["Atlassian", "developer.atlassian.com", "jira|confluence"], ["Asana", "developers.asana.com", ""], ["ClickUp", "developer.clickup.com", ""],
   ["monday", "developer.monday.com", "monday com"], ["Airtable", "airtable.com/developers", ""], ["Figma", "developers.figma.com|figma.com", ""], ["Canva", "www.canva.dev|canva.com", ""],
   ["Canvas", "developerdocs.instructure.com|instructure.com", "canvas lms|instructure"], ["Miro", "developers.miro.com", ""], ["Zoom", "developers.zoom.us", ""], ["Webex", "developer.webex.com", "cisco webex"],
   ["Discord", "docs.discord.com|discord.com/developers", ""], ["Twitch", "dev.twitch.tv", ""], ["Reddit", "reddit.com/dev/api", ""], ["X", "docs.x.com|developer.x.com", "twitter"],
-  ["LinkedIn", "learn.microsoft.com/en-us/linkedin", ""], ["Meta", "developers.facebook.com", "facebook|instagram|whatsapp"], ["TikTok", "developers.tiktok.com", ""], ["Pinterest", "developers.pinterest.com", ""], ["Snapchat", "developers.snap.com", "snap"],
+  ["LinkedIn", "learn.microsoft.com/en-us/linkedin", ""], ["Meta", "developers.facebook.com", "whatsapp"], ["TikTok", "developers.tiktok.com", ""], ["Pinterest", "developers.pinterest.com", ""], ["Snapchat", "developers.snap.com", "snap"],
   ["YouTube", "developers.google.com/youtube", ""], ["Salesforce", "developer.salesforce.com|help.salesforce.com", "sfdc"], ["HubSpot", "developers.hubspot.com", ""], ["Pipedrive", "developers.pipedrive.com", ""], ["Zoho", "www.zoho.com/accounts/protocol/oauth.html", ""],
   ["Zendesk", "developer.zendesk.com", ""], ["Intercom", "developers.intercom.com", ""], ["Freshdesk", "developers.freshdesk.com", ""], ["Mailchimp", "mailchimp.com/developer", ""], ["Klaviyo", "developers.klaviyo.com", ""],
   ["Stripe", "docs.stripe.com", ""], ["PayPal", "developer.paypal.com", ""], ["Square", "developer.squareup.com", "squareup"], ["Shopify", "shopify.dev", ""], ["QuickBooks", "developer.intuit.com", "intuit"], ["Xero", "developer.xero.com", ""], ["FreshBooks", "www.freshbooks.com/api", ""],
   ["GitLab", "docs.gitlab.com", ""], ["Bitbucket", "developer.atlassian.com/cloud/bitbucket", ""], ["Vercel", "vercel.com/docs", ""], ["Netlify", "docs.netlify.com", ""], ["DigitalOcean", "docs.digitalocean.com", ""], ["Heroku", "devcenter.heroku.com", ""], ["Sentry", "docs.sentry.io", ""], ["PagerDuty", "developer.pagerduty.com", ""],
   ["Box", "developer.box.com", ""], ["DocuSign", "developers.docusign.com", ""], ["Calendly", "developer.calendly.com", ""], ["Typeform", "www.typeform.com/developers", ""], ["Webflow", "developers.webflow.com", ""], ["Todoist", "developer.todoist.com", ""], ["Evernote", "dev.evernote.com", ""],
   ["Strava", "developers.strava.com", ""], ["Fitbit", "dev.fitbit.com", ""], ["Okta", "developer.okta.com", ""], ["Auth0", "auth0.com/docs", ""], ["Gusto", "docs.gusto.com", ""], ["Eventbrite", "www.eventbrite.com/platform", ""], ["Wrike", "developers.wrike.com", ""],
-].map(([name, starts, other]) => ({ name, key: flat(name), starts: starts.split("|").map((s) => `https://${s}`), names: [name, ...other.split("|")].map(flat).filter(Boolean), others: other.split("|").filter(Boolean) }));
+  // Added for the hundred-guide library. "~" keeps a short name from attracting misspellings of other words.
+  ["Trello", "developer.atlassian.com/cloud/trello/guides/rest-api/authorization", ""], ["Facebook", "developers.facebook.com/docs/facebook-login", "facebook login"], ["Instagram", "developers.facebook.com/docs/instagram-platform", ""],
+  ["~Plaid", "plaid.com/docs", ""], ["Cloudflare", "developers.cloudflare.com", ""], ["Twilio", "www.twilio.com/docs", ""], ["SendGrid", "www.twilio.com/docs/sendgrid", "twilio sendgrid"], ["Mailgun", "documentation.mailgun.com", ""], ["Postmark", "postmarkapp.com/developer", ""],
+  ["Telegram", "core.telegram.org", ""], ["Vimeo", "developer.vimeo.com", ""], ["SoundCloud", "developers.soundcloud.com", ""], ["Dailymotion", "developers.dailymotion.com", ""], ["Apple", "developer.apple.com/documentation/signinwithapple", "sign in with apple"], ["Amazon", "developer.amazon.com/docs/login-with-amazon/documentation-overview.html", "login with amazon"],
+  ["~eBay", "developer.ebay.com/api-docs/static/oauth-tokens.html", ""], ["~Etsy", "developers.etsy.com", ""], ["WooCommerce", "developer.woocommerce.com", ""], ["BigCommerce", "developer.bigcommerce.com", ""], ["~Wix", "dev.wix.com/docs", ""], ["Squarespace", "developers.squarespace.com", ""],
+  ["Contentful", "www.contentful.com/developers/docs", ""], ["Sanity", "www.sanity.io/docs", ""], ["Storyblok", "www.storyblok.com/docs", ""], ["Algolia", "www.algolia.com/doc", ""], ["Elastic", "www.elastic.co/docs", "elasticsearch"], ["Datadog", "docs.datadoghq.com", ""], ["New Relic", "docs.newrelic.com", ""],
+  ["Opsgenie", "docs.opsgenie.com", ""], ["Splunk", "dev.splunk.com", ""], ["Grafana", "grafana.com/docs", ""], ["CircleCI", "circleci.com/docs", ""], ["LaunchDarkly", "launchdarkly.com/docs", ""], ["Optimizely", "docs.developers.optimizely.com", ""],
+  ["Segment", "segment.com/docs", ""], ["Amplitude", "amplitude.com/docs", ""], ["Mixpanel", "developer.mixpanel.com", ""], ["~Heap", "developers.heap.io", ""], ["~Braze", "www.braze.com/docs", ""], ["Iterable", "iterable.com", ""],
+  ["ServiceNow", "www.servicenow.com/docs", ""], ["Workday", "developer.workday.com", ""], ["BambooHR", "documentation.bamboohr.com", ""], ["Rippling", "developer.rippling.com", ""], ["~Deel", "developer.deel.com", ""], ["Greenhouse", "developers.greenhouse.io", ""],
+  ["~Lever", "hire.lever.co/developer/documentation", ""], ["~Ashby", "developers.ashbyhq.com", ""], ["Workable", "workable.readme.io", ""], ["~Cal.com", "cal.com/docs", ""], ["SurveyMonkey", "developer.surveymonkey.com", ""], ["Qualtrics", "api.qualtrics.com", ""],
+  ["~Lucid", "developer.lucid.co", "lucidchart"], ["~Adobe", "developer.adobe.com", ""], ["PandaDoc", "developers.pandadoc.com", ""], ["Dropbox Sign", "developers.hellosign.com", "hellosign"], ["Expensify", "integrations.expensify.com", ""], ["~Brex", "developer.brex.com", ""], ["~Ramp", "docs.ramp.com", ""],
+  ["Coinbase", "docs.cdp.coinbase.com", ""], ["Binance", "developers.binance.com", ""], ["Kraken", "docs.kraken.com", ""], ["Alpaca", "docs.alpaca.markets", ""], ["Withings", "developer.withings.com", ""], ["Philips Hue", "developers.meethue.com", ""], ["~Nest", "developers.google.com/nest/device-access", "google nest"],
+  ["SmartThings", "developer.smartthings.com", ""], ["~IFTTT", "ifttt.com/docs", ""], ["Zapier", "docs.zapier.com", ""], ["~Make", "developers.make.com", ""], ["~n8n", "docs.n8n.io", ""], ["Retool", "docs.retool.com", ""], ["~Supabase", "supabase.com/docs", ""], ["Firebase", "firebase.google.com/docs", ""],
+].map(([name, starts, other]) => ({ name: name.replace("~", ""), key: flat(name), exactOnly: name.startsWith("~"), starts: starts.split("|").map((s) => `https://${s}`), names: [name.replace("~", ""), ...other.split("|")].map(flat).filter(Boolean), others: other.split("|").filter(Boolean) }));
 
 function flat(s) { return String(s).toLowerCase().replace(/[^a-z0-9]/g, ""); }
 
@@ -38,13 +51,14 @@ const looksLikeUrl = (q) => /^https?:\/\//i.test(q) || (/^[a-z0-9-]+(\.[a-z0-9-]
 
 // { name, key, starts, corrected } for a known provider, or null. An address is never "corrected".
 export function lookUp(query, exact = false) {
-  if (looksLikeUrl(query)) return null;
+  // "Monday.com" and "Cal.com" are names as well as addresses.
+  if (looksLikeUrl(query)) { const p = !query.includes("/") && LIST.find((x) => x.names.includes(flat(query))); return p ? { ...p, corrected: false } : null; }
   const whole = flat(query), short = flat(String(query).replace(/\b(oauth2?|api|apis|app|apps|login|developers?|docs?|integration)\b/gi, " "));
   for (const q of [whole, short]) { const p = q && LIST.find((x) => x.names.includes(q)); if (p) return { ...p, corrected: false }; }
   if (exact || short.length < 4) return null;
   // One slip in a short name, two in a long one. A tie between two providers is not a match.
   let best = null, tie = false;
-  for (const p of LIST) for (const n of p.names) {
+  for (const p of LIST) if (!p.exactOnly) for (const n of p.names) {
     if (n.length < 4 || Math.abs(n.length - short.length) > 2) continue;
     const score = distance(short, n), allowed = Math.min(n.length, short.length) >= 7 ? 2 : 1;
     if (score > allowed) continue;
@@ -55,13 +69,18 @@ export function lookUp(query, exact = false) {
 
 const site = (u) => { try { return new URL(/^https?:/i.test(u) ? u : `https://${u}`).hostname.toLowerCase().split(".").slice(-2).join("."); } catch { return ""; } };
 
+const entry = (name) => LIST.find((p) => p.names.includes(flat(name))) || null;
+
+// One product on a site that belongs to several: Trello on atlassian.com, Nest on google.com.
+export const sharesSite = (p) => !!p && p.starts.some((u) => new URL(u).pathname.length > 1 && LIST.some((q) => q.key !== p.key && q.starts.some((v) => site(v) === site(u))));
+
 // The library guide for this request, if there is one: by name, or by an address on the provider's own site.
 export function inLibrary(guides, query, known) {
-  if (known) return guides.find((g) => g.slug === known.key || flat(g.name) === known.key) || null;
+  if (known) return guides.find((g) => g.slug === known.key || (known.names || [known.key]).includes(flat(g.name))) || null;
   if (!looksLikeUrl(query)) { const q = flat(query); return guides.find((g) => g.slug === q || flat(g.name) === q) || null; }
   const s = site(query);
   // A site shared by several providers (YouTube on google.com, LinkedIn on microsoft.com) is matched by its own start page.
   const own = LIST.find((p) => p.starts.some((u) => new URL(u).pathname.length > 1 && query.toLowerCase().replace(/^https?:\/\//, "").startsWith(u.slice(8).toLowerCase())));
-  if (own) return guides.find((g) => g.slug === own.key) || null;
-  return guides.find((g) => site(g.docsUrl) === s || LIST.some((p) => p.key === g.slug && p.starts.some((u) => site(u) === s))) || null;
+  if (own) return guides.find((g) => own.names.includes(flat(g.name)) || g.slug === own.key) || null;
+  return guides.find((g) => (site(g.docsUrl) === s && !sharesSite(entry(g.name))) || LIST.some((p) => p.key === g.slug && !sharesSite(p) && p.starts.some((u) => site(u) === s))) || null;
 }
