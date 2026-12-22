@@ -89,6 +89,7 @@
         "approvalWaitWhy": {
           "type": "string"
         },
+        "otherCompanies": { "type": "object", "description": "Can people at other companies use the app before any review?", "required": ["text", "evidence"], "properties": { "text": { "type": "string" }, "evidence": { "$ref": "#/definitions/evidence" } } },
         "evidence": {
           "$ref": "#/definitions/evidence"
         }

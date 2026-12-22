@@ -48,14 +48,14 @@ export function engines(env) {
 const usedUp = (service, why) => (service === "cloudflare" ? /neuron|daily free|4006/i.test(why) : /^429|RESOURCE_EXHAUSTED/i.test(why));
 
 const busy = (why) => /^(500|503|504)\b|UNAVAILABLE|overloaded|high demand/i.test(why);
-const RETRY_AFTER_MS = 1500, MAX_TRIES = 5;
+const WAITS_MS = [0, 1500, 4000], MAX_TRIES = 5;
 
 // "spent" remembers, for one run, which services and models have no allowance left, so nothing is asked twice.
 export async function callFree(env, messages, skip, system, spent = new Set()) {
   const failures = new Map();
   let queue = engines(env).filter((e) => !skip.has(e.model)), tries = 0;
-  for (let round = 0; round < 2 && queue.length; round++) {
-    if (round) await new Promise((done) => setTimeout(done, RETRY_AFTER_MS));
+  for (let round = 0; round < WAITS_MS.length && queue.length; round++) {
+    if (round) await new Promise((done) => setTimeout(done, WAITS_MS[round]));
     const again = [];
     for (const e of queue) {
       if (spent.has(e.service) || spent.has(e.model)) { if (!failures.has(e.model)) failures.set(e.model, "free allowance used up"); continue; }
@@ -75,7 +75,7 @@ export async function callFree(env, messages, skip, system, spent = new Set()) {
         }
       }
     }
-    queue = again; // only the ones that were busy get a second try
+    queue = again; // only the ones that were busy are tried again
   }
   const all = [...failures];
   if (all.length && all.every(([, why]) => why === "free allowance used up")) throw new Error(`Today's free AI allowance is used up. ${env.AI ? "Cloudflare's resets at 00:00 UTC. " : ""}The saved guides still work.`);

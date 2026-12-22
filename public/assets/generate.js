@@ -1,4 +1,4 @@
-import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261222f";
+import { renderGuide, renderNoOauth, fillOwnApp, esc } from "./render.js?v=20261223a";
 
 const form = document.getElementById("form");
 const query = document.getElementById("query");
@@ -175,6 +175,13 @@ async function run(options) {
       showTrace(payload);
       return;
     }
+    if (payload.code === "no_oauth" && payload.noOauth) {
+      progress.style.display = "none";
+      statusEl.textContent = `answered in ${elapsed()}`;
+      out.innerHTML = renderNoOauth(payload.noOauth);
+      showTrace(payload);
+      return;
+    }
     statusEl.textContent = `stopped after ${elapsed()}`;
     const message = esc(payload.message || `The server returned ${res.status}.`);
     if (payload.code === "no_key") {
@@ -185,8 +192,10 @@ async function run(options) {
     } else if (payload.code === "visitor_limit") {
       showAlert(`<h4>That's today's limit for new guides</h4><p>${message}</p>`);
       showResearch(payload);
+    } else if (payload.code === "refused") {
+      showAlert(`<h4>This site blocks automated reading</h4><p>${message}</p>`);
     } else {
-      showAlert(`<h4>Generation failed</h4><p>${message}</p>`, "alert-error");
+      showAlert(`<h4>${payload.reason === "nosite" ? "No website found" : "Generation failed"}</h4><p>${message}</p>`, "alert-error");
     }
     showTrace(payload);
   } catch (err) {

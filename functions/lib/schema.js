@@ -141,8 +141,8 @@ export function normalizeGuide(raw, opts = {}) {
       out.note = [out.note, "downgraded from verified: no recorded check (url, result, time)"].filter(Boolean).join(" — ");
       delete out.check;
     }
-    // A generated time or difficulty figure is never a documented number: the page may
-    // mention setup without stating how long it takes. It is an estimate, not a source.
+    // A generated difficulty score is the agent's own estimate, never a sourced figure. The review time is
+    // not covered here: a page either states it or does not, and lib/approval.js checks which.
     if (o.allowSourced === false && out.label === "sourced") {
       out.label = "uncertain";
       out.note = [out.note, "estimate, not a sourced figure: no page states a number for this"].filter(Boolean).join(" — ");
@@ -154,7 +154,7 @@ export function normalizeGuide(raw, opts = {}) {
 
   const generated = opts.allowVerified === false;
   g.difficulty.evidence = fixEv(g.difficulty.evidence, { allowSourced: !generated });
-  g.time.evidence = fixEv(g.time.evidence, { allowSourced: !generated });
+  g.time.evidence = fixEv(g.time.evidence);
   ["requirements", "gotchas", "steps"].forEach((k) => {
     if (Array.isArray(g[k])) g[k] = g[k].map((c) => ({ ...c, evidence: fixEv(c.evidence) }));
   });

@@ -4,12 +4,15 @@ import { readJson } from "../lib/json.js";
 import { engines, callFree } from "../lib/models.js";
 import { openStore, takeTurn, digest } from "../lib/store.js";
 import { lookUp, inLibrary } from "../lib/providers.js";
+import { badStatus, wrongType, tooManyHops, badHop, noBudget, thrown, describe, explain } from "../lib/reach.js";
 import { gaps } from "../lib/coverage.js";
 import { CHECK_SYSTEM, claimsOf, checkMessage, applyResults, sameTimes } from "../lib/claims.js";
-import { scoreLink, htmlLinks, llmsLinks, mdLinks, nestedLists, onBrand, pageUrl, scorePage, excerpt, hasSetup, isApproval, looksLikeDevDocs, isMarketingPath } from "../lib/docs.js";
+import { settleApproval, settleDeadlines } from "../lib/approval.js";
+import { lookInDirectory } from "../lib/directory.js";
+import { scoreLink, htmlLinks, llmsLinks, mdLinks, nestedLists, onBrand, pageUrl, scorePage, excerpt, hasSetup, isApproval, isSharing, looksLikeDevDocs, isMarketingPath } from "../lib/docs.js";
 
 // Raise this when a change should stop older saved guides being shown.
-const GUIDE_VERSION = 13;
+const GUIDE_VERSION = 14;
 const NEW_GUIDES_PER_VISITOR = 8; // a day; set GUIDES_PER_VISITOR in Cloudflare to change it, 0 for no limit
 const MAX_DOC_PAGES = 4;
 const MAX_ENTRY_POINTS = 4;
@@ -51,30 +54,34 @@ async function get(url, signal) {
 
 // Cloudflare's free plan allows 50 requests for each run, and every redirect is one of them.
 // 10 are kept for the AI calls, 5 for saved guides and visitor counts, and up to 7 for the live checks.
-const REQUESTS = { total: 50, ai: 10, storage: 5, live: 7 };
+// 2 are kept for Composio's toolkit list, read only when a provider has no OAuth page or refuses to be read.
+const REQUESTS = { total: 50, ai: 10, storage: 5, live: 7, directory: 2 };
 const KEEP_FOR_READING = 12; // guesses may not use these up
-const PAGE_BUDGET = REQUESTS.total - REQUESTS.ai - REQUESTS.storage - REQUESTS.live;
+const PAGE_BUDGET = REQUESTS.total - REQUESTS.ai - REQUESTS.storage - REQUESTS.live - REQUESTS.directory;
 const MAX_HOPS = 4;
 
-async function tryPage(url, budget, ms = FETCH_TIMEOUT_MS) {
+// "note" is told why, whenever a page could not be read. It changes nothing else.
+async function tryPage(url, budget, ms = FETCH_TIMEOUT_MS, note = () => {}) {
   try {
     const signal = AbortSignal.timeout(ms);
     let res;
     for (let hop = 0; ; hop++) {
-      if (hop > MAX_HOPS || !budget.take()) return null;
+      if (hop > MAX_HOPS) { note(tooManyHops(MAX_HOPS)); return null; }
+      if (!budget.take()) { note(noBudget()); return null; }
       res = await get(url, signal);
       const to = res.status >= 300 && res.status < 400 && res.headers.get("location");
       if (!to) break;
       const next = new URL(to, url);
-      if (!/^https?:$/.test(next.protocol)) return null;
+      if (!/^https?:$/.test(next.protocol)) { note(badHop(next.href)); return null; }
       url = next.href;
     }
-    if (!res.ok) return null;
+    if (!res.ok) { note(badStatus(res.status)); return null; }
     const type = res.headers.get("content-type") || "";
-    if (!/html|text/i.test(type)) return null;
+    if (!/html|text/i.test(type)) { note(wrongType(type)); return null; }
     const html = await res.text();
     return { url, html };
-  } catch (_) {
+  } catch (err) {
+    note(thrown(err, ms));
     return null;
   }
 }
@@ -130,7 +137,7 @@ function rankLinks(links, baseUrl, own, brand) {
     u.hash = "";
     const base = scoreLink(u.href, label), score = base > 0 && onBrand(u, brand) ? base + 3 : base;
     const key = pageUrl(u.href);
-    if (score >= 5 && score > (best.get(key)?.score ?? 0)) best.set(key, { fetch: u.href, score, approval: isApproval(`${u.pathname.replace(/[-_]/g, " ")} ${title || label}`) /* the title, not a passing mention in its description */ });
+    if (score >= 5 && score > (best.get(key)?.score ?? 0)) best.set(key, { fetch: u.href, score, sharing: isSharing(`${u.pathname.replace(/[-_]/g, " ")} ${title || label}`), approval: isApproval(`${u.pathname.replace(/[-_]/g, " ")} ${title || label}`) /* the title, not a passing mention in its description */ });
   }
   return best;
 }
@@ -220,13 +227,13 @@ async function gatherDocs(home, known, openPage) {
     pages.forEach((page, i) => {
       if (!page || !own.has(registrable(new URL(page.url).host))) return;
       const url = pageUrl(page.url), text = htmlToText(page.html);
-      const approval = !!found.get(urls[i])?.approval;
+      const approval = !!found.get(urls[i])?.approval, sharing = !!found.get(urls[i])?.sharing;
       addLinks(linksIn(page), page.url);
       // A review or listing page counts even if it never says "OAuth".
       // A marketing page is never documentation, whichever route led to it.
       if (isMarketingPath(url)) return;
       if (docs.has(url) || text.length < 300 || !(OAUTH_RE.test(text) || (approval && /review|approv|submi/i.test(text)))) return;
-      docs.set(url, { url, title: titleOf(page.html), text, score: scorePage(text), setup: hasSetup(text), approval });
+      docs.set(url, { url, title: titleOf(page.html), text, score: scorePage(text), setup: hasSetup(text), approval, sharing });
       fetched.set(url, page);
     });
   };
@@ -242,6 +249,7 @@ async function gatherDocs(home, known, openPage) {
   const rest = untried(), settled = [...docs.values()].some((d) => d.setup);
   const more = rest.filter(([, v]) => !settled || v.score >= 10).slice(0, settled ? 2 : 4);
   if (![...docs.values()].some((d) => d.approval)) { const a = rest.find(([, v]) => v.approval); if (a && !more.includes(a)) more.push(a); }
+  if (![...docs.values()].some((d) => d.sharing)) { const s = rest.find(([, v]) => v.sharing); if (s && !more.includes(s)) more.push(s); }
   if (more.length) await read(more.map(([u]) => u));
 
   // Nothing read yet explains how to create an app, so the pages found were marketing or a menu.
@@ -262,10 +270,16 @@ async function gatherDocs(home, known, openPage) {
   // On a site with several products, another product's OAuth page is about something else.
   const main = ranked.find((d) => d.setup && onBrand(d.url, brand));
   if (main) ranked = ranked.filter((d) => new URL(d.url).host !== new URL(main.url).host || onBrand(d.url, brand));
+  // A remote tool server (MCP) signs people in its own way, so its page is not evidence about an ordinary OAuth app.
+  const isMcp = (d) => /\bmcp\b/i.test(new URL(d.url).pathname.replace(/[-_/]/g, " "));
+  if (ranked.some((d) => d.setup && !isMcp(d))) ranked = ranked.filter((d) => !isMcp(d) || d.score === Infinity);
   const picked = ranked.slice(0, MAX_DOC_PAGES);
   // Keep one page on review or listing, if there is one.
   const approval = ranked.find((d) => d.approval);
   if (approval && !picked.includes(approval)) picked[picked.length - 1] = approval;
+  // And one on who can use the app: it can say something the review page does not.
+  const sharing = ranked.find((d) => d.sharing);
+  if (sharing && !picked.includes(sharing)) { let i = picked.length - 1; while (i > 0 && picked[i].approval) i--; if (picked.length < MAX_DOC_PAGES) picked.push(sharing); else if (i > 0) picked[i] = sharing; }
   return { docs: picked, own };
 }
 
@@ -280,24 +294,6 @@ function endpointIn(docs, own, word) {
   return null;
 }
 
-// The estimate rule marks a generated time figure as an estimate, because a page can describe setup without
-// saying how long it takes. When a page does state the figure, the claim keeps its source, and code decides:
-// the number in the guide has to appear on a page that was read.
-const FIGURE = /(\d+)\s*(?:[-\u2013]|to)\s*(\d+)\s*(business |working )?(days?|weeks?|hours?|minutes?)|(\d+)\s*(business |working )?(days?|weeks?|hours?|minutes?)/gi;
-function keepStatedTimes(guide, docs) {
-  const ev = guide?.time?.evidence;
-  if (!ev || ev.label !== "uncertain" || !/no page states/.test(ev.note || "")) return;
-  const figures = [guide.time.approvalWait, guide.time.handsOn]
-    .flatMap((s) => String(s || "").match(FIGURE) || [])
-    .map((f) => f.replace(/\s+/g, " ").trim().toLowerCase());
-  if (!figures.length) return;
-  for (const d of docs || []) {
-    const text = String(d.text || "").replace(/\s+/g, " ").toLowerCase();
-    const hit = figures.find((f) => text.includes(f));
-    if (hit) { guide.time.evidence = { label: "sourced", url: d.url, note: `the page states “${hit}”` }; return; }
-  }
-}
-
 // "sourced" has to mean a page we fetched. Code checks that, not the model.
 function enforceSources(guide, docs) {
   const norm = (u) => pageUrl(u || "").replace(/\/+$/, "");
@@ -309,7 +305,7 @@ function enforceSources(guide, docs) {
     holder.evidence = { label: "uncertain", note: "The page cited for this was not one of the pages read, so the source was removed." };
     marked++;
   };
-  [guide.difficulty, guide.time, ...(guide.requirements || []), ...(guide.gotchas || []), ...(guide.steps || []), ...(guide.blockers || [])].forEach(fix);
+  [guide.difficulty, guide.time, guide.time?.otherCompanies, ...(guide.requirements || []), ...(guide.gotchas || []), ...(guide.steps || []), ...(guide.blockers || [])].forEach(fix);
   guide.sources = docs.map((d) => ({ title: d.title || d.url, url: d.url }));
   return marked;
 }
@@ -324,7 +320,8 @@ Absolute rules:
 - You were given only some of the provider's pages, and only parts of them ("[...]" marks a gap). Never say the provider does not document, support or require something. Say it is "not in the pages read".
 - The text must state the claim itself, not something close to it. Do not turn a recommendation into a requirement, add who is allowed to do something, narrow a rule (such as HTTPS only), or state what happens if a step is skipped, unless the text says so.
 - Look for these and include each one the text covers: the setting that lets other companies install the app, and its default; how long tokens last and how to refresh them; every required parameter in the authorize and token requests; review or listing rules with their stated times; approval by a customer's own admin.
-- Reviews: keep "using the app" apart from "listing it in a marketplace". If only listing is reviewed, write approvalWait like "none to use it; <stated time> for a marketplace listing".
+- Reviews: answer two questions separately. (1) time.otherCompanies: can people at other companies use the app before any review? Start with "Yes", "No", "Up to a limit" or "Not stated in the pages read", then say why. Being able to get a token, or to use the app inside your own organization, does not make it "Yes". (2) time.approvalWait: only how long a review takes and what it is for, like "<stated time> for a marketplace listing". Never write "none to use it" there.
+- Deadlines: say what has to be finished by then. "Two weeks to apply for and receive approval" must not become "two weeks to apply".
 - The steps are for the developer who registers the app. A setting that a customer's admin controls in their own workspace is a gotcha, never a step, and must say whose workspace it is.
 - Rules for one field are not rules for another: a webhook URL rule does not apply to redirect URIs.
 - A setting that makes installs wait for an admin's approval is a restriction. Say "if a customer turns this on, their admin has to approve the app"; never say it must be on for installs to work.
@@ -345,7 +342,7 @@ Return a single JSON object, no prose, matching this shape exactly:
  "slug": "kebab-case", "name": "Provider", "category": "short category",
  "docsUrl": "url", "tagline": "one sentence for a card", "summary": "2-3 sentences",
  "difficulty": {"score": 1-5, "label": "Easy|Medium|Heavy", "why": "one sentence", "evidence": {"label":"sourced|uncertain","url":"...","note":"..."}},
- "time": {"handsOn": "e.g. 20-40 min", "handsOnWhy": "...", "approvalWait": "...", "approvalWaitWhy": "...", "evidence": {"label":"sourced|uncertain","url":"...","note":"..."}},
+ "time": {"handsOn": "e.g. 20-40 min", "handsOnWhy": "...", "approvalWait": "...", "approvalWaitWhy": "...", "evidence": {"label":"sourced|uncertain","url":"...","note":"..."}, "otherCompanies": {"text":"Yes|No|Up to a limit|Not stated in the pages read. Why.","evidence":{"label":"sourced|uncertain","url":"...","note":"..."}}},
  "requirements": [{"text":"...","evidence":{"label":"sourced","url":"..."}}],
  "gotchas": [{"text":"...","evidence":{"label":"sourced","url":"..."}}],
  "steps": [{"title":"...","detail":"...","actor":"agent|human|both","evidence":{"label":"sourced","url":"..."}}],
@@ -422,7 +419,7 @@ async function checkClaims(env, guide, docs, writer, spent) {
     }
     return result;
   } catch (err) {
-    return { failed: true, total: claims.filter((c) => !c.field).length, why: String(err?.message || err).replace(/[<>&]/g, " ").slice(0, 300) };
+    return { failed: true, total: claims.filter((c) => !c.field).length, why: String(err?.message || err).replace(/[<>&]/g, " ").slice(0, 1500) };
   } finally {
     clearTimeout(timer);
   }
@@ -489,10 +486,12 @@ async function answer(request, env, emit) {
     let home = null;
     let docs = [];
     let own = new Set();
+    let refusal = null;
     const tried = [];
     const budget = { left: PAGE_BUDGET, take: () => budget.left > 0 && budget.left-- > 0 };
     const guess = { take: () => budget.left > KEEP_FOR_READING && budget.take() };
-    const openPage = (url, ms) => tryPage(url, ms === GUESS_TIMEOUT_MS ? guess : budget, ms);
+    const unread = new Map(); // address -> why it could not be read
+    const openPage = (url, ms) => tryPage(url, ms === GUESS_TIMEOUT_MS ? guess : budget, ms, (why) => unread.set(url, why));
     openPage.left = () => budget.left;
     // The likeliest address first. The other guesses are made together, and only if it fails.
     const entries = entryPoints(query, known);
@@ -501,18 +500,37 @@ async function answer(request, env, emit) {
     for (const [i, entry] of entries.entries()) {
       if (i === 1) entries.forEach((_, j) => j && open(j));
       const page = await open(i);
-      if (!page) { tried.push(`${entry} unreachable`); continue; }
+      if (!page) {
+        const why = unread.get(entry);
+        tried.push(describe(entry, why));
+        // The site is there and said no. The same name on another ending is probably a different company.
+        if (why?.kind === "refused") { refusal ??= { host: new URL(entry).host, status: Number(why.detail.match(/\d+/)?.[0]) || 0 }; if (!known) break; }
+        continue;
+      }
       tried.push(page.url);
       home = home || page;
       ({ docs, own } = await gatherDocs(page, known, openPage));
       if (docs.length) { home = page; break; }
     }
     step("resolve", home ? "ok" : "fail", home ? home.url : tried.join("; "));
+    // No OAuth page to read: does this app use OAuth at all? One read of a public list, then an answer instead of an error.
+    if (!docs.some((d) => d.setup)) {
+      const names = [known?.name || query];
+      if (/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+/i.test(query)) try { names.push(brandOf(registrable(new URL(entries[0]).host))); } catch { /* not an address */ }
+      const listed = await lookInDirectory(names);
+      if (listed?.noOauth) {
+        step("directory", "ok", `${listed.name}: ${listed.auth.join(", ")} (${listed.url})`);
+        return json({ ok: false, code: "no_oauth", message: `Composio connects to ${listed.name} with ${listed.how}, which needs no OAuth app.`, noOauth: { name: listed.name, how: listed.how, auth: listed.auth, url: listed.url, at: listed.at, ...(refusal && { refusal }), ...(home && { read: home.url }) }, trace });
+      }
+      step("directory", "ok", listed ? `${listed.name}: ${listed.auth.join(", ")}` : "not in Composio's list, or the list did not answer");
+    }
     if (!home) {
+      const { kind, message } = explain(subject, entries.map((url) => ({ url, why: unread.get(url) })));
       return json({
         ok: false,
-        code: "no_provider",
-        message: `Could not reach a website for “${query}”. Paste the provider's documentation URL instead.`,
+        code: kind === "refused" ? "refused" : "no_provider",
+        reason: kind,
+        message,
         trace,
       });
     }
@@ -604,18 +622,20 @@ async function answer(request, env, emit) {
 
       delete parsed.slug; // named after the provider, not after the method the model picked
       const guide = normalizeGuide(parsed, { allowVerified: false });
-      keepStatedTimes(guide, docs);
       delete guide.checks; // only code may record a check
       // Optional, so a bad entry is dropped instead of failing the guide.
       guide.blockers = (Array.isArray(guide.blockers) ? guide.blockers : []).filter((b) => typeof b?.problem === "string" && typeof b?.action === "string" && b.problem.trim() && b.action.trim()).slice(0, 5)
         .map((b) => ({ problem: b.problem, action: b.action, evidence: b.evidence?.label === "sourced" && b.evidence.url ? { label: "sourced", url: String(b.evidence.url) } : { label: "uncertain", note: "No page is cited for this." } }));
       if (!guide.blockers.length) delete guide.blockers;
       const marked = enforceSources(guide, docs);
+      const settled = settleApproval(guide, docs), deadlines = settleDeadlines(guide, docs);
+      if (deadlines) settled.push(`${deadlines} deadline(s) corrected to "apply for and receive"`);
       const sourced = Array.isArray(guide.requirements) && Array.isArray(guide.gotchas) && Array.isArray(guide.steps) ? sourcedCount(guide) : 0;
       guide.meta = { ...((sourced < MIN_SOURCED || !setupFound) && { draft: true }), ...(!setupFound && { noSetupPage: true }), generatedBy: "agent", generatedAt: new Date().toISOString().slice(0, 10), model: out.model };
       const check = validateGuide(guide, { allowVerified: false });
       if (check.ok) {
         step("write", "ok", `attempt ${attempt}, model ${out.model}${repaired ? ", JSON punctuation repaired" : ""}`);
+        if (settled.length) step("approval", "ok", settled.join("; "));
         if (claimsOf(guide).length && engines({ ...env, LLM_MODEL: undefined }).some((e) => e.model !== out.model)) emit({ preview: { ...structuredClone(guide), meta: { ...guide.meta, claimCheck: { pending: true } } } });
         const second = await checkClaims(env, guide, docs, out.model, spent);
         if (second) {

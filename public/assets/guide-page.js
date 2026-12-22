@@ -1,4 +1,4 @@
-import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261222f";
+import { renderGuide, fillOwnApp, esc } from "./render.js?v=20261223a";
 
 const app = document.getElementById("app");
 

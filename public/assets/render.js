@@ -94,7 +94,7 @@ function checksBlock(g) {
   (g.gotchas || []).forEach((c) => push(c.evidence));
   (g.steps || []).forEach((c) => push(c.evidence));
   if (g.difficulty) push(g.difficulty.evidence);
-  if (g.time) push(g.time.evidence);
+  if (g.time) { push(g.time.evidence); if (g.time.otherCompanies) push(g.time.otherCompanies.evidence); }
   (g.checks || []).forEach((c) => { if (!checks.some((k) => k.url === c.url && k.at === c.at && k.result === c.result)) checks.push(c); });
   if (!checks.length && g.meta && g.meta.claimCheck && g.meta.claimCheck.pending) return '<p class="muted small">Live checks are added when the claim check finishes.</p>';
   if (!checks.length) {
@@ -199,7 +199,7 @@ export function renderGuide(g) {
   [g.requirements || [], g.gotchas || [], Array.isArray(g.blockers) ? g.blockers : []].forEach((list) => list.forEach((c) => bump(c.evidence)));
   (g.steps || []).forEach((s) => bump(s.evidence));
   if (g.difficulty) bump(g.difficulty.evidence);
-  if (g.time) bump(g.time.evidence);
+  if (g.time) { bump(g.time.evidence); if (g.time.otherCompanies) bump(g.time.otherCompanies.evidence); }
 
   const total = evidenceCounts.verified + evidenceCounts.sourced + evidenceCounts.uncertain || 1;
 
@@ -247,7 +247,7 @@ export function renderGuide(g) {
         <div style="margin-top:8px"><span class="badge badge-uncertain" title="Worked out from the documented steps. Nobody has timed it.">estimate, not timed</span></div>
       </div>
       <div class="summary-cell">
-        <div class="label">Approval wait</div>
+        <div class="label">${g.time && g.time.otherCompanies ? "Review time" : "Approval wait"}</div>
         <div class="value">${esc((g.time && g.time.approvalWait) || "not established")}</div>
         <div class="sub">${inline((g.time && g.time.approvalWaitWhy) || "")}</div>
         <div style="margin-top:8px">${g.time ? evidenceBadge(g.time.evidence) : ""}</div>
@@ -260,6 +260,9 @@ export function renderGuide(g) {
       <span>${evidenceCounts.uncertain} uncertain</span>
       <span class="muted">${total} claims labelled</span>
     </div>
+
+    ${g.time && g.time.otherCompanies && g.time.otherCompanies.text ? `<section class="block"><h2>Can other companies use it without a review?</h2>
+      <ul class="claim-list"><li class="claim"><div class="claim-text">${evidenceBadge(g.time.otherCompanies.evidence)} <span>${inline(g.time.otherCompanies.text)}</span></div>${evidenceSource(g.time.otherCompanies.evidence)}</li></ul></section>` : ""}
 
     ${ownAppBlock(g)}
 
@@ -358,4 +361,14 @@ export function guideCard(g) {
       <span>${req} req &middot; ${got} gotchas</span>
     </div>
   </a>`;
+}
+
+// No OAuth app to register. Shown in place of a guide, with where the answer came from and what it does not prove.
+export function renderNoOauth(n) {
+  const when = esc(String(n.at || "").replace("T", " ").replace(/\.\d+Z$/, " UTC")), name = esc(n.name), key = !/no sign-in/.test(n.how || "");
+  return `<div class="alert alert-info"><h4>${name}: connect with ${esc(n.how)}, not an OAuth app</h4>
+    <p>Composio connects to ${name} with ${esc(n.how)}. That way needs no OAuth app, no redirect address and no review.</p>
+    <p class="small"><span class="badge badge-verified">checked live</span> ${when} &middot; ${link(n.url, `${n.name} in Composio's list`)}</p>
+    ${key ? `<p><strong>What to do</strong></p><ol><li><strong>A person:</strong> sign in to ${name} and create ${esc(n.how)} in its settings. Store it as a secret, never in a chat or a public repo.</li><li><strong>An agent:</strong> can use ${name} once you have saved it in the connection.</li></ol><p class="small muted">These are the usual steps. They were not read from ${name}'s own docs.</p>` : ""}
+    <p class="small"><strong>What this does not prove:</strong> ${n.refusal ? `${esc(n.refusal.host)} does not let Atlas read it (HTTP ${Number(n.refusal.status) || 0}), so its own docs were not checked.` : n.read ? `Atlas read ${esc(n.read)} and found no page on setting up an OAuth app.` : "Atlas could not open its website."} If ${name} documents OAuth somewhere, paste that link.</p></div>`;
 }

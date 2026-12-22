@@ -25,6 +25,7 @@ export function claimsOf(g) {
   const add = (holder, text) => { if (holder?.evidence?.label === "sourced") out.push({ id: out.length + 1, holder, text }); };
   add(g.difficulty, `Difficulty is ${g.difficulty.label}: ${g.difficulty.why}`);
   add(g.time, `Approval wait: ${g.time.approvalWait}. ${g.time.approvalWaitWhy || ""}`);
+  add(g.time.otherCompanies, `Can other companies use the app before any review? ${g.time.otherCompanies?.text}`);
   g.requirements.forEach((c) => add(c, `Requirement: ${c.text}`));
   g.gotchas.forEach((c) => add(c, `Note: ${c.text}`));
   g.steps.forEach((c) => add(c, `Step: ${c.title}. ${c.detail}`));
@@ -55,11 +56,12 @@ function onPage(q, texts) {
   return null;
 }
 
-// Two mistakes a model misses even with the right quote in front of it. Code can see them.
+// Mistakes a model misses even with the right quote in front of it. Code can see them.
 export function conflict(claim, quotes) {
   const c = claim.replace(/https?:\/\/\S+/gi, ""), q = quotes.join(" ").replace(/https?:\/\/\S+/gi, "");
   if (/\bhttps\b/i.test(c) && !/\bhttp\b/i.test(c) && /\bhttp\b/i.test(q)) return "The claim says HTTPS, but the page also allows HTTP.";
   if (/\b(must|required to|needs? to|have to|has to)\b/i.test(c) && /\b(can|may|optional(ly)?|recommend(ed|s)?)\b/i.test(q) && !/\b(must|requires?|required|needs?|have to|has to|always|only|cannot|can['’]?t)\b/i.test(q)) return "The claim says this must be done, but the page presents it as a choice.";
+  if (/\bapply(ing)?\b/i.test(c) && /\b(days?|weeks?|months?)\b/i.test(c) && !/\b(receiv|obtain|granted|approved|get approv)/i.test(c) && /\bapply for and (receive|obtain|get)\b/i.test(q)) return "The claim gives a deadline to apply, but the page says approval has to be received by then.";
   return null;
 }
 

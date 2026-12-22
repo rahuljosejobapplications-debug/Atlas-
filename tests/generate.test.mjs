@@ -188,10 +188,10 @@ test("a review time the page states keeps its source, whatever the estimate rule
   assert.equal(body.guide.time.evidence.label, "sourced"); assert.doesNotMatch(body.guide.time.evidence.note || "", /no page states/);
   assert.equal(body.guide.time.evidence.url, DOC);
 });
-test("a review time no page states stays an estimate", async () => {
+test("a review time no page states is uncertain, even if the hands-on time is on the page", async () => {
   const answer = () => { const g = good(); g.time = { handsOn: "20 min", handsOnWhy: "w", approvalWait: "3 business days for a listing", approvalWaitWhy: "w", evidence: src(DOC) }; return g; };
-  const { body } = await run("acme", { answer }); // the fixture page states no review time
-  assert.equal(body.guide.time.evidence.label, "uncertain"); assert.match(body.guide.time.evidence.note, /no page states/);
+  const { body } = await run("acme", { answer, page: "PASTED PAGE https://accounts.acme.com/authorize. Setup takes 20 min." });
+  assert.equal(body.guide.time.evidence.label, "uncertain"); assert.match(body.guide.time.evidence.note, /do not state this time/);
 });
 test("the same live check is listed once", async () => { const { body } = await run("acme"); const page = renderGuide(body.guide); assert.equal(page.split('<ul class="sources"><li><span>')[1].split("</ul>")[0].split("lists an authorization endpoint").length - 1, 1); });
 // Gemini as backup. The fake answers both jobs, and records which model was asked.

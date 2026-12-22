@@ -4,11 +4,12 @@ const WEIGHTS = [
   [/oauth/i, 6], [/oauth[ -]?2?(\.0)?[ -]*(app|application|integration|client)|(create|register|registering|creating)[^.]{0,30}\b(app|application|integration|client)\b|app registration/i, 6],
   [/authoriz|authenticat/i, 4], [/public (app|integration)/i, 3], [/integrat/i, 1], [/developer|docs?\b|api/i, 1],
   // Useful for the approval half of a guide.
-  [/app review|marketplace|verification|publish(ing)? (your|an) app|submit|distribut(e|ion|ing)\b|app(lication)? approval|developer guide|production (status|approval|access|mode)|apply for production/i, 5],
+  [/app review|marketplace|verification|publish(ing)? (your|an) app|submit|distribut(e|ion|ing)\b|app(lication)? approval|developer guide|production (status|approval|access|mode)|apply for production|(share|sharing) your app|manage distribution/i, 5],
   // Same words, different subject.
   [/\bmcp\b|workers?\b|webhook|changelog|upgrade|migrat|\bcli\b|\bsdk\b|\badmin\b|\bagents?\b|careers|pricing|blog|legal|privacy|analytics/i, -7],
 ];
 export const isApproval = (s) => /app review|marketplace|verification|publish(ing)? (your|an) app|distribut(e|ion|ing)\b|app(lication)? approval|developer guide|production (status|approval|access|mode)|apply for production/i.test(s);
+export const isSharing = (s) => /\b(share|sharing) (your|an) app\b|manage distribution|app distribution/i.test(s);
 export const hasSetup = (text) => SETUP.test(text) && /oauth/i.test(text);
 
 // A page that reads like developer documentation: code, endpoints, tokens, client IDs, a quickstart.

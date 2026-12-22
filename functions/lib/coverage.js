@@ -10,7 +10,7 @@ const FACTS = [
   { fact: "PKCE, the extra protection for apps that cannot keep a secret", re: /\bPKCE\b|code_challenge/i },
 ];
 
-const guideText = (g) => [g.summary, g.notes, /none mentioned|not published|not in the pages/i.test(g.time?.approvalWait) ? "" : `Approval review: ${g.time?.approvalWait}`, ...(g.requirements || []).map((c) => c.text), ...(g.gotchas || []).map((c) => c.text), ...(g.steps || []).map((s) => `${s.title}. ${s.detail}`), ...(g.blockers || []).map((b) => `${b.problem} ${b.action}`)].filter(Boolean).join("\n");
+const guideText = (g) => [g.summary, g.notes, /none mentioned|not published|not in the pages/i.test(g.time?.approvalWait) ? "" : `Approval review: ${g.time?.approvalWait}`, /^not stated/i.test(g.time?.otherCompanies?.text || "not stated") ? "" : `Use by other workspaces: ${g.time.otherCompanies.text}`, ...(g.requirements || []).map((c) => c.text), ...(g.gotchas || []).map((c) => c.text), ...(g.steps || []).map((s) => `${s.title}. ${s.detail}`), ...(g.blockers || []).map((b) => `${b.problem} ${b.action}`)].filter(Boolean).join("\n");
 
 function sentence(text, at, len) {
   let a = Math.max(0, at - 90), b = Math.min(text.length, at + Math.max(len, 20) + 90);
