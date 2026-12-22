@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="theme-color" content="#0a0a0b" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Atlas — setup guides for OAuth app approval</title>
 <meta name="description" content="A library of OAuth app setup guides, each claim labelled verified, sourced or uncertain. Includes an agent that researches a provider and writes a new guide in the same schema." />
-<link rel="stylesheet" href="/assets/style.css" />
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f5eff'/></svg>" />
+<link rel="stylesheet" href="/assets/style.css?v=20261223h" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/></svg>" />
 </head>
 <body>
 <header class="top">
@@ -28,6 +29,12 @@
       <a class="btn btn-primary" href="/generate">Generate a guide for any provider</a>
       <a class="btn" href="#guides">Browse the library</a>
     </div>
+  </section>
+
+  <section class="block" id="demos" style="margin-top:10px">
+    <h2>The five, written and checked by hand</h2>
+    <p class="block-sub">These five were researched and written by a person against each provider's own documentation, one for each kind of approval path: no review at all, an organisation's own switch, a marketplace listing, a security questionnaire and a partner programme. They are the demonstration of the format; everything below them was written by the agent and kept only after its claims were compared with the pages it read.</p>
+    <div class="grid" id="demo-grid"><p class="skeleton">Loading guides…</p></div>
   </section>
 
   <section class="block" id="guides" style="margin-top:10px">
@@ -72,6 +79,6 @@
   </div>
 </footer>
 
-<script type="module" src="/assets/directory.js?v=20261223d"></script>
+<script type="module" src="/assets/directory.js?v=20261224b"></script>
 </body>
 </html>
