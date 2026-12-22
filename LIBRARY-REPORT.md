@@ -1,10 +1,10 @@
 # Library run report
 
-Updated 2026-12-22T18:38:35.191Z. Written by `npm run library`.
+Updated 2026-12-22T18:55:01.928Z. Written by `npm run library`.
 
-The library holds **86 guides**: 5 hand-seeded, 81 written by the agent and saved after passing the claim check. The target is 100.
+The library holds **108 guides**: 5 hand-seeded, 103 written by the agent and saved after passing the claim check. The target is 100.
 
-## Left out: 23
+## Left out: 25
 
 ### The site refuses automated reading (5)
 
@@ -32,7 +32,7 @@ Look first at: the resolver, or the app has no OAuth.
 - **Wix**: Reached https://www.wix.com/ but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 - **Storyblok**: Reached https://www.storyblok.com/docs but found no page that documents OAuth or app registration. Paste the provider's developer-docs URL and it will start from there.
 
-### Written, but too little of it is backed, or no setup page was found (7)
+### Written, but too little of it is backed, or no setup page was found (8)
 
 Look first at: the resolver, or thin docs.
 
@@ -43,8 +43,15 @@ Look first at: the resolver, or thin docs.
 - **Datadog**: no page explaining how to create an app among: https://docs.datadoghq.com, https://www.datadoghq.com/architecture/monitoring-kubernetes-with-datadog-distribution/, https://www.datadoghq.com/architecture/monitoring-kubernetes-with-datadog-distribution/?lang_pref=en, https://www.datadoghq.com/ja/architecture/monitoring-kubernetes-with-datadog-distribution/?lang_pref=ja (2 tries)
 - **Xero**: no page explaining how to create an app among: https://developer.xero.com, https://developer.xero.com/
 - **Brex**: no page explaining how to create an app among: https://developer.brex.com, https://www.brex.com/product-announcements/new-transactions-api-capabilities, https://www.brex.com/product-announcements/identity-security-improvements-to-card-applications, https://www.brex.com/journal/vendor-verification-and-payment-controls-for-fast-moving-companies (2 tries)
+- **QuickBooks**: the guide says it does not cover registering an OAuth app: "do not explain how to create an OAuth app, as they only contain configuration snippets and infrastructure endpoints" (2 tries)
 
-## Not tried yet: 97
+### The free AI allowance ran out first (1)
 
-Front, Gorgias, ServiceNow, Bitwarden, Pipedrive, Gong, Zoominfo, Pinecone, eBay, Monday, Threads, Workable, Recruitee, Canvas, Blackboard, Egnyte, Omnisend, Buffer, CrowdStrike Falcon, Microsoft 365, Webex Calling, Infisical, Genesys Cloud, Microsoft Fabric, Azure DevOps, SendPulse, NICE CXone, ServiceTitan, Zoho Projects, ClickFunnels 2.0, Site24x7, Lark, Webex Contact Center, Procore Core, Zoho Inventory, Salesforce Data 360, Jira Service Management, Linode, Zoom Phone, Procore Resource Management, TikTok Ads, Procore Field Operations, Coupa, Amelia, Sophos Central, Roblox, Azure SQL, Zoho Books, Zoom Contact Center, SignNow, Daytona, bexio, Microsoft Dynamics 365 Business Central, Microsoft Power Bi, SAP Ariba, freee, Buddy.Works, Microsoft Intune, PingOne, Deputy, PlanetScale, Zoho SalesIQ, Crowdin, Zoho Billing, OpenText Documentum REST Services, Zoho WorkDrive, Aikido Security, GetResponse, Microsoft Purview, Clover, GoTo Connect, Harvest, Zoho Analytics, SharePoint Graph, Procore Preconstruction, Zoho FSM, Google BigQuery, Cal, Rillet, Lawmatics, 8x8 Contact Center and Work, Dynatrace, Discord Bot, Smokeball, Zelt, Zoho Cliq, Zoho People, Dialogflow CX, Procore Company Admin, Borneo, MailUp, Zoho Expense, Snapchat, Zoho Invoice, Podio, Hugging Face, Polar
+Look first at: the AI allowance.
+
+- **DocuSign**: not done: No AI answered. gemini-3.5-flash-lite: free allowance used up | gemini-2.5-flash-lite: 404 NOT_FOUND This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features
+
+## Not tried yet: 85
+
+Gorgias, ServiceNow, Bitwarden, Pipedrive, Gong, Zoominfo, Pinecone, eBay, Threads, Workable, Recruitee, Egnyte, Omnisend, Buffer, CrowdStrike Falcon, Microsoft 365, Webex Calling, Infisical, Genesys Cloud, Microsoft Fabric, Azure DevOps, NICE CXone, ServiceTitan, Zoho Projects, ClickFunnels 2.0, Site24x7, Lark, Webex Contact Center, Procore Core, Zoho Inventory, Salesforce Data 360, Jira Service Management, Linode, Zoom Phone, Procore Resource Management, TikTok Ads, Procore Field Operations, Coupa, Amelia, Sophos Central, Roblox, Azure SQL, Zoho Books, Zoom Contact Center, Daytona, Microsoft Dynamics 365 Business Central, Microsoft Power Bi, SAP Ariba, freee, Buddy.Works, Microsoft Intune, PingOne, Deputy, PlanetScale, Zoho SalesIQ, Zoho Billing, OpenText Documentum REST Services, Zoho WorkDrive, Aikido Security, Microsoft Purview, Clover, GoTo Connect, Zoho Analytics, SharePoint Graph, Procore Preconstruction, Zoho FSM, Google BigQuery, Cal, Rillet, Lawmatics, 8x8 Contact Center and Work, Discord Bot, Zelt, Zoho Cliq, Zoho People, Dialogflow CX, Procore Company Admin, Borneo, MailUp, Zoho Expense, Snapchat, Zoho Invoice, Podio, Hugging Face, Polar
 

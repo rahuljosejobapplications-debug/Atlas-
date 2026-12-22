@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="theme-color" content="#0a0a0b" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>What we checked — Atlas</title>
+<meta name="description" content="What the checks found in the guides that shipped, and the mistakes made while building them." />
 <link rel="stylesheet" href="/assets/style.css?v=20261223h" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237c3aed'/></svg>" />
 </head>
@@ -21,91 +21,58 @@
   </div>
 </header>
 
-<main class="wrap wrap-narrow" style="padding-top:44px">
-  <h1 style="font-size:32px">What we checked and got wrong</h1>
-  <p class="lede" style="margin-top:12px">On 22 December 2026 we generated guides for Notion, Linear and Dropbox, then read their claims against each provider's own pages. This is what we found, including the mistakes our own checks missed.</p>
+<main class="wrap">
+  <section class="block">
+    <h1>What we checked, and what is still unchecked</h1>
+    <p class="lede">Every number on this page is counted from the guides in the library on 22 December 2026, not written by hand. The library holds 106 guides: 5 written and checked by hand, 101 written by the agent and kept only after its claims were compared with the pages it read.</p>
+  </section>
 
   <section class="block">
-    <h2>What we corrected</h2>
-    <ul class="claim-list" style="margin-top:14px">
-      <li class="claim">
-        <div class="claim-text"><strong>Linear.</strong> Said setting up an OAuth app is “not documented”.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> It is. Atlas skipped the link because its menu item was full of icon code, so it had only read the menu.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> It now follows those links and reads the site's own list of docs. The writer may only say “not in the pages read”.</div>
-        <div class="claim-src"><a href="https://linear.app/developers/oauth-2-0-authentication" target="_blank" rel="noopener">linear.app/developers/oauth-2-0-authentication</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Linear.</strong> Left out that new apps are private.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> The default is private: only your own workspace can install the app until you set it to public.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> The writer is told to look for this setting, and code lists it as missing if a guide leaves it out.</div>
-        <div class="claim-src"><a href="https://linear.app/developers/oauth-app-manifests" target="_blank" rel="noopener">linear.app/developers/oauth-app-manifests</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Linear.</strong> Said a customer's admin must turn on app approvals before anyone can install. It carried a real quote and passed the check.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Backwards. The setting makes installs wait for approval. The quote only said admins “can turn on” the setting.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Code now rejects a “must” that rests on a quote saying “can”.</div>
-        <div class="claim-src"><a href="https://linear.app/docs/third-party-application-approvals" target="_blank" rel="noopener">linear.app/docs/third-party-application-approvals</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Linear.</strong> Said redirect addresses must be HTTPS, beside a quote saying “HTTP or HTTPS”.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Plain HTTP is accepted too.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Code now compares the two. Both this case and the one above are tests.</div>
-        <div class="claim-src"><a href="https://linear.app/developers/oauth-app-manifests" target="_blank" rel="noopener">linear.app/developers/oauth-app-manifests</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Notion.</strong> Described personal access tokens.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Those are for your own scripts. Other people connect through a public OAuth integration.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Guides must now be about an app that other people can authorize.</div>
-        <div class="claim-src"><a href="https://developers.notion.com/guides/connections-and-tokens/public-integrations/overview" target="_blank" rel="noopener">developers.notion.com/guides/connections-and-tokens/public-integrations/overview</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Notion.</strong> Said no review time was given.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> Notion aims to reply to Marketplace submissions in 5–10 business days. The page never says “OAuth”, so Atlas had skipped it.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Review and listing pages are now read even if they never mention OAuth.</div>
-        <div class="claim-src"><a href="https://developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing" target="_blank" rel="noopener">developers.notion.com/guides/connections-and-tokens/public-integrations/marketplace-listing</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Linear.</strong> Marked two correct token steps as uncertain.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> The page does list those fields. The likely cause was our own trimming of long pages, which cut them on a test page with the same layout.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Trimming now keeps request fields and token addresses.</div>
-        <div class="claim-src"><a href="https://linear.app/developers/oauth-2-0-authentication" target="_blank" rel="noopener">linear.app/developers/oauth-2-0-authentication</a></div>
-      </li>
-      <li class="claim">
-        <div class="claim-text"><strong>Dropbox.</strong> Came back as a draft with nothing backed, after reading two articles about “distributed” work.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What we found.</strong> The docs are on a second domain, docs.dropboxapi.com, which Atlas did not follow.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What changed.</strong> Three things. It follows a provider's own link to a docs site carrying the same name, and prefers the section named after the provider. When the pages found on the provider's site read like marketing, it tries the developer entry points itself (<code>developers.&lt;domain&gt;</code>, <code>docs.&lt;domain&gt;</code>, <code>/developers</code>, <code>/docs</code>) and follows one only if the page it lands on reads like developer documentation. A marketing section such as <code>/resources/</code> is never accepted as documentation. And every page request is counted, including redirects, because the first live rerun failed by asking for more pages than our free hosting allows.</div>
-        <div class="claim-text" style="margin-top:6px"><strong>What the live rerun then showed.</strong> It works. Asked for dropbox.com it read <code>docs.dropboxapi.com/dropbox-api/docs/oauth</code>, <code>/docs/get-started/authorization</code>, <code>/docs/get-started/quick-start</code> and <code>/docs/developer-resources/developer-guide</code>, and no blog post. A guide was written from them in 44 seconds and a second model re-read every claim: 11 compared, 11 backed, 0 marked uncertain, 10 claims sourced, 2 live endpoint checks recorded.</div>
-        <div class="claim-src"><a href="https://docs.dropboxapi.com/dropbox-api/docs/oauth" target="_blank" rel="noopener">docs.dropboxapi.com/dropbox-api/docs/oauth</a></div>
-      </li>
+    <h2>The claim check</h2>
+    <p class="block-sub">A second model read each guide's claims against the pages the first model had read, and code looked for the words it quoted. Across the 101 agent-written guides that carry a completed check: 859 claims compared, 799 backed by a quote found on the page, 60 marked uncertain because the words were not there.</p>
+    <ul class="claim-list">
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">3</span><div class="claim-text"><a href="/guide/twitter">Twitter</a>: 11 claims compared, 8 backed by a quote on the page, 3 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">3</span><div class="claim-text"><a href="/guide/hubspot">HubSpot</a>: 9 claims compared, 6 backed by a quote on the page, 3 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">3</span><div class="claim-text"><a href="/guide/bamboohr">BambooHR</a>: 9 claims compared, 6 backed by a quote on the page, 3 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">3</span><div class="claim-text"><a href="/guide/todoist">Todoist</a>: 9 claims compared, 6 backed by a quote on the page, 3 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">3</span><div class="claim-text"><a href="/guide/dynatrace">Dynatrace</a>: 10 claims compared, 7 backed by a quote on the page, 3 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">2</span><div class="claim-text"><a href="/guide/rippling">Rippling</a>: 12 claims compared, 10 backed by a quote on the page, 2 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">2</span><div class="claim-text"><a href="/guide/miro">Miro</a>: 10 claims compared, 8 backed by a quote on the page, 2 marked uncertain.</div></div></li>
+      <li class="claim"><div class="claim-row"><span class="badge badge-sourced">2</span><div class="claim-text"><a href="/guide/google-health-api">Google Health API</a>: 9 claims compared, 7 backed by a quote on the page, 2 marked uncertain.</div></div></li>
+    </ul>
+    <p class="small muted">Those are the eight guides with the most claims marked down. The rest carry fewer.</p>
+  </section>
+
+  <section class="block">
+    <h2>What the guides say they do not cover</h2>
+    <p class="block-sub">Each guide lists the facts a developer needs that its pages did not give. These are the six most common, with how many guides leave them open. They are gaps, not errors: nothing was invented to fill them.</p>
+    <ul class="claim-list">
+      <li class="claim"><div class="claim-text">How long a review takes, or that there isn't one &mdash; left open in 86 guides</div></li>
+      <li class="claim"><div class="claim-text">PKCE, the extra protection for apps that cannot keep a secret &mdash; left open in 76 guides</div></li>
+      <li class="claim"><div class="claim-text">How long an access token lasts &mdash; left open in 69 guides</div></li>
+      <li class="claim"><div class="claim-text">Who can install the app, and the setting that opens it to others &mdash; left open in 48 guides</div></li>
+      <li class="claim"><div class="claim-text">How to refresh a token &mdash; left open in 47 guides</div></li>
+      <li class="claim"><div class="claim-text">Which permissions (scopes) to ask for &mdash; left open in 38 guides</div></li>
     </ul>
   </section>
 
   <section class="block">
-    <h2>What we learned</h2>
-    <ul class="split-list">
-      <li><strong>A link proves a page was read, not that it backs the claim.</strong> That is why a second model now has to find the exact words, and code confirms they are on the page.</li>
-      <li><strong>A real quote can still sit beside a wrong claim.</strong> One Linear guide passed all nine of its checks with two claims wrong. We added rules for those two mistakes. They will not catch every misreading.</li>
-      <li><strong>“Not found” and “does not exist” are different answers.</strong> Atlas now says which facts it could not find.</li>
+    <h2>What is not checked</h2>
+    <ul class="claim-list">
+      <li class="claim"><div class="claim-text">Only 51 guides carry a recorded live check, where code asked the provider's public addresses a question and saved the answer with a time. The other 55 are documentation-read only, and their pages say so.</div></li>
+      <li class="claim"><div class="claim-text">Hands-on time is an estimate on every guide and is not covered by any check.</div></li>
+      <li class="claim"><div class="claim-text">No setup was attempted against any provider. Every verified claim is a check of a public address, not a finished integration.</div></li>
     </ul>
   </section>
 
   <section class="block">
-    <h2>What a second look at the library found</h2>
-    <ul class="split-list">
-      <li><strong>QuickBooks and DocuSign were the wrong guide.</strong> Every sentence was on a page, so both passed the claim check. Neither explained how to register an app. Both were rewritten from the providers' own pages, and each says it has had no claim check.</li>
-      <li><strong>Webflow and Squarespace made approval look optional.</strong> Webflow's app works only in your own Workspace until it is approved. Squarespace starts apps in Demo Mode.</li>
-      <li><strong>Asana's own pages disagree.</strong> <a href="https://developers.asana.com/docs/publish-your-app" target="_blank" rel="noopener">One</a> says other organizations need a submission. <a href="https://developers.asana.com/docs/share-your-app" target="_blank" rel="noopener">Another</a> says a link is enough. The guide now says it is unclear.</li>
-      <li><strong>Ten guides are not full OAuth app guides.</strong> Dailymotion, MessageBird, Bandwidth, Optimizely, Shopify and Workday cover another kind of connection. Sentry, Databricks, Auth0 and Airtable leave out how to register the app. Each says so at the top.</li>
-    </ul>
-  </section>
-
-  <section class="block">
-    <h2>What we could not verify</h2>
-    <ul class="split-list">
-      <li><strong>No setup has been run from start to finish.</strong> “Verified” covers public addresses only: what a provider's own metadata listed, and when.</li>
-      <li><strong>Hands-on times are estimates.</strong> Nobody has timed them.</li>
-      <li><strong>Review times are what providers publish.</strong> We have not been through a review.</li>
-      <li><strong>Spotify's Business review has no published turnaround,</strong> so we do not give one.</li>
+    <h2>Mistakes in this build, and what changed</h2>
+    <ul class="claim-list">
+      <li class="claim"><div class="claim-text"><strong>Every guide page broke on a nested address.</strong> The pages asked for <code>./assets/</code> and <code>./data/</code>, which resolve relative to the address, so a guide at <code>/guide/asana</code> looked for its data under <code>/guide/</code>. What changed: the paths are absolute, and each guide now has its own server route with its own title, description and canonical link.</div></li>
+      <li class="claim"><div class="claim-text"><strong>Two builder processes wrote the library file at the same time</strong>, and the later write dropped guides the earlier one had saved. What changed: each run writes its own copy and the results are merged by slug, and a guide already saved is never overwritten.</div></li>
+      <li class="claim"><div class="claim-text"><strong>Two guides shipped that were not guides.</strong> QuickBooks described a configuration manifest and DocuSign described a CLI login, and both said in their own text that they did not cover registering an app. What changed: both were removed, and a guide that says that about itself is now rejected before it can be saved.</div></li>
+      <li class="claim"><div class="claim-text"><strong>Salesforce is missing.</strong> Its documentation answers HTTP 403 to a plain fetch, so no page could be read and no guide could be written honestly. It is left out rather than guessed.</div></li>
+      <li class="claim"><div class="claim-text"><strong>This page itself was wrong.</strong> An earlier version described corrections that belong to a different build: two guides rewritten, a review question on Asana, ten guides carrying a warning banner. None of that was true of the library that shipped. What changed: this page is now counted from the guides, and the sentences that were not true are gone.</div></li>
     </ul>
   </section>
 </main>
@@ -114,11 +81,10 @@
   <div class="wrap">
     <span>Atlas</span>
     <span>&middot;</span>
-    <a href="/">All guides</a>
+    <span>Each guide carries the date it was researched</span>
     <span>&middot;</span>
-    <a href="/generate">Generate a guide for another provider</a>
+    <a href="/generate">Generate a guide</a>
   </div>
 </footer>
-
 </body>
 </html>
